@@ -96,7 +96,7 @@
 word FPMM = 10;  //fixed-point math multiplier, 10 bits = 1024
 
 
-typedef enum { INTRO = 0, NEWLEVEL = 1, PLAY = 2, MOURN = 3, PAUSE = 4, EXIT = 5 } MACRO_ATTRIBUTE_PACKED() GAMESTATE;
+typedef enum { INTRO = 0, LEVELCHANGE = 1, PLAY = 2, MOURN = 3, PAUSE = 4, EXIT = 5 } MACRO_ATTRIBUTE_PACKED() GAMESTATE;
 typedef enum { RIGHT = 0, LEFT = 1, UP = 2,    DOWN = 3 } MACRO_ATTRIBUTE_PACKED() DIRECTION;
 
 typedef enum {
@@ -2072,35 +2072,106 @@ void iterate() {
 	//processKeyboard(); /*catchSync();*/
 #endif
 
+	if (gGameState == MOURN) {
 
-if (gGameState == MOURN) {
-
-	//show mourn frames / perish graphics 
-	if (gNoOfMournFrames >= 0) {
+		//show mourn frames / perish graphics 
+		if (gNoOfMournFrames >= 0) {
 		
-		//only do minimal game loop
-		doMovements();
-		doCollisionsShort();
-		clearDynObj();  
-		drawDynObj();
+			//only do minimal game loop
+			doMovements();
+			doCollisionsShort();
+			clearDynObj();  
+			drawDynObj();
 
-		pageFlip_2(); //catchSync();
-		gTick++;
-		gFrame++;
+			pageFlip_2(); //catchSync();
+			gTick++;
+			gFrame++;
 		
-		gNoOfMournFrames--;
-		return;
-	}
+			gNoOfMournFrames--;
+			return;
+		}
 
-	//after mourn frames
-	if (gGameStats.noOfLives >= 0) {
+		//after mourn frames
+		if (gGameStats.noOfLives >= 0) {
 		
-		//re-start level with new ship
-		GDP_CLS();
+			//re-start level with new ship
+			GDP_CLS();
+			pageFlip_2();
+			GDP_CLS();
+
+			initObj();  //clear objects array 
+			initLevel(gGameStats.noOfLives, gGameStats.level);
+
+			gXPosPlayer = 56;
+			gYPosPlayer = 120;
+			gDirection = RIGHT;
+
+			gGameState = PLAY;
+			return;
+		
+		} else {
+
+			//no lives left, game over
+			GDP_CSIZE(0x42);
+			GDP_SET_COLOR(RED);
+
+			DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
+			pageFlip_2();
+			DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
+			WAIT_MS(10 * 10);
+
+			GDP_CLS();
+			pageFlip_2();
+			GDP_CLS();
+
+			GDP_SET_COLOR(WHITE);
+
+			gGameState = EXIT;	//kills game loop 
+			return;
+		}
+	} //end MOURN handling
+
+	if (gGameState == LEVELCHANGE) {
+			
+		//level change, remove all objects
+		for (int i = 0; i < MAX_NO_DYN_OBJ; i++) {
+
+			listDynDefender[i].alive[NKClib_page] = FALSE;
+			listDynDefender[i].isDirty[NKClib_page] = TRUE;
+			listDynDefender[i].isDirty[!NKClib_page] = TRUE;
+		}
+
+		clearDynObj();
 		pageFlip_2();
-		GDP_CLS();
+		clearDynObj();
+		//pageFlip_2();  //no!
 
+		//display message
+		CMD(0x00);
+		GDP_CSIZE(0x42);
+		//GDP_SET_COLOR(RED);
+		DebugPrintPos(110, 135, (char*)"ATTACK WAVE", gGameStats.level, DEC);
+		DebugPrintPos(110, 100, (char*)" COMPLETED", 0, NONE);
+
+		pageFlip_2();
+
+		WAIT_MS(5 * 15);
+
+		//remove message
+		pageFlip_2();
+		CMD(0x01);
+		for (int i = 0; i < 67; i++) {
+			GDP_MOVETO(0, 100 + i);
+			GDP_HLINE(255); GDP_HLINE(255);
+		}
+		CMD(0x00);
+		GDP_CSIZE(0x11);
+
+		//shift to next level
+		gGameStats.level++;
+		gGameStats.isDirty = TRUE;
 		initObj();  //clear objects array 
+
 		initLevel(gGameStats.noOfLives, gGameStats.level);
 
 		gXPosPlayer = 56;
@@ -2109,31 +2180,7 @@ if (gGameState == MOURN) {
 
 		gGameState = PLAY;
 		return;
-		
-	} else {
-
-		//no lives left, game over
-		GDP_CSIZE(0x42);
-		GDP_SET_COLOR(RED);
-
-		DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
-		pageFlip_2();
-		DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
-		WAIT_MS(10 * 10);
-
-		GDP_CLS();
-		pageFlip_2();
-		GDP_CLS();
-
-		GDP_SET_COLOR(WHITE);
-
-		gGameState = EXIT;	//kills game loop 
-		return;
-	}
-
-	
-
-} //end MOURN handling
+	}	//end MOURN handling
 
 	//normal game loop
 	MACRO_TIMER_LAP("doJoystick");
@@ -2199,52 +2246,7 @@ if (gGameState == MOURN) {
 	
 	//Attack wave over?
 	if (gGameStats.noOfEnemies <= gNoOfMonstersForLevelChange) {   //2 min Enemies left
-		
-		//level change, remove all objects
-		for (int i = 0; i < MAX_NO_DYN_OBJ; i++) {
-
-			listDynDefender[i].alive[NKClib_page] = FALSE;
-			listDynDefender[i].isDirty[NKClib_page] = TRUE;
-			listDynDefender[i].isDirty[!NKClib_page] = TRUE;
-		}
-
-		clearDynObj();
-		pageFlip_2();
-		clearDynObj();
-		//pageFlip_2();  //no!
-
-		//display message
-		CMD(0x00);
-		GDP_CSIZE(0x42);
-		//GDP_SET_COLOR(RED);
-		DebugPrintPos(110, 135, (char*)"ATTACK WAVE", gGameStats.level, DEC);
-		DebugPrintPos(110, 100, (char*)" COMPLETED", 0, NONE);
-		pageFlip_2();
-
-		WAIT_MS(5 * 15);
-
-		//remove message
-		pageFlip_2();
-		CMD(0x01);
-		for (int i = 0; i < 67; i++) {
-			GDP_MOVETO(0, 100 + i);
-			GDP_HLINE(255); GDP_HLINE(255);
-		}
-		CMD(0x00);
-		GDP_CSIZE(0x11);
-
-		//shift to next level
-		gGameStats.level++;
-		gGameStats.isDirty = TRUE;
-		initObj();  //clear objects array 
-
-		initLevel(gGameStats.noOfLives, gGameStats.level);
-
-		gXPosPlayer = 56;
-		gYPosPlayer = 120;
-		gDirection = RIGHT;
-
-		gGameState = PLAY;
+		gGameState = LEVELCHANGE;
 	}	
 
 	//consolidateDynObj(); 
@@ -2287,8 +2289,6 @@ void _start() {
 	//DebugPrintPos(0, 100, "Timer test running", 0, NONE);
 	//Timer_test_interrupt();
 	
-	
-
 	//game
 	prep();
 	initLevel(3, 1);   //3 lives, level 1

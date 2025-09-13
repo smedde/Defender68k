@@ -24,7 +24,7 @@ public:
 
 public:
 
-	#define PLAY 1
+	#define PLAY 2
 	#define INTRO 0
 
 	float gamepadXAxis, gamepadYAxis;
