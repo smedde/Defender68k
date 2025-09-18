@@ -154,6 +154,8 @@ typedef struct DynVisObjDefender
 	word dYPos;
 
 	byte sizeY;  //size/2 of object in y direction, for accurate collision detection
+	byte speed;
+	byte phase;  //for movement pattern
 
 	byte direction;   //for laserbeams
 
@@ -358,9 +360,10 @@ void printDebug() {
 
 #if defined(_WIN32)
 
-	std::cout << "     gFrame: " << gFrame << std::endl;
-	std::cout << "      gTick: " << gTick << std::endl;
-	std::cout << "gNoOfDynObj: " << gNoOfDynObj << std::endl;
+	std::cout << "      gFrame: " << gFrame       << std::endl;
+	std::cout << "       gTick: " << gTick        << std::endl;
+	std::cout << " gNoOfDynObj: " << gNoOfDynObj  << std::endl;
+	std::cout << "gNoOfEnemies: " << gGameStats.noOfEnemies << std::endl;
 
 	std::cout << "no TY |A1A2D1D2 x    y  ID 0" << gNoOfDynObj << std::endl;
 
@@ -396,12 +399,12 @@ void debugCheck() {
 
 		DynVisObjDefender* e = &listDynDefender[i];
 
-		if (e->type == UNDEFF) { std::cout << "u"; }
+		if (e->type == UNDEFF)    { std::cout << "u"; }
 		if (e->type == SPACESHIP) { std::cout << "s"; }
-		if (e->type == THRUST) { std::cout << "t"; }
+		if (e->type == THRUST)    { std::cout << "t"; }
 		if (e->type == LASERBEAM) { std::cout << "-"; }
 		if (e->type == ENEMYSHIP) { std::cout << "o"; }
-		if (e->type == DEBRIS) { std::cout << "*"; }
+		if (e->type == DEBRIS)    { std::cout << "*"; }
 
 		if (i == gNoOfDynObj) { std::cout << "|"; }
 	}
@@ -414,6 +417,80 @@ void debugCheck() {
 	return;
 }
 
+int sine_table[256] = {
+	0,   25,   50,   74,   99,  124,  148,  173,
+  197,  222,  246,  270,  294,  318,  342,  366,
+  389,  413,  436,  459,  482,  505,  527,  549,
+  571,  593,  615,  636,  657,  678,  698,  718,
+  738,  757,  776,  795,  813,  831,  848,  865,
+  882,  898,  913,  929,  943,  957,  971,  984,
+  996, 1008, 1019, 1029, 1039, 1049, 1058, 1066,
+ 1074, 1081, 1087, 1093, 1098, 1103, 1106, 1110,
+ 1112, 1114, 1115, 1115, 1115, 1114, 1112, 1110,
+ 1106, 1103, 1098, 1093, 1087, 1081, 1074, 1066,
+ 1058, 1049, 1039, 1029, 1019, 1008,  996,  984,
+  971,  957,  943,  929,  913,  898,  882,  865,
+  848,  831,  813,  795,  776,  757,  738,  718,
+  698,  678,  657,  636,  615,  593,  571,  549,
+  527,  505,  482,  459,  436,  413,  389,  366,
+  342,  318,  294,  270,  246,  222,  197,  173,
+  148,  124,   99,   74,   50,   25,    0,  -25,
+  -50,  -74,  -99, -124, -148, -173, -197, -222,
+ -246, -270, -294, -318, -342, -366, -389, -413,
+ -436, -459, -482, -505, -527, -549, -571, -593,
+ -615, -636, -657, -678, -698, -718, -738, -757,
+ -776, -795, -813, -831, -848, -865, -882, -898,
+ -913, -929, -943, -957, -971, -984, -996,-1008,
+-1019,-1029,-1039,-1049,-1058,-1066,-1074,-1081,
+-1087,-1093,-1098,-1103,-1106,-1110,-1112,-1114,
+-1115,-1115,-1115,-1114,-1112,-1110,-1106,-1103,
+-1098,-1093,-1087,-1081,-1074,-1066,-1058,-1049,
+-1039,-1029,-1019,-1008, -996, -984, -971, -957,
+ -943, -929, -913, -898, -882, -865, -848, -831,
+ -813, -795, -776, -757, -738, -718, -698, -678,
+ -657, -636, -615, -593, -571, -549, -527, -505,
+ -482, -459, -436, -413, -389, -366, -342, -318
+};
+
+#define X_START 12000
+#define X_END   8000
+#define HEIGHT  256
+#define STEP    10        // step size for x
+#define AMPLITUDE 80     // wave amplitude
+#define TABLE_SIZE 256    // sine lookup table size
+#define CYCLES 4         // number of sine oscillations
+
+//void doSinTest() {
+//
+//	int range = X_START - X_END;
+//
+//	for (int x = X_START; x >= X_END; x -= STEP) {
+//
+//		// Map x into sine table index with CYCLES repetitions
+//		int idx = (((X_START - x) * CYCLES * TABLE_SIZE) / range) % TABLE_SIZE;
+//		int sine_val = sine_table[idx];   // -1115..+1115
+//
+//		// Scale to screen coordinates
+//		int y = (HEIGHT / 2) + (AMPLITUDE * sine_val) / 1000;
+//
+//		// Draw point
+//		GDP_MOVETO(x - gXPosWorld, y);  CMD(v1EE);
+//	}
+//}
+
+int getSinPathY(int x) {
+
+	int range = X_START - X_END;
+
+	// Map x into sine table index with CYCLES repetitions
+	int idx = (((X_START - x) * CYCLES * TABLE_SIZE) / range) % TABLE_SIZE;
+	int sine_val = sine_table[idx];   // -1115..+1115
+
+	// Scale to screen coordinates
+	int y = (HEIGHT / 2) + (AMPLITUDE * sine_val) / 1000;
+
+	return y;
+}
 
 int pointInDynOby(int x, int y, DynVisObjDefender* o) {
 
@@ -621,7 +698,14 @@ void processKeyboard() {
 		if (theKey == ' ') { doJoystickFire();  done = FALSE; }
 		if (theKey == 'q') { gGameState = EXIT; done = TRUE; }
 
-		if (theKey == 'p') { done = TRUE; }
+		if (theKey == 'p') { 
+			
+			printDebug();
+			
+			/*done = TRUE; */
+		
+		
+		}
 
 		if (done) {
 			gLastMoveFrame = gFrame;
@@ -634,9 +718,9 @@ void processKeyboard() {
 	//pageFlip_2(); DebugPrintPos(10, 100, (char*)".", 0, NONE); 
 	
 
-	#if defined(NKC)
+	#if defined(NKC)  /*MOUSE test*/
 
-		int mouse_dx = 0;
+		/*int mouse_dx = 0;
 		int mouse_dy = 0;
 
 		const int mouse_keys = gp_get_mouse(&mouse_dx, &mouse_dy);
@@ -648,7 +732,7 @@ void processKeyboard() {
 		pageFlip_2(); DebugPrintPos(10, 130, (char*)"       ", 0, NONE);
 
 		pageFlip_2(); DebugPrintPos(10, 150, (char*)"x: ", gMouseX, DEC);
-		pageFlip_2(); DebugPrintPos(10, 130, (char*)"y: ", gMouseY, DEC);
+		pageFlip_2(); DebugPrintPos(10, 130, (char*)"y: ", gMouseY, DEC);*/
 
 	#endif
 }
@@ -823,6 +907,18 @@ void initObj() {
 	gNoOfDynObj = 0;
 }
 
+int getNoOfEnemies() {
+	
+	int count = 0;
+
+	for (int i = 0; i < gNoOfDynObj; i++) {
+		if (listDynDefender[i].type == ENEMYSHIP) {
+			count++;
+		}
+	}
+	return count;
+}
+
 void consolidateDynObj() {
 
 	int noOfListEntries = gNoOfDynObj;
@@ -871,7 +967,7 @@ DynVisObjDefender* addDynObj(OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos,
 	}
 
 	//debug
-	if (gNoOfDynObj == MAX_NO_DYN_OBJ) { DebugPrintPos(200, 100, (char*)"ERROR: MAX", 0, NONE);};
+	if (gNoOfDynObj >= MAX_NO_DYN_OBJ) { DebugPrintPos(200, 100, (char*)"ERROR: MAX", 0, NONE);};
 
 	//do object settings
 	memset(&listDynDefender[pos], 0x00, sizeof(listDynDefender[0]));
@@ -1057,30 +1153,11 @@ void doMovements() {
 
 				} else {
 
-					//ausweichmanoever, normal movement
-					int step = 2;
+					//follow sin path
+					e->xPos -= e->speed;
+					e->yPos = getSinPathY(e->xPos + e->phase);
 
-					if ((gXPosPlayer + gXPosWorld) > e->xPos) {  //which side, right or left ?
-						if (getRandom() > 95) {
-							e->xPos += step;
-						}
-					}
-					else {
-						if (getRandom() > 95) {
-							e->xPos -= step;
-						}
-					}
-
-					if (gYPosPlayer > e->yPos) {
-						if (getRandom() > 95) {
-							e->yPos += step;
-						}
-					}
-					else {
-						if (getRandom() > 95) {
-							e->yPos -= step;
-						}
-					}
+					//if ((gXPosPlayer + gXPosWorld) > e->xPos) {  //which side, right or left ?
 				}
 
 				e->isDirty[NKClib_page] = TRUE;
@@ -1248,7 +1325,7 @@ void clearDynObj() {
 								CMDPRINT3(e->xPosPage[NKClib_page], e->yPosPage[NKClib_page], e->cmdListPage[NKClib_page]);
 								memset(&listDynDefender[i], 0x00, sizeof(listDynDefender[0]));
 							} else {
-								if ((e->xPos > gXPosWorld - 100) && (e->xPos < gXPosWorld + (512 + 100))) {   // 80 is emperic to avoid stuffing on screen edges
+								if ((e->xPos > gXPosWorld - 100) && (e->xPos < gXPosWorld + (512 + 100))) {   // 100 is emperic to avoid stuffing on screen edges
 									CMDPRINT3(e->xPosPage[NKClib_page], e->yPosPage[NKClib_page], e->cmdListPage[NKClib_page]);
 								}
 							}
@@ -1427,10 +1504,15 @@ void doCollisions() {
 			//ENEMYSHIP vs. SPACESHIP
 			if (pointInDynOby(listDynDefender[0].xPos + gXPosWorld, listDynDefender[0].yPos, e)) {   // [0] is always spaceship
 
-				//destroySpaceship();
+				destroySpaceship();
 				return;
 			}
 
+			//remove if out of screen
+			if (e->xPos < 8000) {  //CHECK
+				e->alive[NKClib_page] = FALSE;
+			}
+			
 			switch (e->onPath) {
 
 				case DIAGONAL_PATH:
@@ -1568,6 +1650,10 @@ void doCollisions() {
 						gGameStats.score += o->score;
 						gGameStats.isDirty = TRUE;
 						gGameStats.noOfEnemies--; //shot by laser
+
+						#if defined(_WIN32) 
+							std::cout << "no of Enemies: " << gGameStats.noOfEnemies << " Frame: " << gFrame << std::endl;
+						#endif
 
 						if (o->noOfHits >= 1) {
 
@@ -1926,24 +2012,33 @@ void initLevel(int noOfLives, int level) {
 	
 
 	//add enemies
-	gGameStats.noOfEnemies = 5 + (gGameStats.level * 2);
+	gGameStats.noOfEnemies = 10 + (gGameStats.level * 3);
 
 	for (int i = 0; i < gGameStats.noOfEnemies; i++) {
-		ptr = addDynObj(ENEMYSHIP, 8000 + (getRandom() * 38), 128 - 30, 0, 0, SPRITE_ENEMYSHIP_FINAL); //8000...12000
+		
+		int x = 11000 + (getRandom() * (10 - 2));
+
+		int oneCycle = ((12000 - 8000) / CYCLES) / 100; //10 @ 4 cyles
+
+		int phase = getRandom() * oneCycle;
+		
+		ptr = addDynObj(ENEMYSHIP, x, 128 - 30, 0, 0, SPRITE_ENEMYSHIP_FINAL); //8000...12000
 		ptr->sizeY = 7;
+		ptr->phase = phase;  //0..9
+		ptr->speed = 1 + getRandom() / 10;
 		ptr->isMothership = TRUE;
 		ptr->score = 250;
 	}
 
 
-	gGameStats.noOfEnemies++;
+	/*gGameStats.noOfEnemies++;
 	ptr = addDynObj(ENEMYSHIP, 9924, 120, 0, 0, SPRITE_ENEMYSHIP_FINAL);
 	ptr->sizeY = 7;
 	ptr->isMothership = TRUE;
 	ptr->score = 250;
 
-
-
+	gGameStats.noOfEnemies = gGameStats.noOfEnemies * 2;   //for each GDP page
+	*/
 
 	//add 10 people
 	for (int i = 0; i < 10; i++) {
@@ -1954,6 +2049,13 @@ void initLevel(int noOfLives, int level) {
 		ptr = addDynObj(PEOPLE, x, gTerrainOffsetY + (y >> 1) - 10, 0, 0, SPRITE_PEOPLE);
 		ptr->ID = i + 50;  //for debugging
 	}
+
+#if defined(_WIN32) 
+	std::cout << "START: no of Enemies: " << gGameStats.noOfEnemies << std::endl;
+#endif
+
+
+
 
 	//draw spaceships lives and level at top of screen
 	
@@ -2155,7 +2257,7 @@ void iterate() {
 
 		pageFlip_2();
 
-		WAIT_MS(5 * 15);
+WAIT_MS(5 * 15);
 
 		//remove message
 		pageFlip_2();
@@ -2244,9 +2346,12 @@ void iterate() {
 	clearDynObj();  /*catchSync();*/  MACRO_TIMER_LAP("clearDynObj");
 	drawDynObj();   /*catchSync();*/  MACRO_TIMER_LAP("drawDynObj");
 	
+	//ugly fix
+	gGameStats.noOfEnemies = getNoOfEnemies();
+
 	//Attack wave over?
 	if (gGameStats.noOfEnemies <= gNoOfMonstersForLevelChange) {   //2 min Enemies left
-		gGameState = LEVELCHANGE;
+     		gGameState = LEVELCHANGE;
 	}	
 
 	//consolidateDynObj(); 

@@ -2329,7 +2329,7 @@ void Timer_test_interrupt() {
 word FPMM = 10;
 
 
-typedef enum { INTRO = 0, NEWLEVEL = 1, PLAY = 2, MOURN = 3, PAUSE = 4, EXIT = 5 } __attribute__ ((__packed__)) GAMESTATE;
+typedef enum { INTRO = 0, LEVELCHANGE = 1, PLAY = 2, MOURN = 3, PAUSE = 4, EXIT = 5 } __attribute__ ((__packed__)) GAMESTATE;
 typedef enum { RIGHT = 0, LEFT = 1, UP = 2, DOWN = 3 } __attribute__ ((__packed__)) DIRECTION;
 
 typedef enum {
@@ -2571,11 +2571,11 @@ DynVisObjDefender* gPlayerThrustLeft;
 
 
 void printDebug() {
-# 389 "C:\\src\\Flipper\\Defender.h"
+# 390 "C:\\src\\Flipper\\Defender.h"
 }
 
 void debugCheck() {
-# 414 "C:\\src\\Flipper\\Defender.h"
+# 415 "C:\\src\\Flipper\\Defender.h"
  return;
 }
 
@@ -2792,7 +2792,7 @@ void waitForJoystickOrKeyboardFire() {
  } while ((~joystick & ~0xEF) != ~0xEF);
 # 132 "C:\\src\\NKC-SMEDLIBS-master\\NKC_JOYSTICK.h"
 }
-# 555 "C:\\src\\Flipper\\Defender.h" 2
+# 556 "C:\\src\\Flipper\\Defender.h" 2
 
 void processKeyboard() {
 
@@ -2812,7 +2812,7 @@ void processKeyboard() {
 
  pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX);
  pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX);
-# 582 "C:\\src\\Flipper\\Defender.h"
+# 583 "C:\\src\\Flipper\\Defender.h"
  if (keyd == 'p') {exit(0);}
  if (keyd == 0x9b) {exit(0);}
 
@@ -2822,7 +2822,7 @@ void processKeyboard() {
  if (theKey == 0) {
   theKey = readKey();
   theKey = theKey - 128;
-# 615 "C:\\src\\Flipper\\Defender.h"
+# 616 "C:\\src\\Flipper\\Defender.h"
   if ((theKey == 'd') || (theKey == 0x84)) { doJoystickRight(); done = 1; }
   if (theKey == 's') { doJoystickLeft(); done = 1; }
   if (theKey == 's') { doJoystickLeft(); done = 1; }
@@ -2832,7 +2832,14 @@ void processKeyboard() {
   if (theKey == ' ') { doJoystickFire(); done = 0; }
   if (theKey == 'q') { gGameState = EXIT; done = 1; }
 
-  if (theKey == 'p') { done = 1; }
+  if (theKey == 'p') {
+
+   printDebug();
+
+
+
+
+  }
 
   if (done) {
    gLastMoveFrame = gFrame;
@@ -2840,28 +2847,7 @@ void processKeyboard() {
    doJoystickNothing();
   }
  }
-
-
-
-
-
-
-
-  int mouse_dx = 0;
-  int mouse_dy = 0;
-
-  const int mouse_keys = gp_get_mouse(&mouse_dx, &mouse_dy);
-
-  gMouseX += mouse_dx;
-  gMouseY += mouse_dy;
-
-  pageFlip_2(); DebugPrintPos(10, 150, (char*)"       ", 0, NONE);
-  pageFlip_2(); DebugPrintPos(10, 130, (char*)"       ", 0, NONE);
-
-  pageFlip_2(); DebugPrintPos(10, 150, (char*)"x: ", gMouseX, DEC);
-  pageFlip_2(); DebugPrintPos(10, 130, (char*)"y: ", gMouseY, DEC);
-
-
+# 662 "C:\\src\\Flipper\\Defender.h"
 }
 
 void initMemory2() {
@@ -2934,7 +2920,7 @@ void drawStaticGraphics() {
   GDP_MOVETO(gRadarScreenPosX + gRadarScreenSizeX + 2, gRadarScreenPosY); GDP_DRAWTO(gRadarScreenPosX + gRadarScreenSizeX + 2, gRadarScreenPosY + gRadarScreenSizeY);
 
   GDP_SET_COLOR(WHITE);
-# 734 "C:\\src\\Flipper\\Defender.h"
+# 742 "C:\\src\\Flipper\\Defender.h"
   int step = 512 / 8;
 
   int x_scr = map(gXPosWorldMin, gXPosWorldMin, gXPosWorldMax, gRadarScreenPosX, gRadarScreenPosX + gRadarScreenSizeX);
@@ -3027,6 +3013,18 @@ void initObj() {
  gNoOfDynObj = 0;
 }
 
+int getNoOfEnemies() {
+
+ int count = 0;
+
+ for (int i = 0; i < gNoOfDynObj; i++) {
+  if (listDynDefender[i].type == ENEMYSHIP) {
+   count++;
+  }
+ }
+ return count;
+}
+
 void consolidateDynObj() {
 
  int noOfListEntries = gNoOfDynObj;
@@ -3098,7 +3096,7 @@ DynVisObjDefender* addDynObj(OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos,
  listDynDefender[pos].cmdListPage[0] = listDynDefender[pos].cmdListPage[1] = SPRITE_EMPTY;
  listDynDefender[pos].isDirty[0] = listDynDefender[pos].isDirty[1] = 1;
  listDynDefender[pos].alive[0] = listDynDefender[pos].alive[1] = 1;
-# 906 "C:\\src\\Flipper\\Defender.h"
+# 926 "C:\\src\\Flipper\\Defender.h"
  return &listDynDefender[pos];
 }
 
@@ -3281,7 +3279,7 @@ void doMovements() {
 
     e->isDirty[NKClib_page] = 1;
     break;
-# 1124 "C:\\src\\Flipper\\Defender.h"
+# 1144 "C:\\src\\Flipper\\Defender.h"
    }
 
    case DEBRIS:
@@ -3342,9 +3340,9 @@ void drawDynObj() {
       }
 
       if (e->cmdList[e->actCmdListNo] == 
-# 1183 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1203 "C:\\src\\Flipper\\Defender.h" 3 4
                                         ((void *)0)
-# 1183 "C:\\src\\Flipper\\Defender.h"
+# 1203 "C:\\src\\Flipper\\Defender.h"
                                             ) {
        int debug = 0;
       }
@@ -3447,20 +3445,20 @@ void laser() {
 
  if (gDirection == RIGHT) {
   DynVisObjDefender* ptr = addDynObj(LASERBEAM, gXPosPlayer, gYPosPlayer, gLaserbeamSpeed, 0, 
-# 1284 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1304 "C:\\src\\Flipper\\Defender.h" 3 4
                                                                                               ((void *)0)
-# 1284 "C:\\src\\Flipper\\Defender.h"
+# 1304 "C:\\src\\Flipper\\Defender.h"
                                                                                                   );
   ptr->direction = RIGHT;
  } else {
   DynVisObjDefender* ptr = addDynObj(LASERBEAM, gXPosPlayer, gYPosPlayer, -gLaserbeamSpeed, 0, 
-# 1287 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1307 "C:\\src\\Flipper\\Defender.h" 3 4
                                                                                               ((void *)0)
-# 1287 "C:\\src\\Flipper\\Defender.h"
+# 1307 "C:\\src\\Flipper\\Defender.h"
                                                                                                   );
   ptr->direction = LEFT;
  }
-# 1312 "C:\\src\\Flipper\\Defender.h"
+# 1332 "C:\\src\\Flipper\\Defender.h"
 }
 
 void destroySpaceship() {
@@ -3654,9 +3652,9 @@ void doCollisions() {
 
 
    if (e->childObject == 
-# 1504 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1524 "C:\\src\\Flipper\\Defender.h" 3 4
                         ((void *)0)
-# 1504 "C:\\src\\Flipper\\Defender.h"
+# 1524 "C:\\src\\Flipper\\Defender.h"
                             ) {
 
 
@@ -3725,6 +3723,10 @@ void doCollisions() {
       gGameStats.isDirty = 1;
       gGameStats.noOfEnemies--;
 
+
+
+
+
       if (o->noOfHits >= 1) {
 
 
@@ -3733,9 +3735,9 @@ void doCollisions() {
        o->onPath = PATH_COMPLETED;
 
        if (o->childObject != 
-# 1579 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1603 "C:\\src\\Flipper\\Defender.h" 3 4
                             ((void *)0)
-# 1579 "C:\\src\\Flipper\\Defender.h"
+# 1603 "C:\\src\\Flipper\\Defender.h"
                                 ) {
 
 
@@ -3850,7 +3852,7 @@ void updateRadar() {
 }
 
 void prep() {
-# 1702 "C:\\src\\Flipper\\Defender.h"
+# 1726 "C:\\src\\Flipper\\Defender.h"
  initMemory();
 
 
@@ -3889,7 +3891,7 @@ void prep() {
  gXPosPlayer = 56;
  gYPosPlayer = 120;
  gDirection = RIGHT;
-# 1754 "C:\\src\\Flipper\\Defender.h"
+# 1778 "C:\\src\\Flipper\\Defender.h"
 }
 
 void prep2() {
@@ -3901,7 +3903,7 @@ void prep2() {
  initGraphics();
 
  GDP_CSIZE(0x11);
-# 1780 "C:\\src\\Flipper\\Defender.h"
+# 1804 "C:\\src\\Flipper\\Defender.h"
 }
 
 void showSplashScreen() {
@@ -3931,7 +3933,7 @@ void drawTerrain(int refXPos) {
 
 
  int distToVertex = refXPos & (64 - 1);
-# 1825 "C:\\src\\Flipper\\Defender.h"
+# 1849 "C:\\src\\Flipper\\Defender.h"
  int intersec_y = getTerrainY(refXPos);
 
 
@@ -3943,7 +3945,7 @@ void drawTerrain(int refXPos) {
    word number = getRandomSeedCached(refXPos + x);
    GDP_DRAWTO (x, gTerrainOffsetY + (number>>1));
  }
-# 1856 "C:\\src\\Flipper\\Defender.h"
+# 1880 "C:\\src\\Flipper\\Defender.h"
  GDP_SET_COLOR(WHITE);
 }
 
@@ -3969,14 +3971,14 @@ void initLevel(int noOfLives, int level) {
  gPlayerThrustLeft->ID = 1;
 
  DynVisObjDefender* ptr = 
-# 1880 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1904 "C:\\src\\Flipper\\Defender.h" 3 4
                          ((void *)0)
-# 1880 "C:\\src\\Flipper\\Defender.h"
+# 1904 "C:\\src\\Flipper\\Defender.h"
                              ;
 
  gNoOfEnemiesOnAbduction = 0;
  gLastAbductionFrame = -999;
-# 1929 "C:\\src\\Flipper\\Defender.h"
+# 1953 "C:\\src\\Flipper\\Defender.h"
  gGameStats.noOfEnemies = 5 + (gGameStats.level * 2);
 
  for (int i = 0; i < gGameStats.noOfEnemies; i++) {
@@ -3993,7 +3995,7 @@ void initLevel(int noOfLives, int level) {
  ptr->isMothership = 1;
  ptr->score = 250;
 
-
+ gGameStats.noOfEnemies = gGameStats.noOfEnemies * 2;
 
 
 
@@ -4005,9 +4007,7 @@ void initLevel(int noOfLives, int level) {
   ptr = addDynObj(PEOPLE, x, gTerrainOffsetY + (y >> 1) - 10, 0, 0, SPRITE_PEOPLE);
   ptr->ID = i + 50;
  }
-
-
-
+# 1991 "C:\\src\\Flipper\\Defender.h"
  drawStaticGraphics();
 }
 
@@ -4032,9 +4032,9 @@ void doAbduction() {
 
 
     DynVisObjDefender* o = 
-# 1983 "C:\\src\\Flipper\\Defender.h" 3 4
+# 2014 "C:\\src\\Flipper\\Defender.h" 3 4
                           ((void *)0)
-# 1983 "C:\\src\\Flipper\\Defender.h"
+# 2014 "C:\\src\\Flipper\\Defender.h"
                               ;
 
 
@@ -4074,7 +4074,7 @@ void doAbduction() {
 
     gNoOfEnemiesOnAbduction++;
    }
-# 2054 "C:\\src\\Flipper\\Defender.h"
+# 2085 "C:\\src\\Flipper\\Defender.h"
   }
  }
 }
@@ -4088,35 +4088,107 @@ void iterate() {
 
 
  processJoystick();
-# 2076 "C:\\src\\Flipper\\Defender.h"
-if (gGameState == MOURN) {
+# 2106 "C:\\src\\Flipper\\Defender.h"
+ if (gGameState == MOURN) {
 
 
- if (gNoOfMournFrames >= 0) {
+  if (gNoOfMournFrames >= 0) {
 
 
-  doMovements();
-  doCollisionsShort();
-  clearDynObj();
-  drawDynObj();
+   doMovements();
+   doCollisionsShort();
+   clearDynObj();
+   drawDynObj();
 
-  pageFlip_2();
-  gTick++;
-  gFrame++;
+   pageFlip_2();
+   gTick++;
+   gFrame++;
 
-  gNoOfMournFrames--;
-  return;
+   gNoOfMournFrames--;
+   return;
+  }
+
+
+  if (gGameStats.noOfLives >= 0) {
+
+
+   GDP_CLS();
+   pageFlip_2();
+   GDP_CLS();
+
+   initObj();
+   initLevel(gGameStats.noOfLives, gGameStats.level);
+
+   gXPosPlayer = 56;
+   gYPosPlayer = 120;
+   gDirection = RIGHT;
+
+   gGameState = PLAY;
+   return;
+
+  } else {
+
+
+   GDP_CSIZE(0x42);
+   GDP_SET_COLOR(RED);
+
+   DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
+   pageFlip_2();
+   DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
+   WAIT_MS(10 * 10);
+
+   GDP_CLS();
+   pageFlip_2();
+   GDP_CLS();
+
+   GDP_SET_COLOR(WHITE);
+
+   gGameState = EXIT;
+   return;
+  }
  }
 
+ if (gGameState == LEVELCHANGE) {
 
- if (gGameStats.noOfLives >= 0) {
 
+  for (int i = 0; i < 150; i++) {
 
-  GDP_CLS();
+   listDynDefender[i].alive[NKClib_page] = 0;
+   listDynDefender[i].isDirty[NKClib_page] = 1;
+   listDynDefender[i].isDirty[!NKClib_page] = 1;
+  }
+
+  clearDynObj();
   pageFlip_2();
-  GDP_CLS();
+  clearDynObj();
 
+
+
+  CMD(0x00);
+  GDP_CSIZE(0x42);
+
+  DebugPrintPos(110, 135, (char*)"ATTACK WAVE", gGameStats.level, DEC);
+  DebugPrintPos(110, 100, (char*)" COMPLETED", 0, NONE);
+
+  pageFlip_2();
+
+WAIT_MS(5 * 15);
+
+
+  pageFlip_2();
+  CMD(0x01);
+  for (int i = 0; i < 67; i++) {
+   GDP_MOVETO(0, 100 + i);
+   GDP_HLINE(255); GDP_HLINE(255);
+  }
+  CMD(0x00);
+  GDP_CSIZE(0x11);
+
+
+  gGameStats.level++;
+  gGameStats.isDirty = 1;
   initObj();
+
   initLevel(gGameStats.noOfLives, gGameStats.level);
 
   gXPosPlayer = 56;
@@ -4125,31 +4197,7 @@ if (gGameState == MOURN) {
 
   gGameState = PLAY;
   return;
-
- } else {
-
-
-  GDP_CSIZE(0x42);
-  GDP_SET_COLOR(RED);
-
-  DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
-  pageFlip_2();
-  DebugPrintPos(52, 128, (char*)"G A M E   O V E R", 0, NONE);
-  WAIT_MS(10 * 10);
-
-  GDP_CLS();
-  pageFlip_2();
-  GDP_CLS();
-
-  GDP_SET_COLOR(WHITE);
-
-  gGameState = EXIT;
-  return;
  }
-
-
-
-}
 
 
  benchmark_i = 0; strcpy(benchmark_txt[benchmark_i], (char*)"doJoystick"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
@@ -4182,58 +4230,16 @@ if (gGameState == MOURN) {
 
  }
  benchmark_i = 2; strcpy(benchmark_txt[benchmark_i], (char*)"drawTerrain"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
-# 2197 "C:\\src\\Flipper\\Defender.h"
+# 2275 "C:\\src\\Flipper\\Defender.h"
  clearDynObj(); benchmark_i = 3; strcpy(benchmark_txt[benchmark_i], (char*)"clearDynObj"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
  drawDynObj(); benchmark_i = 4; strcpy(benchmark_txt[benchmark_i], (char*)"drawDynObj"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
 
 
+ gGameStats.noOfEnemies = getNoOfEnemies();
+
+
  if (gGameStats.noOfEnemies <= gNoOfMonstersForLevelChange) {
-
-
-  for (int i = 0; i < 150; i++) {
-
-   listDynDefender[i].alive[NKClib_page] = 0;
-   listDynDefender[i].isDirty[NKClib_page] = 1;
-   listDynDefender[i].isDirty[!NKClib_page] = 1;
-  }
-
-  clearDynObj();
-  pageFlip_2();
-  clearDynObj();
-
-
-
-  CMD(0x00);
-  GDP_CSIZE(0x42);
-
-  DebugPrintPos(110, 135, (char*)"ATTACK WAVE", gGameStats.level, DEC);
-  DebugPrintPos(110, 100, (char*)" COMPLETED", 0, NONE);
-  pageFlip_2();
-
-  WAIT_MS(5 * 15);
-
-
-  pageFlip_2();
-  CMD(0x01);
-  for (int i = 0; i < 67; i++) {
-   GDP_MOVETO(0, 100 + i);
-   GDP_HLINE(255); GDP_HLINE(255);
-  }
-  CMD(0x00);
-  GDP_CSIZE(0x11);
-
-
-  gGameStats.level++;
-  gGameStats.isDirty = 1;
-  initObj();
-
-  initLevel(gGameStats.noOfLives, gGameStats.level);
-
-  gXPosPlayer = 56;
-  gYPosPlayer = 120;
-  gDirection = RIGHT;
-
-  gGameState = PLAY;
+       gGameState = LEVELCHANGE;
  }
 
 
@@ -4244,9 +4250,14 @@ if (gGameState == MOURN) {
 }
 
 void _start() {
-# 2284 "C:\\src\\Flipper\\Defender.h"
+# 2320 "C:\\src\\Flipper\\Defender.h"
  GDP_CSIZE(0x11);
-# 2293 "C:\\src\\Flipper\\Defender.h"
+
+
+
+
+
+
  prep();
  initLevel(3, 1);
 
@@ -4277,9 +4288,9 @@ void _start() {
    for (i=0; i <= maxIterations; i++) {
 
     DebugPrintPos( 0, 0 + (i * 9), (char*)benchmark_txt[i], 
-# 2322 "C:\\src\\Flipper\\Defender.h" 3 4
+# 2356 "C:\\src\\Flipper\\Defender.h" 3 4
                                                             ((void *)0)
-# 2322 "C:\\src\\Flipper\\Defender.h"
+# 2356 "C:\\src\\Flipper\\Defender.h"
                                                                 , NONE);
     DebugPrintPos( 90, 0 + (i * 9), (char*)"", benchmark_us[i], DEC);
     DebugPrintPos(140, 0 + (i * 9), (char*)"", (benchmark_us[i] * 100) / sum_us, DEC); CMD('%');
@@ -4296,21 +4307,21 @@ void _start() {
    DebugPrintPos(0, 0 + (i * 9)-9, (char*)"  FPS:", 1000/(sum_us/1000), DEC);
 
    DebugPrintPos(90, 0 + (i * 9)-9-9, (char*)"  [uS]", 
-# 2337 "C:\\src\\Flipper\\Defender.h" 3 4
+# 2371 "C:\\src\\Flipper\\Defender.h" 3 4
                                                       ((void *)0)
-# 2337 "C:\\src\\Flipper\\Defender.h"
+# 2371 "C:\\src\\Flipper\\Defender.h"
                                                           , NONE);
    DebugPrintPos(80, 0 + (i * 9), (char*) "Total:", sum_us/1000, DEC); CMD(' '); CMD('m'); CMD('s');
 
    DebugPrintPos(340, 0 + (i * 9)-9-9, (char*)" [#count]", 
-# 2340 "C:\\src\\Flipper\\Defender.h" 3 4
+# 2374 "C:\\src\\Flipper\\Defender.h" 3 4
                                                           ((void *)0)
-# 2340 "C:\\src\\Flipper\\Defender.h"
+# 2374 "C:\\src\\Flipper\\Defender.h"
                                                               , NONE);
 
    DebugPrintPos(200, 0 + (i * 9), (char*)"# objects:", gNoOfDynObj, DEC);
    DebugPrintPos(340, 0 + (i * 9), (char*)" Total #count:", sum_c, DEC);
-# 2355 "C:\\src\\Flipper\\Defender.h"
+# 2389 "C:\\src\\Flipper\\Defender.h"
    gGameState = EXIT;
   }
 

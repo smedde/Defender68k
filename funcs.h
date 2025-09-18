@@ -418,42 +418,43 @@
 /* C:\src\Flipper\Defender.h:251:OC */ extern void laser (/* ??? */);
 /* C:\src\Flipper\Defender.h:252:OC */ extern void prep (/* ??? */);
 /* C:\src\Flipper\Defender.h:357:OF */ extern void printDebug (void); /* () */
-/* C:\src\Flipper\Defender.h:391:OF */ extern void debugCheck (void); /* () */
-/* C:\src\Flipper\Defender.h:418:NF */ extern int pointInDynOby (int x, int y, DynVisObjDefender *o); /* (x, y, o) int x; int y; DynVisObjDefender *o; */
-/* C:\src\Flipper\Defender.h:433:NF */ extern void movePlayer (signed char x, signed char y); /* (x, y) signed char x; signed char y; */
-/* C:\src\Flipper\Defender.h:515:OF */ extern void doJoystickFire (void); /* () */
-/* C:\src\Flipper\Defender.h:517:OF */ extern void doJoystickUp (void); /* () */
-/* C:\src\Flipper\Defender.h:519:OF */ extern void doJoystickDown (void); /* () */
-/* C:\src\Flipper\Defender.h:521:OF */ extern void doJoystickRight (void); /* () */
-/* C:\src\Flipper\Defender.h:523:OF */ extern void doJoystickLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:525:OF */ extern void doJoystickUpLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:527:OF */ extern void doJoystickUpRight (void); /* () */
-/* C:\src\Flipper\Defender.h:529:OF */ extern void doJoystickDownLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:531:OF */ extern void doJoystickDownRight (void); /* () */
-/* C:\src\Flipper\Defender.h:533:OF */ extern void doJoystickNothing (void); /* () */
+/* C:\src\Flipper\Defender.h:392:OF */ extern void debugCheck (void); /* () */
+/* C:\src\Flipper\Defender.h:419:NF */ extern int pointInDynOby (int x, int y, DynVisObjDefender *o); /* (x, y, o) int x; int y; DynVisObjDefender *o; */
+/* C:\src\Flipper\Defender.h:434:NF */ extern void movePlayer (signed char x, signed char y); /* (x, y) signed char x; signed char y; */
+/* C:\src\Flipper\Defender.h:516:OF */ extern void doJoystickFire (void); /* () */
+/* C:\src\Flipper\Defender.h:518:OF */ extern void doJoystickUp (void); /* () */
+/* C:\src\Flipper\Defender.h:520:OF */ extern void doJoystickDown (void); /* () */
+/* C:\src\Flipper\Defender.h:522:OF */ extern void doJoystickRight (void); /* () */
+/* C:\src\Flipper\Defender.h:524:OF */ extern void doJoystickLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:526:OF */ extern void doJoystickUpLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:528:OF */ extern void doJoystickUpRight (void); /* () */
+/* C:\src\Flipper\Defender.h:530:OF */ extern void doJoystickDownLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:532:OF */ extern void doJoystickDownRight (void); /* () */
+/* C:\src\Flipper\Defender.h:534:OF */ extern void doJoystickNothing (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_JOYSTICK.h:36:OF */ extern void processJoystick (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_JOYSTICK.h:97:OF */ extern void waitForJoystickOrKeyboardFire (void); /* () */
-/* C:\src\Flipper\Defender.h:556:OF */ extern void processKeyboard (void); /* () */
-/* C:\src\Flipper\Defender.h:656:OF */ extern void initMemory2 (void); /* () */
-/* C:\src\Flipper\Defender.h:700:OF */ extern void drawStaticGraphics (void); /* () */
-/* C:\src\Flipper\Defender.h:788:OF */ extern void initObj (void); /* () */
-/* C:\src\Flipper\Defender.h:826:OF */ extern void consolidateDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:858:NF */ extern DynVisObjDefender *addDynObj (OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos, word _dX, word _dY, byte *_cmd); /* (_type, _xpos, _ypos, _dX, _dY, _cmd) OBJECT_TYPE_DEFENDER _type; word _xpos; word _ypos; word _dX; word _dY; byte *_cmd; */
-/* C:\src\Flipper\Defender.h:909:NF */ extern int getTerrainY (int xPos); /* (xPos) int xPos; */
-/* C:\src\Flipper\Defender.h:936:OF */ extern void doMovements (void); /* () */
-/* C:\src\Flipper\Defender.h:1141:OF */ extern void drawDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:1217:OF */ extern void clearDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:1280:OF */ extern void laser (void); /* () */
-/* C:\src\Flipper\Defender.h:1314:OF */ extern void destroySpaceship (void); /* () */
-/* C:\src\Flipper\Defender.h:1341:OF */ extern void doCollisionsShort (void); /* () */
-/* C:\src\Flipper\Defender.h:1359:OF */ extern void doCollisions (void); /* () */
-/* C:\src\Flipper\Defender.h:1613:OF */ extern void updateRadar (void); /* () */
-/* C:\src\Flipper\Defender.h:1692:OF */ extern void prep (void); /* () */
-/* C:\src\Flipper\Defender.h:1756:OF */ extern void prep2 (void); /* () */
-/* C:\src\Flipper\Defender.h:1782:OF */ extern void showSplashScreen (void); /* () */
-/* C:\src\Flipper\Defender.h:1794:OF */ extern void iterate2 (void); /* () */
-/* C:\src\Flipper\Defender.h:1801:NF */ extern void drawTerrain (int refXPos); /* (refXPos) int refXPos; */
-/* C:\src\Flipper\Defender.h:1859:NF */ extern void initLevel (int noOfLives, int level); /* (noOfLives, level) int noOfLives; int level; */
-/* C:\src\Flipper\Defender.h:1963:OF */ extern void doAbduction (void); /* () */
-/* C:\src\Flipper\Defender.h:2058:OF */ extern void iterate (void); /* () */
-/* C:\src\Flipper\Defender.h:2257:OF */ extern void _start (void); /* () */
+/* C:\src\Flipper\Defender.h:557:OF */ extern void processKeyboard (void); /* () */
+/* C:\src\Flipper\Defender.h:664:OF */ extern void initMemory2 (void); /* () */
+/* C:\src\Flipper\Defender.h:708:OF */ extern void drawStaticGraphics (void); /* () */
+/* C:\src\Flipper\Defender.h:796:OF */ extern void initObj (void); /* () */
+/* C:\src\Flipper\Defender.h:834:OF */ extern int getNoOfEnemies (void); /* () */
+/* C:\src\Flipper\Defender.h:846:OF */ extern void consolidateDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:878:NF */ extern DynVisObjDefender *addDynObj (OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos, word _dX, word _dY, byte *_cmd); /* (_type, _xpos, _ypos, _dX, _dY, _cmd) OBJECT_TYPE_DEFENDER _type; word _xpos; word _ypos; word _dX; word _dY; byte *_cmd; */
+/* C:\src\Flipper\Defender.h:929:NF */ extern int getTerrainY (int xPos); /* (xPos) int xPos; */
+/* C:\src\Flipper\Defender.h:956:OF */ extern void doMovements (void); /* () */
+/* C:\src\Flipper\Defender.h:1161:OF */ extern void drawDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:1237:OF */ extern void clearDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:1300:OF */ extern void laser (void); /* () */
+/* C:\src\Flipper\Defender.h:1334:OF */ extern void destroySpaceship (void); /* () */
+/* C:\src\Flipper\Defender.h:1361:OF */ extern void doCollisionsShort (void); /* () */
+/* C:\src\Flipper\Defender.h:1379:OF */ extern void doCollisions (void); /* () */
+/* C:\src\Flipper\Defender.h:1637:OF */ extern void updateRadar (void); /* () */
+/* C:\src\Flipper\Defender.h:1716:OF */ extern void prep (void); /* () */
+/* C:\src\Flipper\Defender.h:1780:OF */ extern void prep2 (void); /* () */
+/* C:\src\Flipper\Defender.h:1806:OF */ extern void showSplashScreen (void); /* () */
+/* C:\src\Flipper\Defender.h:1818:OF */ extern void iterate2 (void); /* () */
+/* C:\src\Flipper\Defender.h:1825:NF */ extern void drawTerrain (int refXPos); /* (refXPos) int refXPos; */
+/* C:\src\Flipper\Defender.h:1883:NF */ extern void initLevel (int noOfLives, int level); /* (noOfLives, level) int noOfLives; int level; */
+/* C:\src\Flipper\Defender.h:1994:OF */ extern void doAbduction (void); /* () */
+/* C:\src\Flipper\Defender.h:2089:OF */ extern void iterate (void); /* () */
+/* C:\src\Flipper\Defender.h:2293:OF */ extern void _start (void); /* () */

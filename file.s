@@ -2521,6 +2521,27 @@ initObj:
 	rts
 	.size	initObj, .-initObj
 	.align	2
+	.globl	getNoOfEnemies
+	.type	getNoOfEnemies, @function
+getNoOfEnemies:
+	move.l (gNoOfDynObj:w,%pc),%a1
+	lea (listDynDefender:w,%pc),%a0
+	moveq #0,%d1
+	moveq #0,%d0
+.L144:
+	cmp.l %a1,%d1
+	jlt .L146
+	rts
+.L146:
+	cmp.b #4,(%a0)
+	jne .L145
+	addq.l #1,%d0
+.L145:
+	addq.l #1,%d1
+	lea (78,%a0),%a0
+	jra .L144
+	.size	getNoOfEnemies, .-getNoOfEnemies
+	.align	2
 	.globl	consolidateDynObj
 	.type	consolidateDynObj, @function
 consolidateDynObj:
@@ -2534,17 +2555,17 @@ consolidateDynObj:
 	subq.l #1,%d4
 	lea (memcpy:w,%pc),%a6
 	lea (memset:w,%pc),%a4
-.L144:
+.L148:
 	cmp.l %d4,%d5
-	jge .L149
+	jge .L153
 	addq.l #1,%d5
 	tst.b (%a2)
-	jne .L146
+	jne .L150
 	move.l %d5,%d0
-	jra .L145
-.L148:
+	jra .L149
+.L152:
 	addq.l #1,%d0
-.L145:
+.L149:
 	move.l %d0,%d2
 	add.l %d0,%d2
 	add.l %d2,%d2
@@ -2554,29 +2575,29 @@ consolidateDynObj:
 	add.l %d2,%d2
 	move.l %d6,%a0
 	tst.b (%a0,%d2.l)
-	jne .L147
+	jne .L151
 	cmp.l %d0,%d3
-	jge .L148
-.L149:
+	jge .L152
+.L153:
 	lea (listDynDefender+11700:w,%pc),%a0
 	clr.b %d1
 	moveq #105,%d0
 	not.b %d0
-.L151:
+.L155:
 	move.l %d0,%a1
 	subq.l #1,%a1
 	lea (-78,%a0),%a0
 	tst.b 78(%a0)
-	jeq .L154
+	jeq .L158
 	tst.b %d1
-	jeq .L143
+	jeq .L147
 	move.l %d3,(%a3)
-.L143:
+.L147:
 	movem.l (%sp)+,#23676
 	rts
-.L147:
+.L151:
 	cmp.l %d0,%d3
-	jle .L149
+	jle .L153
 	add.l %d6,%d2
 	pea 78.w
 	move.l %d2,-(%sp)
@@ -2587,14 +2608,14 @@ consolidateDynObj:
 	move.l %d2,-(%sp)
 	jsr (%a4)
 	lea (24,%sp),%sp
-.L146:
+.L150:
 	lea (78,%a2),%a2
-	jra .L144
-.L154:
+	jra .L148
+.L158:
 	moveq #1,%d1
 	move.l %d0,%d3
 	move.l %a1,%d0
-	jra .L151
+	jra .L155
 	.size	consolidateDynObj, .-consolidateDynObj
 	.section	.rodata.str1.1
 .LC10:
@@ -2614,22 +2635,22 @@ addDynObj:
 	lea (listDynDefender:w,%pc),%a0
 	sub.l %a4,%a4
 	move.l %a0,%a3
-.L160:
+.L164:
 	tst.b (%a0)
-	jeq .L159
+	jeq .L163
 	addq.l #1,%a4
 	lea (78,%a0),%a0
 	cmp.w #150,%a4
-	jne .L160
-.L159:
+	jne .L164
+.L163:
 	lea (gNoOfDynObj:w,%pc),%a0
 	cmp.l (%a0),%a4
-	jlt .L161
+	jlt .L165
 	lea (1,%a4),%a1
 	move.l %a1,(%a0)
-.L161:
+.L165:
 	cmp.l #150,(%a0)
-	jne .L162
+	jne .L166
 	pea 2.w
 	clr.l -(%sp)
 	pea (.LC10:w,%pc)
@@ -2638,7 +2659,7 @@ addDynObj:
 	lea (DebugPrintPos:w,%pc),%a0
 	jsr (%a0)
 	lea (20,%sp),%sp
-.L162:
+.L166:
 	move.l %a4,%d2
 	add.l %a4,%d2
 	add.l %d2,%d2
@@ -2761,10 +2782,10 @@ getTerrainY:
 	move.l %d1,%d0
 	lsl.l %d4,%d0
 	tst.l %d0
-	jge .L165
+	jge .L169
 	moveq #63,%d1
 	add.l %d1,%d0
-.L165:
+.L169:
 	asr.l #6,%d0
 	move.l %d5,-(%sp)
 	move.l %d0,-(%sp)
@@ -2786,17 +2807,17 @@ doMovements:
 	move.l (gDirection:w,%pc),%d0
 	moveq #1,%d1
 	cmp.l %d0,%d1
-	jcs .L168
-	jne .L205
+	jcs .L172
+	jne .L209
 	moveq #-1,%d0
-.L169:
+.L173:
 	move.l (gLastMoveFrame:w,%pc),%d1
 	move.l (gFrame:w,%pc),%a0
 	cmp.l %d1,%a0
-	jle .L168
+	jle .L172
 	add.l (gMaxSlideFrames:w,%pc),%d1
 	cmp.l %a0,%d1
-	jle .L168
+	jle .L172
 	clr.l -(%sp)
 	lea (gSpaceshipSpeed:w,%pc),%a2
 	muls.w 2(%a2),%d0
@@ -2819,39 +2840,39 @@ doMovements:
 	addq.l #8,%sp
 	lea (gMinSpaceShipSpeed:w,%pc),%a0
 	cmp.l (%a0),%d0
-	jle .L168
+	jle .L172
 	subq.l #1,%d0
 	move.l %d0,(%a2)
-.L168:
+.L172:
 	lea (listDynDefender:w,%pc),%a3
 	moveq #0,%d2
 	move.l %a3,%a2
 	lea (gNoOfDynObj:w,%pc),%a1
 	move.l %a1,40(%sp)
 	lea (NKClib_page:w,%pc),%a4
-	lea (.L182:w,%pc),%a6
+	lea (.L186:w,%pc),%a6
 	move.l %a6,44(%sp)
 	lea (gFrame:w,%pc),%a0
 	move.l %a0,48(%sp)
 	lea (gFireFrequencyFrame:w,%pc),%a1
 	move.l %a1,%d5
-.L171:
+.L175:
 	move.l 40(%sp),%a0
 	move.l (%a0),%d6
 	cmp.l %d6,%d2
-	jlt .L204
+	jlt .L208
 	movem.l (%sp)+,#23804
 	lea (12,%sp),%sp
 	rts
-.L205:
+.L209:
 	moveq #1,%d0
-	jra .L169
-.L204:
+	jra .L173
+.L208:
 	move.b 21(%a3),%d0
-	jeq .L173
+	jeq .L177
 	subq.b #1,%d0
 	move.b %d0,21(%a3)
-	jne .L173
+	jne .L177
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d0,%d0
@@ -2864,9 +2885,9 @@ doMovements:
 	clr.b 8(%a0)
 	move.b #1,6(%a3)
 	move.b #1,7(%a3)
-.L173:
+.L177:
 	cmp.b #1,23(%a3)
-	jne .L176
+	jne .L180
 	move.l %d2,%d0
 	add.l %d2,%d0
 	move.l %d0,%d1
@@ -2892,15 +2913,15 @@ doMovements:
 	lsl.l #8,%d7
 	or.b 1(%a0),%d7
 	cmp.w %d1,%d7
-	jge .L176
+	jge .L180
 	clr.b (%a1)
 	clr.b 1(%a1)
 	move.b 28(%a3),%d1
 	addq.b #1,%d1
 	cmp.b #1,%d1
-	jhi .L178
+	jhi .L182
 	move.b %d1,28(%a3)
-.L179:
+.L183:
 	add.l %d0,%d0
 	add.l %d2,%d0
 	lsl.l #3,%d0
@@ -2909,11 +2930,11 @@ doMovements:
 	lea (%a2,%d0.l),%a0
 	add.l (%a4),%a0
 	move.b #1,6(%a0)
-.L176:
+.L180:
 	move.b (%a3),%d0
 	subq.b #1,%d0
 	cmp.b #6,%d0
-	jhi .L180
+	jhi .L184
 	and.l #255,%d0
 	add.l %d0,%d0
 	move.l 44(%sp),%a6
@@ -2921,18 +2942,18 @@ doMovements:
 	jmp %pc@(2,%d0:w)
 	.balignw 2,0x284c
 	.swbeg	&7
+.L186:
+	.word .L191-.L186
+	.word .L184-.L186
+	.word .L190-.L186
+	.word .L189-.L186
+	.word .L185-.L186
+	.word .L187-.L186
+	.word .L185-.L186
 .L182:
-	.word .L187-.L182
-	.word .L180-.L182
-	.word .L186-.L182
-	.word .L185-.L182
-	.word .L181-.L182
-	.word .L183-.L182
-	.word .L181-.L182
-.L178:
 	clr.b 28(%a3)
-	jra .L179
-.L187:
+	jra .L183
+.L191:
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -2949,14 +2970,14 @@ doMovements:
 	lea (12,%a0),%a1
 	move.b (gYPosPlayer+2:w,%pc),(%a1)
 	move.b (gYPosPlayer+3:w,%pc),13(%a0)
-.L208:
+.L212:
 	add.l (%a4),%a0
 	move.b #1,6(%a0)
-.L180:
+.L184:
 	addq.l #1,%d2
 	lea (78,%a3),%a3
-	jra .L171
-.L186:
+	jra .L175
+.L190:
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -2983,8 +3004,8 @@ doMovements:
 	lsr.w #8,%d1
 	move.b %d1,(%a1)
 	move.b %d0,11(%a0)
-	jra .L208
-.L183:
+	jra .L212
+.L187:
 	move.l %d2,%d0
 	add.l %d2,%d0
 	move.l %d0,%d1
@@ -2992,7 +3013,7 @@ doMovements:
 	add.l %d2,%d1
 	lsl.l #3,%d1
 	cmp.b #6,53(%a3)
-	jne .L188
+	jne .L192
 	sub.l %d2,%d1
 	add.l %d1,%d1
 	lea (%a2,%d1.l),%a0
@@ -3011,16 +3032,16 @@ doMovements:
 	lsr.w #8,%d6
 	move.b %d6,(%a0)
 	move.b %d1,1(%a0)
-.L189:
+.L193:
 	add.l %d0,%d0
-.L209:
+.L213:
 	add.l %d2,%d0
 	lsl.l #3,%d0
 	sub.l %d2,%d0
 	add.l %d0,%d0
 	lea (%a2,%d0.l),%a0
-	jra .L208
-.L188:
+	jra .L212
+.L192:
 	move.l %d1,%a0
 	sub.l %d2,%a0
 	add.l %a0,%a0
@@ -3041,8 +3062,8 @@ doMovements:
 	lsr.w #8,%d6
 	move.b %d6,(%a1)
 	move.b %d1,1(%a1)
-	jra .L189
-.L185:
+	jra .L193
+.L189:
 	move.l %d5,%a0
 	move.l (%a0),-(%sp)
 	move.l 52(%sp),%a1
@@ -3051,7 +3072,7 @@ doMovements:
 	jsr (%a0)
 	addq.l #8,%sp
 	tst.l %d0
-	jne .L191
+	jne .L195
 	lea (getRandom:w,%pc),%a6
 	move.l %a6,%d4
 	jsr (%a6)
@@ -3076,7 +3097,7 @@ doMovements:
 	sub.l %d6,%d0
 	add.l %d0,%d0
 	cmp.b #4,(%a2,%d0.l)
-	jne .L191
+	jne .L195
 	move.l %d4,%a1
 	jsr (%a1)
 	move.l %d0,%d1
@@ -3107,13 +3128,13 @@ doMovements:
 	moveq #-10,%d1
 	add.l %d1,%d0
 	tst.l %d3
-	jne .L193
+	jne .L197
 	moveq #1,%d3
-.L193:
+.L197:
 	tst.l %d0
-	jne .L194
+	jne .L198
 	moveq #-1,%d0
-.L194:
+.L198:
 	pea (SPRITE_FIRE:w,%pc)
 	move.w %d0,%a0
 	move.l %a0,-(%sp)
@@ -3145,7 +3166,7 @@ doMovements:
 	lea (addDynObj:w,%pc),%a0
 	jsr (%a0)
 	lea (24,%sp),%sp
-.L191:
+.L195:
 	move.l %d2,%d6
 	add.l %d2,%d6
 	move.l %d6,%d0
@@ -3163,7 +3184,7 @@ doMovements:
 	or.b 1(%a6),%d0
 	ext.l %d0
 	tst.b 53(%a3)
-	jeq .L195
+	jeq .L199
 	lea (14,%a0),%a1
 	moveq #0,%d1
 	move.b (%a1),%d1
@@ -3192,33 +3213,33 @@ doMovements:
 	move.b %d0,13(%a0)
 	add.l (%a4),%a0
 	move.b #1,6(%a0)
-.L196:
+.L200:
 	move.l %d6,%d0
 	add.l %d6,%d0
-	jra .L209
-.L195:
+	jra .L213
+.L199:
 	lea (gXPosPlayer:w,%pc),%a0
 	move.l (%a0),%d1
 	add.l (gXPosWorld:w,%pc),%d1
 	lea (getRandom:w,%pc),%a1
 	move.l %a1,%d7
 	cmp.l %d1,%d0
-	jge .L197
+	jge .L201
 	jsr (%a1)
 	moveq #95,%d1
 	cmp.l %d0,%d1
-	jge .L199
+	jge .L203
 	moveq #0,%d0
 	move.b (%a6),%d0
 	lsl.l #8,%d0
 	or.b 1(%a6),%d0
 	addq.w #2,%d0
-.L206:
+.L210:
 	move.w %d0,%d1
 	lsr.w #8,%d1
 	move.b %d1,(%a6)
 	move.b %d0,1(%a6)
-.L199:
+.L203:
 	move.l %d6,%d0
 	add.l %d6,%d0
 	add.l %d2,%d0
@@ -3233,47 +3254,47 @@ doMovements:
 	move.w %d0,%a1
 	lea (gYPosPlayer:w,%pc),%a0
 	cmp.l (%a0),%a1
-	jge .L201
+	jge .L205
 	move.l %d7,%a0
 	jsr (%a0)
 	moveq #95,%d1
 	cmp.l %d0,%d1
-	jge .L196
+	jge .L200
 	moveq #0,%d0
 	move.b (%a6),%d0
 	lsl.l #8,%d0
 	or.b 1(%a6),%d0
 	addq.w #2,%d0
-.L207:
+.L211:
 	move.w %d0,%d1
 	lsr.w #8,%d1
 	move.b %d1,(%a6)
 	move.b %d0,1(%a6)
-	jra .L196
-.L197:
+	jra .L200
+.L201:
 	jsr (%a1)
 	moveq #95,%d1
 	cmp.l %d0,%d1
-	jge .L199
+	jge .L203
 	moveq #0,%d0
 	move.b (%a6),%d0
 	lsl.l #8,%d0
 	or.b 1(%a6),%d0
 	subq.w #2,%d0
-	jra .L206
-.L201:
+	jra .L210
+.L205:
 	move.l %d7,%a0
 	jsr (%a0)
 	moveq #95,%d1
 	cmp.l %d0,%d1
-	jge .L196
+	jge .L200
 	moveq #0,%d0
 	move.b (%a6),%d0
 	lsl.l #8,%d0
 	or.b 1(%a6),%d0
 	subq.w #2,%d0
-	jra .L207
-.L181:
+	jra .L211
+.L185:
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -3318,7 +3339,7 @@ doMovements:
 	lsr.w #8,%d1
 	move.b %d1,(%a1)
 	move.b %d0,13(%a0)
-	jra .L208
+	jra .L212
 	.size	doMovements, .-doMovements
 	.align	2
 	.globl	drawDynObj
@@ -3339,16 +3360,16 @@ drawDynObj:
 	move.l %a0,56(%sp)
 	lea (CMDPRINT3:w,%pc),%a1
 	move.l %a1,60(%sp)
-.L211:
+.L215:
 	move.l 64(%sp),%a1
 	cmp.l (%a1),%d4
-	jlt .L218
+	jlt .L222
 	movem.l (%sp)+,#23804
 	lea (28,%sp),%sp
 	rts
-.L218:
+.L222:
 	move.b (%a3),%d5
-	jeq .L212
+	jeq .L216
 	move.l 52(%sp),%a4
 	move.l (%a4),%a6
 	move.l %d4,%d2
@@ -3363,9 +3384,9 @@ drawDynObj:
 	lea (%a2,%d1.l),%a4
 	lea (%a4,%a6.l),%a0
 	cmp.b #1,8(%a0)
-	jne .L212
+	jne .L216
 	cmp.b #1,6(%a0)
-	jne .L212
+	jne .L216
 	moveq #10,%d7
 	add.l %a4,%d7
 	move.l %d7,%a0
@@ -3376,7 +3397,7 @@ drawDynObj:
 	move.w %d0,%a1
 	move.l %a1,40(%sp)
 	cmp.b #3,%d5
-	jeq .L213
+	jeq .L217
 	moveq #0,%d0
 	move.b 28(%a3),%d0
 	addq.l #7,%d0
@@ -3401,20 +3422,20 @@ drawDynObj:
 	move.w %a1,%d0
 	ext.l %d0
 	cmp.b #4,%d5
-	jeq .L214
+	jeq .L218
 	subq.b #6,%d5
 	cmp.b #1,%d5
-	jhi .L215
-.L214:
+	jhi .L219
+.L218:
 	move.l 56(%sp),%a4
 	move.l (%a4),%a1
 	lea (-59,%a1),%a4
 	cmp.l %a4,%d0
-	jlt .L216
+	jlt .L220
 	move.l %a1,%d3
 	add.l #571,%d3
 	cmp.l %d3,%d0
-	jgt .L216
+	jgt .L220
 	move.l %d1,-(%sp)
 	move.l %d2,%d3
 	add.l %d2,%d3
@@ -3453,7 +3474,7 @@ drawDynObj:
 	sub.w 58(%sp),%d0
 	move.w %d0,%d3
 	lsr.w #8,%d3
-.L226:
+.L230:
 	move.b %d3,(%a2,%d1.l)
 	move.b %d0,1(%a2,%d1.l)
 	lea (31,%a0),%a0
@@ -3468,7 +3489,7 @@ drawDynObj:
 	move.b %d1,(%a2,%d3.l)
 	move.b %d0,1(%a2,%d3.l)
 	lea (12,%sp),%sp
-.L216:
+.L220:
 	move.l %a6,%d0
 	add.l %a6,%d0
 	add.l %d0,%d0
@@ -3515,11 +3536,11 @@ drawDynObj:
 	move.b %d0,3(%a0)
 	lea (%a2,%d2.l),%a0
 	clr.b 6(%a6,%a0.l)
-.L212:
+.L216:
 	addq.l #1,%d4
 	lea (78,%a3),%a3
-	jra .L211
-.L215:
+	jra .L215
+.L219:
 	move.l %d1,-(%sp)
 	lea (12,%a4),%a4
 	moveq #0,%d1
@@ -3542,12 +3563,12 @@ drawDynObj:
 	or.b 1(%a1),%d0
 	move.l %d0,%d3
 	lsr.l #8,%d3
-	jra .L226
-.L213:
-	cmp.b #1,19(%a3)
-	jne .L219
-	moveq #-1,%d3
+	jra .L230
 .L217:
+	cmp.b #1,19(%a3)
+	jne .L223
+	moveq #-1,%d3
+.L221:
 	add.l %d2,%d2
 	add.l %d4,%d2
 	lsl.l #3,%d2
@@ -3718,10 +3739,10 @@ drawDynObj:
 	move.b %d0,1(%a2,%d2.l)
 	clr.b 6(%a1,%d7.l)
 	lea (32,%sp),%sp
-	jra .L212
-.L219:
+	jra .L216
+.L223:
 	moveq #1,%d3
-	jra .L217
+	jra .L221
 	.size	drawDynObj, .-drawDynObj
 	.align	2
 	.globl	clearDynObj
@@ -3752,10 +3773,10 @@ clearDynObj:
 	lea (memset:w,%pc),%a6
 	lea (gXPosWorld:w,%pc),%a0
 	move.l %a0,%d5
-.L228:
+.L232:
 	move.l 40(%sp),%a1
 	cmp.l (%a1),%d6
-	jlt .L239
+	jlt .L243
 #APP
 | 222 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -3771,9 +3792,9 @@ clearDynObj:
 	movem.l (%sp)+,#23804
 	addq.l #8,%sp
 	rts
-.L239:
+.L243:
 	move.b (%a3),%d1
-	jeq .L230
+	jeq .L234
 	move.l (%a4),%a0
 	move.l %d6,%d2
 	add.l %d6,%d2
@@ -3786,14 +3807,14 @@ clearDynObj:
 	add.l %d0,%a1
 	lea (%a2,%a1.l),%a1
 	cmp.b #1,6(%a0,%a1.l)
-	jne .L232
+	jne .L236
 	cmp.b #3,%d1
-	jeq .L233
+	jeq .L237
 	cmp.b #4,%d1
-	jeq .L234
+	jeq .L238
 	subq.b #6,%d1
 	cmp.b #1,%d1
-	jls .L234
+	jls .L238
 	add.l %d0,%a0
 	moveq #31,%d0
 	add.l %a0,%d0
@@ -3837,21 +3858,21 @@ clearDynObj:
 	move.b #10,-288.w
 	move.l (%a4),%a0
 	tst.b 8(%a0,%a1.l)
-	jne .L232
+	jne .L236
 	cmp.w #0,%a0
 	seq %d0
 	ext.w %d0
 	move.w %d0,%a0
 	sub.l %a0,%a1
 	tst.b 8(%a1)
-	jne .L232
-.L244:
+	jne .L236
+.L248:
 	pea 78.w
 	clr.l -(%sp)
 	move.l %a3,-(%sp)
 	jsr (%a6)
-	jra .L245
-.L234:
+	jra .L249
+.L238:
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d6,%d0
@@ -3862,7 +3883,7 @@ clearDynObj:
 	move.l %a2,%d3
 	add.l %d4,%d3
 	tst.b 8(%a0,%d3.l)
-	jne .L236
+	jne .L240
 	cmp.w #0,%a0
 	seq %d1
 	ext.w %d1
@@ -3870,7 +3891,7 @@ clearDynObj:
 	sub.l %d1,%d3
 	move.l %d3,%a1
 	tst.b 8(%a1)
-	jne .L236
+	jne .L240
 	move.l %a0,%d1
 	add.l %a0,%d1
 	add.l %d1,%d1
@@ -3917,7 +3938,7 @@ clearDynObj:
 	move.l %a3,-(%sp)
 	jsr (%a6)
 	lea (24,%sp),%sp
-.L232:
+.L236:
 	move.l (%a4),%a1
 	add.l %d2,%d2
 	add.l %d6,%d2
@@ -3927,18 +3948,18 @@ clearDynObj:
 	add.l %a0,%a0
 	lea (%a2,%a0.l),%a0
 	tst.b 8(%a1,%a0.l)
-	jne .L230
+	jne .L234
 	cmp.w #0,%a1
 	seq %d0
 	ext.w %d0
 	move.w %d0,%a1
 	sub.l %a1,%a0
 	clr.b 8(%a0)
-.L230:
+.L234:
 	addq.l #1,%d6
 	lea (78,%a3),%a3
-	jra .L228
-.L236:
+	jra .L232
+.L240:
 	move.l %d5,%a1
 	move.l (%a1),%d3
 	move.l %d2,%d0
@@ -3957,10 +3978,10 @@ clearDynObj:
 	moveq #-99,%d1
 	add.l %d3,%d1
 	cmp.l %d1,%a1
-	jlt .L232
+	jlt .L236
 	add.l #611,%d3
 	cmp.l %a1,%d3
-	jlt .L232
+	jlt .L236
 	move.l %a0,%d1
 	add.l %a0,%d1
 	add.l %d1,%d1
@@ -4002,14 +4023,14 @@ clearDynObj:
 	move.l %a0,-(%sp)
 	lea (CMDPRINT3:w,%pc),%a0
 	jsr (%a0)
-.L245:
+.L249:
 	lea (12,%sp),%sp
-	jra .L232
-.L233:
-	cmp.b #1,19(%a3)
-	jne .L240
-	moveq #-1,%d1
+	jra .L236
 .L237:
+	cmp.b #1,19(%a3)
+	jne .L244
+	moveq #-1,%d1
+.L241:
 	move.l %d2,%d3
 	add.l %d2,%d3
 	add.l %d6,%d3
@@ -4090,18 +4111,18 @@ clearDynObj:
 	lea (%a2,%d3.l),%a0
 	addq.l #8,%sp
 	tst.b 8(%a0,%d4.l)
-	jne .L232
+	jne .L236
 	tst.l %d4
 	seq %d0
 	ext.w %d0
 	move.w %d0,%a1
 	sub.l %a1,%a0
 	tst.b 8(%a0)
-	jne .L232
-	jra .L244
-.L240:
+	jne .L236
+	jra .L248
+.L244:
 	moveq #1,%d1
-	jra .L237
+	jra .L241
 	.size	clearDynObj, .-clearDynObj
 	.align	2
 	.globl	laser
@@ -4115,7 +4136,7 @@ laser:
 	lea (addDynObj:w,%pc),%a0
 	lea (gDirection:w,%pc),%a3
 	tst.l (%a3)
-	jne .L247
+	jne .L251
 	clr.l -(%sp)
 	clr.l -(%sp)
 	move.w %d1,%a3
@@ -4126,12 +4147,12 @@ laser:
 	jsr (%a0)
 	move.l %d0,%a0
 	clr.b 19(%a0)
-.L249:
+.L253:
 	lea (24,%sp),%sp
 	move.l (%sp)+,%a2
 	move.l (%sp)+,%a3
 	rts
-.L247:
+.L251:
 	clr.l -(%sp)
 	clr.l -(%sp)
 	neg.w %d1
@@ -4143,7 +4164,7 @@ laser:
 	jsr (%a0)
 	move.l %d0,%a0
 	move.b #1,19(%a0)
-	jra .L249
+	jra .L253
 	.size	laser, .-laser
 	.align	2
 	.globl	doJoystickFire
@@ -4169,7 +4190,7 @@ processJoystick:
 	clr.l (%a0)
 	lea (joystickFireAllowed:w,%pc),%a2
 	cmp.b #-1,%d0
-	jne .L252
+	jne .L256
 	lea (joystickRamp:w,%pc),%a0
 	clr.l (%a0)
 	lea (joystickAccel:w,%pc),%a0
@@ -4180,112 +4201,69 @@ processJoystick:
 	move.l (%sp)+,%d2
 	move.l (%sp)+,%a2
 	jmp (%a1)
-.L252:
+.L256:
 	btst #4,%d0
-	jne .L253
+	jne .L257
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L254
+	jne .L258
 	lea (laser:w,%pc),%a0
 	jsr (%a0)
 	lea (gLastTickFired:w,%pc),%a0
 	move.l (gTick:w,%pc),(%a0)
 	clr.l (%a2)
-.L254:
+.L258:
 	lea (doJoystickLeft:w,%pc),%a0
 	cmp.b #-2,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickRight:w,%pc),%a0
 	cmp.b #-3,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickUp:w,%pc),%a0
 	cmp.b #-5,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickDown:w,%pc),%a0
 	cmp.b #-9,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickUpLeft:w,%pc),%a0
 	cmp.b #-6,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickUpRight:w,%pc),%a0
 	cmp.b #-7,%d2
-	jeq .L263
+	jeq .L267
 	lea (doJoystickDownLeft:w,%pc),%a0
 	cmp.b #-10,%d2
-	jeq .L263
+	jeq .L267
 	cmp.b #-11,%d2
-	jne .L251
+	jne .L255
 	lea (doJoystickDownRight:w,%pc),%a0
-.L263:
+.L267:
 	jsr (%a0)
 	lea (gLastMoveFrame:w,%pc),%a0
 	move.l (gFrame:w,%pc),(%a0)
-.L251:
+.L255:
 	move.l (%sp)+,%d2
 	move.l (%sp)+,%a2
 	rts
-.L253:
+.L257:
 	moveq #1,%d0
 	move.l %d0,(%a2)
-	jra .L254
+	jra .L258
 	.size	processJoystick, .-processJoystick
 	.section	.rodata.str1.1
 .LC11:
 	.string	"   "
 .LC12:
 	.string	""
-.LC13:
-	.string	"       "
-.LC14:
-	.string	"x: "
-.LC15:
-	.string	"y: "
 	.text
 	.align	2
 	.globl	processKeyboard
 	.type	processKeyboard, @function
 processKeyboard:
-	movem.l #14650,-(%sp)
+	movem.l #12336,-(%sp)
 	move.b -304.w,%d3
 	move.b -302.w,%d0
 	lea (NKClib_page:w,%pc),%a2
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L265
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L266:
-	pea 2.w
-	clr.l -(%sp)
-	pea (.LC11:w,%pc)
-	pea 200.w
-	pea 10.w
-	lea (DebugPrintPos:w,%pc),%a3
-	jsr (%a3)
-	lea (20,%sp),%sp
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L267
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L268:
-	pea 2.w
-	clr.l -(%sp)
-	pea (.LC11:w,%pc)
-	pea 200.w
-	pea 10.w
-	jsr (%a3)
-	lea (20,%sp),%sp
 	moveq #1,%d0
 	cmp.l (%a2),%d0
 	jne .L269
@@ -4297,13 +4275,12 @@ processKeyboard:
 	move.b #64,-320.w
 	clr.l (%a2)
 .L270:
-	moveq #0,%d2
-	move.b %d3,%d2
-	pea 1.w
-	move.l %d2,-(%sp)
-	pea (.LC12:w,%pc)
+	pea 2.w
+	clr.l -(%sp)
+	pea (.LC11:w,%pc)
 	pea 200.w
 	pea 10.w
+	lea (DebugPrintPos:w,%pc),%a3
 	jsr (%a3)
 	lea (20,%sp),%sp
 	moveq #1,%d0
@@ -4317,6 +4294,44 @@ processKeyboard:
 	move.b #64,-320.w
 	clr.l (%a2)
 .L272:
+	pea 2.w
+	clr.l -(%sp)
+	pea (.LC11:w,%pc)
+	pea 200.w
+	pea 10.w
+	jsr (%a3)
+	lea (20,%sp),%sp
+	moveq #1,%d0
+	cmp.l (%a2),%d0
+	jne .L273
+#APP
+| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #64,-320.w
+	clr.l (%a2)
+.L274:
+	moveq #0,%d2
+	move.b %d3,%d2
+	pea 1.w
+	move.l %d2,-(%sp)
+	pea (.LC12:w,%pc)
+	pea 200.w
+	pea 10.w
+	jsr (%a3)
+	lea (20,%sp),%sp
+	moveq #1,%d0
+	cmp.l (%a2),%d0
+	jne .L275
+#APP
+| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #64,-320.w
+	clr.l (%a2)
+.L276:
 	pea 1.w
 	move.l %d2,-(%sp)
 	pea (.LC12:w,%pc)
@@ -4325,31 +4340,11 @@ processKeyboard:
 	jsr (%a3)
 	lea (20,%sp),%sp
 	cmp.b #112,%d3
-	jne .L273
-.L274:
+	jne .L277
+.L278:
 	clr.l -(%sp)
 	lea (exit:w,%pc),%a0
 	jsr (%a0)
-.L265:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L266
-.L267:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L268
 .L269:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
@@ -4371,200 +4366,88 @@ processKeyboard:
 	move.l %d0,(%a2)
 	jra .L272
 .L273:
+#APP
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #16,-320.w
+	moveq #1,%d0
+	move.l %d0,(%a2)
+	jra .L274
+.L275:
+#APP
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #16,-320.w
+	moveq #1,%d0
+	move.l %d0,(%a2)
+	jra .L276
+.L277:
 	cmp.b #-101,%d3
-	jeq .L274
+	jeq .L278
 	tst.b %d3
-	jne .L275
+	jne .L268
 	move.b -304.w,%d2
 	cmp.b #-128,%d2
-	jhi .L276
+	jhi .L280
 	move.b -302.w,%d0
-.L276:
+.L280:
 	add.b #-128,%d2
 	cmp.b #100,%d2
-	jeq .L277
+	jeq .L281
 	cmp.b #-124,%d2
-	jne .L278
-.L277:
+	jne .L282
+.L281:
 	lea (doJoystickRight:w,%pc),%a0
 	jsr (%a0)
 	moveq #1,%d3
-.L278:
+.L282:
 	cmp.b #115,%d2
-	jne .L279
-	lea (doJoystickLeft:w,%pc),%a4
-	jsr (%a4)
-	jsr (%a4)
-.L281:
+	jne .L283
+	lea (doJoystickLeft:w,%pc),%a2
+	jsr (%a2)
+	jsr (%a2)
+.L284:
 	lea (gLastMoveFrame:w,%pc),%a0
 	move.l (gFrame:w,%pc),(%a0)
-.L275:
-#APP
-| 967 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	# asm
-	moveq #125,%d7
-	moveq #0,%d0
-	movem.l %a5-%a6,-(%sp)
-	trap #1
-	movem.l (%sp)+, %a5-%a6
-	moveb %d0,%d0
-	movew %d1,%d4
-	movew %d2,%d3
-	
-| 0 "" 2
-#NO_APP
-	lea (gMouseX:w,%pc),%a6
-	add.l %d4,(%a6)
-	lea (gMouseY:w,%pc),%a4
-	add.l %d3,(%a4)
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L285
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L286:
-	pea 2.w
-	clr.l -(%sp)
-	pea (.LC13:w,%pc)
-	pea 150.w
-	pea 10.w
-	jsr (%a3)
-	lea (20,%sp),%sp
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L287
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L288:
-	pea 2.w
-	clr.l -(%sp)
-	pea (.LC13:w,%pc)
-	pea 130.w
-	pea 10.w
-	jsr (%a3)
-	lea (20,%sp),%sp
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L289
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L290:
-	clr.l -(%sp)
-	move.l (%a6),-(%sp)
-	pea (.LC14:w,%pc)
-	pea 150.w
-	pea 10.w
-	jsr (%a3)
-	lea (20,%sp),%sp
-	moveq #1,%d0
-	cmp.l (%a2),%d0
-	jne .L291
-#APP
-| 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #64,-320.w
-	clr.l (%a2)
-.L292:
-	clr.l -(%sp)
-	move.l (%a4),-(%sp)
-	pea (.LC15:w,%pc)
-	pea 130.w
-	pea 10.w
-	jsr (%a3)
-	lea (20,%sp),%sp
-	movem.l (%sp)+,#23708
+.L268:
+	movem.l (%sp)+,#3084
 	rts
-.L308:
+.L300:
 	cmp.b #120,%d2
-	jne .L282
+	jne .L285
 	lea (doJoystickDown:w,%pc),%a0
-	jra .L309
-.L282:
+	jra .L301
+.L285:
 	cmp.b #32,%d2
-	jne .L283
+	jne .L286
 	lea (laser:w,%pc),%a0
 	jsr (%a0)
-.L284:
-	lea (doJoystickNothing:w,%pc),%a0
-	jsr (%a0)
-	jra .L275
-.L283:
+.L287:
+	lea (doJoystickNothing:w,%pc),%a1
+	movem.l (%sp)+,#3084
+	jmp (%a1)
+.L286:
 	cmp.b #113,%d2
-	jne .L280
+	jne .L288
 	lea (gGameState:w,%pc),%a0
 	moveq #5,%d0
 	move.l %d0,(%a0)
-	jra .L281
-.L280:
-	cmp.b #112,%d2
-	jeq .L281
+	jra .L284
+.L288:
 	tst.b %d3
-	jeq .L284
-	jra .L281
-.L285:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L286
-.L287:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L288
-.L289:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L290
-.L291:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L292
-.L279:
+	jeq .L287
+	jra .L284
+.L283:
 	cmp.b #101,%d2
-	jne .L308
+	jne .L300
 	lea (doJoystickUp:w,%pc),%a0
-.L309:
+.L301:
 	jsr (%a0)
-	jra .L281
+	jra .L284
 	.size	processKeyboard, .-processKeyboard
 	.align	2
 	.globl	destroySpaceship
@@ -4575,10 +4458,10 @@ destroySpaceship:
 	lea (listDynDefender:w,%pc),%a0
 	add.l (NKClib_page:w,%pc),%a0
 	moveq #0,%d0
-.L311:
+.L303:
 	lea (78,%a0),%a0
 	cmp.l %d1,%d0
-	jlt .L312
+	jlt .L304
 	moveq #50,%d3
 	lea (getRandom:w,%pc),%a3
 	lea (__divsi3:w,%pc),%a2
@@ -4586,7 +4469,7 @@ destroySpaceship:
 	move.l %a0,%d2
 	lea (gXPosPlayer:w,%pc),%a6
 	lea (addDynObj:w,%pc),%a4
-.L313:
+.L305:
 	jsr (%a3)
 	move.l %d0,%d4
 	jsr (%a3)
@@ -4639,7 +4522,7 @@ destroySpaceship:
 	move.b %d0,21(%a0)
 	subq.l #1,%d3
 	lea (32,%sp),%sp
-	jne .L313
+	jne .L305
 	lea (gNoOfMournFrames:w,%pc),%a0
 	moveq #40,%d0
 	move.l %d0,(%a0)
@@ -4681,11 +4564,11 @@ destroySpaceship:
 	move.b #1,20(%a0)
 	movem.l (%sp)+,#23580
 	rts
-.L312:
+.L304:
 	clr.b -70(%a0)
 	move.b #1,-72(%a0)
 	addq.l #1,%d0
-	jra .L311
+	jra .L303
 	.size	destroySpaceship, .-destroySpaceship
 	.align	2
 	.globl	doCollisionsShort
@@ -4700,14 +4583,14 @@ doCollisionsShort:
 	lea (listDynDefender:w,%pc),%a1
 	moveq #0,%d1
 	move.l %a1,%d4
-.L316:
+.L308:
 	cmp.l %d2,%d1
-	jlt .L319
+	jlt .L311
 	movem.l (%sp)+,#3100
 	rts
-.L319:
+.L311:
 	cmp.b #5,(%a1)
-	jne .L317
+	jne .L309
 	move.l %d1,%a0
 	add.l %d1,%a0
 	add.l %a0,%a0
@@ -4725,7 +4608,7 @@ doCollisionsShort:
 	or.b 11(%a0),%d0
 	subq.w #1,%d0
 	cmp.w #510,%d0
-	jhi .L318
+	jhi .L310
 	lea (12,%a0),%a0
 	moveq #0,%d0
 	move.b (%a0),%d0
@@ -4733,13 +4616,13 @@ doCollisionsShort:
 	or.b 1(%a0),%d0
 	move.w %d0,%a0
 	cmp.l %a0,%d3
-	jgt .L317
-.L318:
+	jgt .L309
+.L310:
 	clr.b 8(%a1,%a2.l)
-.L317:
+.L309:
 	addq.l #1,%d1
 	lea (78,%a1),%a1
-	jra .L316
+	jra .L308
 	.size	doCollisionsShort, .-doCollisionsShort
 	.align	2
 	.globl	doCollisions
@@ -4756,18 +4639,18 @@ doCollisions:
 	lea (gXPosWorld:w,%pc),%a6
 	lea (pointInDynOby:w,%pc),%a1
 	move.l %a1,50(%sp)
-.L321:
+.L313:
 	move.l 64(%sp),%a0
 	cmp.l (%a0),%d2
-	jlt .L351
-.L320:
+	jlt .L343
+.L312:
 	movem.l (%sp)+,#23804
 	lea (40,%sp),%sp
 	rts
-.L351:
+.L343:
 	move.b (%a2),%d0
 	cmp.b #7,%d0
-	jne .L322
+	jne .L314
 	move.l %d2,%d0
 	add.l %d2,%d0
 	move.l %d0,%d1
@@ -4788,9 +4671,9 @@ doCollisions:
 	not.b %d3
 	sub.l (gRadarScreenSizeY:w,%pc),%d3
 	cmp.l %a0,%d3
-	jle .L327
+	jle .L319
 	cmp.w #20,%d1
-	jle .L327
+	jle .L319
 	lea (10,%a1),%a1
 	moveq #0,%d1
 	move.b (%a1),%d1
@@ -4798,8 +4681,8 @@ doCollisions:
 	or.b 1(%a1),%d1
 	add.w #-8001,%d1
 	cmp.w #3998,%d1
-	jls .L324
-.L327:
+	jls .L316
+.L319:
 	add.l %d0,%d0
 	add.l %d2,%d0
 	lsl.l #3,%d0
@@ -4808,8 +4691,8 @@ doCollisions:
 	lea (%a4,%d0.l),%a0
 	add.l (NKClib_page:w,%pc),%a0
 	clr.b 8(%a0)
-	jra .L332
-.L324:
+	jra .L324
+.L316:
 	move.l %a2,-(%sp)
 	moveq #0,%d1
 	move.b (listDynDefender+12:w,%pc),%d1
@@ -4832,14 +4715,14 @@ doCollisions:
 	jsr (%a1)
 	lea (12,%sp),%sp
 	tst.l %d0
-	jeq .L332
+	jeq .L324
 	lea (destroySpaceship:w,%pc),%a1
 	movem.l (%sp)+,#23804
 	lea (40,%sp),%sp
 	jmp (%a1)
-.L322:
+.L314:
 	cmp.b #5,%d0
-	jne .L326
+	jne .L318
 	move.l %d2,%d0
 	add.l %d2,%d0
 	move.l %d0,%d1
@@ -4857,7 +4740,7 @@ doCollisions:
 	or.b 11(%a0),%d1
 	subq.w #1,%d1
 	cmp.w #510,%d1
-	jhi .L327
+	jhi .L319
 	lea (12,%a0),%a0
 	moveq #0,%d1
 	move.b (%a0),%d1
@@ -4868,15 +4751,15 @@ doCollisions:
 	move.w #231,%a1
 	sub.l (gRadarScreenSizeY:w,%pc),%a1
 	cmp.l %a0,%a1
-	jle .L327
+	jle .L319
 	cmp.w #20,%d1
-	jle .L327
-.L332:
+	jle .L319
+.L324:
 	move.b (%a2),%d0
 	move.l 64(%sp),%a1
 	move.l (%a1),60(%sp)
 	cmp.b #1,%d0
-	jne .L336
+	jne .L328
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -4903,7 +4786,7 @@ doCollisions:
 	or.l %d1,%d0
 	or.b 3(%a1),%d0
 	tst.l %d0
-	jne .L338
+	jne .L330
 	move.l (%a6),%d4
 	move.l %a4,%d3
 	moveq #0,%d7
@@ -4913,21 +4796,21 @@ doCollisions:
 	moveq #10,%d6
 	add.l %a0,%d6
 	lea (74,%a0),%a0
-.L339:
+.L331:
 	cmp.l 60(%sp),%d7
-	jlt .L341
-.L338:
+	jlt .L333
+.L330:
 	addq.l #1,%d2
 	lea (78,%a2),%a2
-	jra .L321
-.L326:
+	jra .L313
+.L318:
 	cmp.b #6,%d0
-	jne .L329
+	jne .L321
 	move.b 53(%a2),%d0
 	cmp.b #5,%d0
-	jeq .L330
+	jeq .L322
 	cmp.b #6,%d0
-	jne .L332
+	jne .L324
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d0,%d0
@@ -4947,15 +4830,15 @@ doCollisions:
 	addq.l #4,%sp
 	move.w (gTerrainOffsetY:w,%pc),%a0
 	move.l %d0,%d0
-	jpl .L369
+	jpl .L361
 	addq.l #1,%d0
-.L369:
+.L361:
 	asr.l #1,%d0
 	add.l %d0,%a0
 	cmp.l %d3,%a0
-	jlt .L332
-	jra .L367
-.L330:
+	jlt .L324
+	jra .L359
+.L322:
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -4977,19 +4860,19 @@ doCollisions:
 	lsl.l #8,%d1
 	or.b 57(%a0),%d1
 	cmp.w %d1,%d0
-	jgt .L332
+	jgt .L324
 	add.l (NKClib_page:w,%pc),%a0
 	clr.b 8(%a0)
-.L367:
+.L359:
 	clr.b 53(%a2)
 	lea (gNoOfEnemiesOnAbduction:w,%pc),%a0
 	subq.l #1,(%a0)
 	lea (gLastAbductionFrame:w,%pc),%a0
 	move.l (gFrame:w,%pc),(%a0)
-	jra .L332
-.L329:
+	jra .L324
+.L321:
 	cmp.b #4,%d0
-	jne .L332
+	jne .L324
 	move.l %a2,-(%sp)
 	moveq #0,%d1
 	move.b (listDynDefender+12:w,%pc),%d1
@@ -5012,14 +4895,14 @@ doCollisions:
 	jsr (%a1)
 	lea (12,%sp),%sp
 	tst.l %d0
-	jne .L320
+	jne .L312
 	move.b 53(%a2),%d0
 	cmp.b #2,%d0
-	jeq .L334
+	jeq .L326
 	cmp.b #3,%d0
-	jeq .L335
+	jeq .L327
 	cmp.b #1,%d0
-	jne .L332
+	jne .L324
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d0,%d0
@@ -5058,7 +4941,7 @@ doCollisions:
 	move.l %d7,%a1
 	sub.w %d1,%a1
 	cmp.l %d0,%a1
-	jlt .L332
+	jlt .L324
 	lea (54,%a0),%a1
 	moveq #0,%d0
 	move.b (%a1),%d0
@@ -5071,9 +4954,9 @@ doCollisions:
 	jsr (%a1)
 	addq.l #4,%sp
 	move.l %d0,%d0
-	jpl .L370
+	jpl .L362
 	addq.l #1,%d0
-.L370:
+.L362:
 	asr.l #1,%d0
 	lea (gTerrainOffsetY:w,%pc),%a1
 	add.w (%a1),%d0
@@ -5090,8 +4973,8 @@ doCollisions:
 	st (%a0)
 	st 1(%a0)
 	move.b #2,53(%a2)
-	jra .L332
-.L334:
+	jra .L324
+.L326:
 	move.l %d2,%a0
 	add.l %d2,%a0
 	add.l %a0,%a0
@@ -5113,7 +4996,7 @@ doCollisions:
 	lsl.l #8,%d1
 	or.b 57(%a0),%d1
 	cmp.w %d1,%d0
-	jgt .L332
+	jgt .L324
 	clr.w %d1
 	move.b 18(%a2),%d1
 	move.l (gRadarScreenPosY:w,%pc),%d0
@@ -5153,8 +5036,8 @@ doCollisions:
 	move.b #3,53(%a0)
 	move.b %d3,16(%a0)
 	move.b %d1,17(%a0)
-	jra .L332
-.L335:
+	jra .L324
+.L327:
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d0,%d0
@@ -5174,7 +5057,7 @@ doCollisions:
 	lsl.l #8,%d1
 	or.b 57(%a0),%d1
 	cmp.w %d1,%d0
-	jlt .L332
+	jlt .L324
 	move.b #4,53(%a2)
 	move.l (NKClib_page:w,%pc),%a1
 	clr.b 8(%a1,%a0.l)
@@ -5251,13 +5134,13 @@ doCollisions:
 | 0 "" 2
 #NO_APP
 	move.b #-11,-266.w
-	jra .L332
-.L341:
+	jra .L324
+.L333:
 	move.l %d3,%a1
 	cmp.b #6,(%a1)
-	jne .L340
+	jne .L332
 	cmp.b #5,53(%a1)
-	jne .L340
+	jne .L332
 	move.l %d3,-(%sp)
 	move.l %d5,%a1
 	moveq #0,%d0
@@ -5280,7 +5163,7 @@ doCollisions:
 	lea (12,%sp),%sp
 	move.l 42(%sp),%a0
 	tst.l %d0
-	jeq .L340
+	jeq .L332
 	move.l %d3,%d0
 	clr.w %d0
 	swap %d0
@@ -5309,14 +5192,14 @@ doCollisions:
 	move.b #6,53(%a1)
 	lea (gNoOfEnemiesOnAbduction:w,%pc),%a1
 	subq.l #1,(%a1)
-.L340:
+.L332:
 	addq.l #1,%d7
 	moveq #78,%d0
 	add.l %d0,%d3
-	jra .L339
-.L336:
+	jra .L331
+.L328:
 	cmp.b #3,%d0
-	jne .L338
+	jne .L330
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d0,%d0
@@ -5333,17 +5216,17 @@ doCollisions:
 	move.w %d1,%d7
 	move.l (NKClib_page:w,%pc),46(%sp)
 	tst.b 19(%a2)
-	jne .L343
+	jne .L335
 	cmp.w #500,%d1
-	jle .L344
-.L368:
+	jle .L336
+.L360:
 	move.l 46(%sp),%a1
 	clr.b 8(%a1,%a0.l)
-	jra .L344
-.L343:
+	jra .L336
+.L335:
 	cmp.w #89,%d1
-	jle .L368
-.L344:
+	jle .L360
+.L336:
 	move.l (%a6),76(%sp)
 	moveq #0,%d0
 	move.b (gGameStats+8:w,%pc),%d0
@@ -5397,11 +5280,11 @@ doCollisions:
 	move.w #12,%a1
 	add.l %a0,%a1
 	move.l %a1,72(%sp)
-.L345:
+.L337:
 	cmp.l 60(%sp),%d3
-	jlt .L350
+	jlt .L342
 	tst.b 59(%sp)
-	jeq .L338
+	jeq .L330
 	lea (gGameStats:w,%pc),%a0
 	move.l %d1,%d3
 	clr.w %d3
@@ -5430,11 +5313,11 @@ doCollisions:
 	lsr.l #8,%d1
 	move.b %d1,18(%a0)
 	move.b %d0,19(%a0)
-	jra .L338
-.L350:
+	jra .L330
+.L342:
 	move.l %d6,%a0
 	cmp.b #4,(%a0)
-	jne .L346
+	jne .L338
 	move.l %d3,%a0
 	add.l %d3,%a0
 	add.l %a0,%a0
@@ -5455,11 +5338,11 @@ doCollisions:
 	move.w %d7,%d4
 	ext.l %d4
 	cmp.l %a1,%d4
-	jgt .L346
+	jgt .L338
 	moveq #100,%d5
 	add.l %d5,%d4
 	cmp.l %a1,%d4
-	jlt .L346
+	jlt .L338
 	move.l %d6,%a1
 	moveq #0,%d4
 	move.b 18(%a1),%d4
@@ -5478,10 +5361,10 @@ doCollisions:
 	move.l %a1,%d4
 	sub.l 54(%sp),%d4
 	cmp.l %d5,%d4
-	jgt .L346
+	jgt .L338
 	add.l 54(%sp),%a1
 	cmp.l %d5,%a1
-	jlt .L346
+	jlt .L338
 	move.l 68(%sp),%a1
 	add.l 46(%sp),%a1
 	clr.b 8(%a1)
@@ -5495,7 +5378,7 @@ doCollisions:
 	add.l %d5,%d1
 	subq.l #1,%d0
 	tst.b %d4
-	jeq .L352
+	jeq .L344
 	lea (gGameStats:w,%pc),%a1
 	move.l %d1,%d4
 	clr.w %d4
@@ -5547,7 +5430,7 @@ doCollisions:
 	or.b 3(%a0),%d0
 	move.l %d0,%a0
 	tst.l %d0
-	jeq .L347
+	jeq .L339
 	move.b #5,53(%a0)
 	move.b (gFallSpeed+2:w,%pc),16(%a0)
 	move.b (gFallSpeed+3:w,%pc),17(%a0)
@@ -5566,7 +5449,7 @@ doCollisions:
 	move.l 42(%sp),%a0
 	move.b %d1,56(%a0)
 	move.b %d0,57(%a0)
-.L347:
+.L339:
 	move.l %d3,%d0
 	add.l %d3,%d0
 	move.l %d0,%d1
@@ -5576,9 +5459,9 @@ doCollisions:
 	sub.l %d3,%d1
 	add.l %d1,%d1
 	tst.b 20(%a3,%d1.l)
-	jeq .L353
+	jeq .L345
 	moveq #10,%d7
-.L348:
+.L340:
 	moveq #0,%d4
 	add.l %d0,%d0
 	add.l %d3,%d0
@@ -5591,7 +5474,7 @@ doCollisions:
 	add.l %a0,%d6
 	moveq #10,%d3
 	add.l %a0,%d3
-.L349:
+.L341:
 	lea (getRandom:w,%pc),%a0
 	move.l %a0,42(%sp)
 	jsr (%a0)
@@ -5602,9 +5485,9 @@ doCollisions:
 	moveq #-50,%d1
 	add.l %d1,%d0
 	move.l %d0,%d0
-	jpl .L371
+	jpl .L363
 	addq.l #1,%d0
-.L371:
+.L363:
 	asr.l #1,%d0
 	addq.l #1,%d0
 	move.w %d0,%a0
@@ -5636,22 +5519,22 @@ doCollisions:
 	addq.l #1,%d4
 	lea (24,%sp),%sp
 	cmp.l %d7,%d4
-	jne .L349
-	jra .L338
-.L353:
+	jne .L341
+	jra .L330
+.L345:
 	moveq #6,%d7
-	jra .L348
-.L352:
+	jra .L340
+.L344:
 	move.b #1,58(%sp)
 	move.b #1,59(%sp)
-.L346:
+.L338:
 	addq.l #1,%d3
 	moveq #78,%d4
 	add.l %d4,%d6
-	jra .L345
+	jra .L337
 	.size	doCollisions, .-doCollisions
 	.section	.rodata.str1.1
-.LC16:
+.LC13:
 	.string	"e"
 	.text
 	.align	2
@@ -5675,25 +5558,25 @@ updateRadar:
 	move.l %a0,48(%sp)
 	lea (gRadarScreenSizeX:w,%pc),%a1
 	move.l %a1,%d2
-.L373:
+.L365:
 	move.l (%a2),%a0
 	add.l (%a3),%a0
 	cmp.l %a0,%d0
-	jle .L374
+	jle .L366
 	moveq #-12,%d0
 	add.l %a0,%d0
-.L375:
+.L367:
 	move.l (%a2),%d1
 	move.l %d1,%a0
 	add.l (%a3),%a0
 	subq.l #2,%a0
 	cmp.l %a0,%d0
-	jlt .L376
-.L377:
+	jlt .L368
+.L369:
 	move.l (%a2),%d0
 	addq.l #1,%d0
 	cmp.l %d0,%d1
-	jle .L378
+	jle .L370
 #APP
 | 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -5818,14 +5701,14 @@ updateRadar:
 	move.l %a0,64(%sp)
 	lea (DebugPrintPos:w,%pc),%a0
 	move.l %a0,68(%sp)
-.L379:
+.L371:
 	move.l 52(%sp),%a0
 	cmp.l (%a0),%d3
-	jlt .L387
+	jlt .L379
 	movem.l (%sp)+,#23804
 	lea (32,%sp),%sp
 	rts
-.L374:
+.L366:
 	move.l 48(%sp),%a0
 	move.l (%a0),%d1
 #APP
@@ -5862,8 +5745,8 @@ updateRadar:
 #NO_APP
 	move.b #16,-288.w
 	addq.l #1,%d0
-	jra .L373
-.L376:
+	jra .L365
+.L368:
 	move.l 48(%sp),%a0
 	move.l (%a0),%d1
 #APP
@@ -5900,8 +5783,8 @@ updateRadar:
 #NO_APP
 	move.b #16,-288.w
 	addq.l #1,%d0
-	jra .L375
-.L378:
+	jra .L367
+.L370:
 	move.l 48(%sp),%a0
 	move.l (%a0),%d0
 #APP
@@ -5938,14 +5821,14 @@ updateRadar:
 #NO_APP
 	move.b #16,-288.w
 	addq.l #1,%d1
-	jra .L377
-.L387:
+	jra .L369
+.L379:
 	move.l %d5,%a1
 	move.b (%a1),%d0
 	cmp.b #1,%d0
-	jeq .L380
+	jeq .L372
 	cmp.b #4,%d0
-	jne .L381
+	jne .L373
 	move.l 48(%sp),%a0
 	move.l (%a0),%d6
 	move.l %d3,%d4
@@ -5988,24 +5871,24 @@ updateRadar:
 	jsr (%a4)
 	addq.l #8,%sp
 	tst.l %d0
-	jge .L382
+	jge .L374
 	add.l #255,%d0
-.L382:
+.L374:
 	asr.l #8,%d0
 	move.l (%a2),%d4
 	addq.l #5,%d4
 	add.l %d0,%d4
 	cmp.l %d6,%d7
-	jge .L383
+	jge .L375
 	clr.l -(%sp)
 	move.l %d7,-(%sp)
-	pea (.LC16:w,%pc)
+	pea (.LC13:w,%pc)
 	pea 210.w
 	clr.l -(%sp)
 	move.l 88(%sp),%a0
 	jsr (%a0)
 	lea (20,%sp),%sp
-.L383:
+.L375:
 #APP
 | 233 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6027,7 +5910,7 @@ updateRadar:
 	move.b %d4,-266.w
 	move.l %d5,%a1
 	tst.b 53(%a1)
-	jeq .L384
+	jeq .L376
 #APP
 | 434 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6052,19 +5935,19 @@ updateRadar:
 | 0 "" 2
 #NO_APP
 	move.b #-3,-288.w
-.L385:
+.L377:
 #APP
 | 434 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
 | 0 "" 2
 #NO_APP
 	move.b #1,-192.w
-.L381:
+.L373:
 	addq.l #1,%d3
 	moveq #78,%d0
 	add.l %d0,%d5
-	jra .L379
-.L384:
+	jra .L371
+.L376:
 #APP
 | 434 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6077,8 +5960,8 @@ updateRadar:
 | 0 "" 2
 #NO_APP
 	move.b #-88,-288.w
-	jra .L385
-.L380:
+	jra .L377
+.L372:
 	move.l %d3,%d6
 	add.l %d3,%d6
 	add.l %d6,%d6
@@ -6122,9 +6005,9 @@ updateRadar:
 	jsr (%a4)
 	addq.l #8,%sp
 	tst.l %d0
-	jge .L386
+	jge .L378
 	add.l #255,%d0
-.L386:
+.L378:
 	asr.l #8,%d0
 	move.l (%a2),%d1
 	addq.l #5,%d1
@@ -6166,7 +6049,7 @@ updateRadar:
 | 0 "" 2
 #NO_APP
 	move.b #-84,-288.w
-	jra .L381
+	jra .L373
 	.size	updateRadar, .-updateRadar
 	.align	2
 	.globl	prep
@@ -6192,7 +6075,7 @@ prep:
 	lea (NKClib_page:w,%pc),%a2
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L389
+	jne .L381
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6200,7 +6083,7 @@ prep:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L390:
+.L382:
 	lea (gGameStats:w,%pc),%a0
 	clr.b (%a0)
 	clr.b 1(%a0)
@@ -6247,7 +6130,7 @@ prep:
 	move.b #6,-288.w
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L391
+	jne .L383
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6255,7 +6138,7 @@ prep:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L392:
+.L384:
 #APP
 | 227 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6267,7 +6150,7 @@ prep:
 	move.b #6,-288.w
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L393
+	jne .L385
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6275,7 +6158,7 @@ prep:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L394:
+.L386:
 	lea (drawStaticGraphics:w,%pc),%a0
 	jsr (%a0)
 	clr.w %d0
@@ -6305,7 +6188,7 @@ prep:
 	move.l (%sp)+,%a2
 	addq.l #4,%sp
 	rts
-.L389:
+.L381:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6314,8 +6197,8 @@ prep:
 	move.b #16,-320.w
 	moveq #1,%d0
 	move.l %d0,(%a2)
-	jra .L390
-.L391:
+	jra .L382
+.L383:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6324,8 +6207,8 @@ prep:
 	move.b #16,-320.w
 	moveq #1,%d0
 	move.l %d0,(%a2)
-	jra .L392
-.L393:
+	jra .L384
+.L385:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6334,7 +6217,7 @@ prep:
 	move.b #16,-320.w
 	moveq #1,%d0
 	move.l %d0,(%a2)
-	jra .L394
+	jra .L386
 	.size	prep, .-prep
 	.align	2
 	.globl	prep2
@@ -6364,7 +6247,7 @@ prep2:
 	rts
 	.size	prep2, .-prep2
 	.section	.rodata.str1.1
-.LC17:
+.LC14:
 	.string	"D E F E N D E R"
 	.text
 	.align	2
@@ -6373,7 +6256,7 @@ prep2:
 showSplashScreen:
 	pea 2.w
 	clr.l -(%sp)
-	pea (.LC17:w,%pc)
+	pea (.LC14:w,%pc)
 	pea 128.w
 	pea 176.w
 	lea (DebugPrintPos:w,%pc),%a0
@@ -6431,7 +6314,7 @@ drawTerrain:
 	lea (__modsi3:w,%pc),%a0
 	move.l %a0,%d4
 	lea (GDP_DRAWTO:w,%pc),%a4
-.L399:
+.L391:
 	move.w %d2,%a2
 	pea 500.w
 	pea (%a2,%d3.l)
@@ -6448,7 +6331,7 @@ drawTerrain:
 	add.w #64,%d2
 	addq.l #8,%sp
 	cmp.w #575,%d2
-	jle .L399
+	jle .L391
 #APP
 | 434 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -6606,22 +6489,22 @@ initLevel:
 	lea (gLastAbductionFrame:w,%pc),%a0
 	move.l #-999,(%a0)
 	lea (gGameStats:w,%pc),%a0
-	moveq #0,%d2
-	move.b (gGameStats+4:w,%pc),%d2
-	lsl.w #8,%d2
-	swap %d2
-	clr.w %d2
 	moveq #0,%d0
-	move.b (gGameStats+5:w,%pc),%d0
+	move.b (gGameStats+4:w,%pc),%d0
+	lsl.w #8,%d0
 	swap %d0
 	clr.w %d0
-	or.l %d0,%d2
-	moveq #0,%d0
-	move.b (gGameStats+6:w,%pc),%d0
-	lsl.l #8,%d0
+	moveq #0,%d2
+	move.b (gGameStats+5:w,%pc),%d2
+	swap %d2
+	clr.w %d2
 	or.l %d2,%d0
 	moveq #0,%d2
-	move.b (gGameStats+7:w,%pc),%d2
+	move.b (gGameStats+6:w,%pc),%d2
+	lsl.l #8,%d2
+	or.l %d0,%d2
+	moveq #0,%d0
+	move.b (gGameStats+7:w,%pc),%d0
 	or.l %d0,%d2
 	add.l %d2,%d2
 	move.l %d2,%d3
@@ -6643,23 +6526,9 @@ initLevel:
 	moveq #0,%d4
 	move.l %a0,%a4
 	lea (getRandom:w,%pc),%a3
-.L402:
+.L394:
 	cmp.l %d3,%d4
-	jlt .L403
-	addq.l #6,%d2
-	move.l %d2,%d1
-	clr.w %d1
-	swap %d1
-	lsr.w #8,%d1
-	move.b %d1,16(%a4)
-	move.l %d2,%d1
-	clr.w %d1
-	swap %d1
-	move.b %d1,17(%a4)
-	move.l %d2,%d1
-	lsr.l #8,%d1
-	move.b %d1,18(%a4)
-	move.b %d2,19(%a4)
+	jlt .L395
 	pea (SPRITE_ENEMYSHIP_FINAL:w,%pc)
 	clr.l -(%sp)
 	clr.l -(%sp)
@@ -6671,11 +6540,27 @@ initLevel:
 	move.b #7,18(%a0)
 	move.b #1,20(%a0)
 	move.b #-6,5(%a0)
+	move.l %d2,%d0
+	addq.l #6,%d0
+	add.l %d0,%d0
+	move.l %d0,%d1
+	clr.w %d1
+	swap %d1
+	lsr.w #8,%d1
+	move.b %d1,16(%a4)
+	move.l %d0,%d1
+	clr.w %d1
+	swap %d1
+	move.b %d1,17(%a4)
+	move.l %d0,%d1
+	lsr.l #8,%d1
+	move.b %d1,18(%a4)
+	move.b %d0,19(%a4)
 	lea (24,%sp),%sp
 	moveq #50,%d3
 	lea (getTerrainY:w,%pc),%a6
 	lea (gTerrainOffsetY:w,%pc),%a4
-.L404:
+.L396:
 	jsr (%a3)
 	move.l %d0,%d2
 	add.l %d0,%d2
@@ -6720,11 +6605,11 @@ initLevel:
 	lea (24,%sp),%sp
 	moveq #60,%d0
 	cmp.l %d3,%d0
-	jne .L404
+	jne .L396
 	lea (drawStaticGraphics:w,%pc),%a1
 	movem.l (%sp)+,#23612
 	jmp (%a1)
-.L403:
+.L395:
 	jsr (%a3)
 	pea (SPRITE_ENEMYSHIP_FINAL:w,%pc)
 	clr.l -(%sp)
@@ -6742,7 +6627,7 @@ initLevel:
 	move.b #-6,5(%a0)
 	addq.l #1,%d4
 	lea (24,%sp),%sp
-	jra .L402
+	jra .L394
 	.size	initLevel, .-initLevel
 	.align	2
 	.globl	doAbduction
@@ -6753,18 +6638,18 @@ doAbduction:
 	lea (gTick:w,%pc),%a0
 	moveq #49,%d0
 	cmp.l (%a0),%d0
-	jge .L406
+	jge .L398
 	lea (gNoOfEnemiesOnAbduction:w,%pc),%a2
 	lea (gMaxEnemiesOnAbduction:w,%pc),%a0
 	move.l (%a2),%a1
 	cmp.l (%a0),%a1
-	jge .L406
+	jge .L398
 	lea (gLastAbductionFrame:w,%pc),%a0
 	move.l (%a0),%d0
 	add.l (gNoOfAbductionFramePause:w,%pc),%d0
 	lea (gFrame:w,%pc),%a0
 	cmp.l (%a0),%d0
-	jge .L406
+	jge .L398
 	lea (gNoOfDynObj:w,%pc),%a6
 	move.l (%a6),%d2
 	lea (getRandom:w,%pc),%a0
@@ -6792,19 +6677,19 @@ doAbduction:
 	add.l %a0,%a0
 	lea (listDynDefender:w,%pc),%a3
 	cmp.b #4,(%a0,%a3.l)
-	jne .L406
+	jne .L398
 	lea (%a3,%a0.l),%a0
 	tst.b 53(%a0)
-	jne .L406
+	jne .L398
 	move.l (%a6),%d6
 	move.l %a3,%a6
 	moveq #0,%d4
 	moveq #-1,%d1
 	move.l #999999,%d5
 	lea (10,%a0),%a0
-.L410:
+.L402:
 	cmp.l %d6,%d4
-	jlt .L413
+	jlt .L405
 	move.l %d2,%d0
 	add.l %d2,%d0
 	add.l %d3,%d0
@@ -6855,7 +6740,7 @@ doAbduction:
 	move.b %d0,(%a6)
 	move.b %d4,57(%a1)
 	addq.l #1,%d1
-	jeq .L406
+	jeq .L398
 	lea (10,%a1),%a6
 	moveq #0,%d0
 	move.b (%a6),%d0
@@ -6878,9 +6763,9 @@ doAbduction:
 	jsr (%a4)
 	addq.l #8,%sp
 	tst.l %d0
-	jne .L414
+	jne .L406
 	moveq #1,%d0
-.L414:
+.L406:
 	add.l %d2,%d2
 	add.l %d3,%d2
 	lsl.l #3,%d2
@@ -6899,15 +6784,15 @@ doAbduction:
 	move.b %d0,1(%a0)
 	move.b #1,53(%a3)
 	addq.l #1,(%a2)
-.L406:
+.L398:
 	movem.l (%sp)+,#23804
 	addq.l #4,%sp
 	rts
-.L413:
+.L405:
 	cmp.b #6,(%a6)
-	jne .L411
+	jne .L403
 	tst.b 53(%a6)
-	jne .L411
+	jne .L403
 	moveq #0,%d0
 	move.b (%a0),%d0
 	lsl.l #8,%d0
@@ -6929,35 +6814,35 @@ doAbduction:
 	move.l 40(%sp),%a1
 	sub.w %d0,%a1
 	move.l %a1,%d0
-	jge .L412
+	jge .L404
 	neg.l %d0
-.L412:
+.L404:
 	cmp.l %d0,%d5
-	jle .L411
+	jle .L403
 	move.l %d4,%d1
 	move.l %d0,%d5
-.L411:
+.L403:
 	addq.l #1,%d4
 	lea (78,%a6),%a6
-	jra .L410
+	jra .L402
 	.size	doAbduction, .-doAbduction
 	.section	.rodata.str1.1
-.LC18:
+.LC15:
 	.string	"G A M E   O V E R"
-.LC19:
-	.string	"doJoystick"
-.LC20:
-	.string	"updateRadar"
-.LC21:
-	.string	"drawTerrain"
-.LC22:
-	.string	"clearDynObj"
-.LC23:
-	.string	"drawDynObj"
-.LC24:
+.LC16:
 	.string	"ATTACK WAVE"
-.LC25:
+.LC17:
 	.string	" COMPLETED"
+.LC18:
+	.string	"doJoystick"
+.LC19:
+	.string	"updateRadar"
+.LC20:
+	.string	"drawTerrain"
+.LC21:
+	.string	"clearDynObj"
+.LC22:
+	.string	"drawDynObj"
 	.text
 	.align	2
 	.globl	iterate
@@ -6972,13 +6857,13 @@ iterate:
 	lea (syncIsUp:w,%pc),%a0
 	moveq #1,%d1
 	cmp.l (%a0),%d1
-	jne .L419
+	jne .L411
 	tst.b %d0
-	jne .L420
+	jne .L412
 	lea (syncCounter:w,%pc),%a1
 	addq.l #1,(%a1)
 	clr.l (%a0)
-.L420:
+.L412:
 	pea -1.w
 	lea (Timer_load:w,%pc),%a0
 	jsr (%a0)
@@ -6986,15 +6871,18 @@ iterate:
 	jsr (%a0)
 	lea (processJoystick:w,%pc),%a0
 	jsr (%a0)
+	lea (gGameState:w,%pc),%a0
+	move.l %a0,%d4
+	move.l (%a0),%d0
 	addq.l #4,%sp
-	lea (gGameState:w,%pc),%a4
+	move.l %a0,%a3
 	lea (NKClib_page:w,%pc),%a2
 	moveq #3,%d1
-	cmp.l (%a4),%d1
-	jne .L421
-	lea (gNoOfMournFrames:w,%pc),%a3
-	tst.l (%a3)
-	jlt .L422
+	cmp.l %d0,%d1
+	jne .L413
+	lea (gNoOfMournFrames:w,%pc),%a4
+	tst.l (%a4)
+	jlt .L414
 	lea (doMovements:w,%pc),%a0
 	jsr (%a0)
 	lea (doCollisionsShort:w,%pc),%a0
@@ -7005,7 +6893,7 @@ iterate:
 	jsr (%a0)
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L423
+	jne .L415
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7013,23 +6901,23 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L424:
+.L416:
 	lea (gTick:w,%pc),%a0
 	addq.l #1,(%a0)
 	lea (gFrame:w,%pc),%a0
 	addq.l #1,(%a0)
-	subq.l #1,(%a3)
-.L418:
+	subq.l #1,(%a4)
+.L410:
 	movem.l (%sp)+,#23804
 	lea (16,%sp),%sp
 	rts
-.L419:
+.L411:
 	tst.b %d0
-	jeq .L420
+	jeq .L412
 	moveq #1,%d0
 	move.l %d0,(%a0)
-	jra .L420
-.L423:
+	jra .L412
+.L415:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7038,11 +6926,11 @@ iterate:
 	move.b #16,-320.w
 	moveq #1,%d1
 	move.l %d1,(%a2)
-	jra .L424
-.L422:
-	lea (gGameStats:w,%pc),%a3
-	tst.b (%a3)
-	jlt .L426
+	jra .L416
+.L414:
+	lea (gGameStats:w,%pc),%a4
+	tst.b (%a4)
+	jlt .L418
 #APP
 | 227 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7054,7 +6942,7 @@ iterate:
 	move.b #6,-288.w
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L427
+	jne .L419
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7062,7 +6950,7 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L428:
+.L420:
 #APP
 | 227 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7093,7 +6981,8 @@ iterate:
 	or.l %d0,%d1
 	move.l %d1,-(%sp)
 	moveq #0,%d1
-	move.b (%a3),%d1
+	move.b (%a4),%d1
+.L446:
 	lsl.w #8,%d1
 	swap %d1
 	clr.w %d1
@@ -7121,10 +7010,10 @@ iterate:
 	lea (gDirection:w,%pc),%a0
 	clr.l (%a0)
 	moveq #2,%d0
-	move.l %d0,(%a4)
+	move.l %d0,(%a3)
 	addq.l #8,%sp
-	jra .L418
-.L427:
+	jra .L410
+.L419:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7133,8 +7022,8 @@ iterate:
 	move.b #16,-320.w
 	moveq #1,%d1
 	move.l %d1,(%a2)
-	jra .L428
-.L426:
+	jra .L420
+.L418:
 #APP
 | 222 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7149,15 +7038,15 @@ iterate:
 	move.b #4,-192.w
 	pea 2.w
 	clr.l -(%sp)
-	pea (.LC18:w,%pc)
+	pea (.LC15:w,%pc)
 	pea 128.w
 	pea 52.w
-	lea (DebugPrintPos:w,%pc),%a3
-	jsr (%a3)
+	lea (DebugPrintPos:w,%pc),%a4
+	jsr (%a4)
 	lea (20,%sp),%sp
 	moveq #1,%d1
 	cmp.l (%a2),%d1
-	jne .L429
+	jne .L421
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7165,17 +7054,17 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L430:
+.L422:
 	pea 2.w
 	clr.l -(%sp)
-	pea (.LC18:w,%pc)
+	pea (.LC15:w,%pc)
 	pea 128.w
 	pea 52.w
-	jsr (%a3)
+	jsr (%a4)
 	lea (20,%sp),%sp
 	moveq #100,%d0
 	clr.w %d1
-.L431:
+.L423:
 #APP
 | 726 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	1:addi #1, %d1
@@ -7192,7 +7081,7 @@ iterate:
 | 0 "" 2
 #NO_APP
 	subq.l #1,%d0
-	jne .L431
+	jne .L423
 #APP
 | 227 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7204,7 +7093,7 @@ iterate:
 	move.b #6,-288.w
 	moveq #1,%d1
 	cmp.l (%a2),%d1
-	jne .L432
+	jne .L424
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7212,7 +7101,7 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L433:
+.L425:
 #APP
 | 227 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7229,213 +7118,52 @@ iterate:
 #NO_APP
 	move.b #1,-192.w
 	moveq #5,%d1
-	move.l %d1,(%a4)
-	jra .L418
-.L429:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L430
-.L432:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L433
+	move.l %d1,(%a3)
+	jra .L410
 .L421:
-	lea (benchmark_i:w,%pc),%a3
-	clr.l (%a3)
-	pea (.LC19:w,%pc)
-	pea (benchmark_txt:w,%pc)
-	lea (strcpy:w,%pc),%a0
-	move.l %a0,%d6
-	jsr (%a0)
-	lea (Timer_lap:w,%pc),%a1
-	move.l %a1,%d5
-	jsr (%a1)
-	lea (benchmark_us:w,%pc),%a0
-	move.l %a0,%d4
-	move.l %d0,(%a0)
-	lea (benchmark_count:w,%pc),%a6
-	move.l (%a3),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	lea (count:w,%pc),%a1
-	move.l (%a1),(%a6,%d0.l)
-	clr.l (%a1)
-	lea (doMovements:w,%pc),%a0
-	move.l %a1,56(%sp)
-	jsr (%a0)
-	lea (doCollisions:w,%pc),%a0
-	jsr (%a0)
-	lea (updateRadar:w,%pc),%a0
-	jsr (%a0)
-	moveq #1,%d0
-	move.l %d0,(%a3)
-	pea (.LC20:w,%pc)
-	pea (benchmark_txt+25:w,%pc)
-	move.l %d6,%a0
-	jsr (%a0)
-	move.l %d5,%a1
-	jsr (%a1)
-	move.l %d4,%a0
-	move.l %d0,4(%a0)
-	move.l (%a3),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	clr.l (%a6,%d0.l)
-	lea (gTerrainIsDirty:w,%pc),%a1
-	move.l %a1,%d3
-	moveq #1,%d0
-	move.l %d0,(%a1)
 #APP
-| 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
 | 0 "" 2
 #NO_APP
-	move.b #1,-288.w
-	lea (gXPosWorldPrev:w,%pc),%a0
-	move.l (%a2),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	move.l %a0,%d7
-	move.l %d0,%a0
-	move.l (%a0,%d7.l),-(%sp)
-	lea (drawTerrain:w,%pc),%a1
-	move.l %a1,%d2
-	jsr (%a1)
+	move.b #16,-320.w
+	moveq #1,%d0
+	move.l %d0,(%a2)
+	jra .L422
+.L424:
 #APP
-| 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
 | 0 "" 2
 #NO_APP
-	move.b #0,-288.w
-	lea (gXPosWorld:w,%pc),%a0
-	move.l %a0,60(%sp)
-	move.l (%a0),-(%sp)
-	move.l %d2,%a1
-	jsr (%a1)
+	move.b #16,-320.w
+	moveq #1,%d0
+	move.l %d0,(%a2)
+	jra .L425
+.L413:
+	subq.l #1,%d0
+	jne .L426
 	move.l (%a2),%d2
-	move.l %d2,%d0
-	add.l %d2,%d0
-	add.l %d0,%d0
-	move.l %d0,%a0
-	move.l 64(%sp),%a1
-	move.l (%a1),(%a0,%d7.l)
-	move.l %d3,%a0
-	clr.l (%a0)
-	moveq #2,%d0
-	move.l %d0,(%a3)
-	pea (.LC21:w,%pc)
-	pea (benchmark_txt+50:w,%pc)
-	move.l %d6,%a0
-	jsr (%a0)
-	lea (32,%sp),%sp
-	move.l %d5,%a1
-	jsr (%a1)
-	move.l %d4,%a0
-	move.l %d0,8(%a0)
-	move.l (%a3),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	move.l 48(%sp),%d1
-	move.l %d1,%a1
-	move.l (%a1),(%a6,%d0.l)
-	clr.l (%a1)
-	lea (clearDynObj:w,%pc),%a0
-	move.l %a0,%d3
-	jsr (%a0)
-	moveq #3,%d0
-	move.l %d0,(%a3)
-	pea (.LC22:w,%pc)
-	pea (benchmark_txt+75:w,%pc)
-	move.l %d6,%a0
-	jsr (%a0)
-	move.l %d5,%a1
-	jsr (%a1)
-	move.l %d4,%a0
-	move.l %d0,12(%a0)
-	move.l (%a3),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	clr.l (%a6,%d0.l)
-	lea (drawDynObj:w,%pc),%a0
-	jsr (%a0)
-	moveq #4,%d0
-	move.l %d0,(%a3)
-	pea (.LC23:w,%pc)
-	pea (benchmark_txt+100:w,%pc)
-	move.l %d6,%a0
-	jsr (%a0)
-	move.l %d5,%a1
-	jsr (%a1)
-	move.l %d4,%a0
-	move.l %d0,16(%a0)
-	move.l (%a3),%d0
-	add.l %d0,%d0
-	add.l %d0,%d0
-	clr.l (%a6,%d0.l)
-	moveq #0,%d1
-	move.b (gGameStats+16:w,%pc),%d1
-	lsl.w #8,%d1
-	swap %d1
-	clr.w %d1
-	moveq #0,%d0
-	move.b (gGameStats+17:w,%pc),%d0
-	swap %d0
-	clr.w %d0
-	or.l %d0,%d1
-	moveq #0,%d0
-	move.b (gGameStats+18:w,%pc),%d0
-	lsl.l #8,%d0
-	or.l %d1,%d0
-	moveq #0,%d1
-	move.b (gGameStats+19:w,%pc),%d1
-	or.l %d1,%d0
-	lea (16,%sp),%sp
-	move.l %d3,%a3
-	lea (gNoOfMonstersForLevelChange:w,%pc),%a0
-	cmp.l (%a0),%d0
-	jgt .L434
-	lea (listDynDefender:w,%pc),%a0
-	lea 6(%a0,%d2.l),%a6
-	moveq #0,%d1
-	move.l %a0,%d3
-.L435:
-	clr.b 2(%a6)
-	move.b #1,(%a6)
-	tst.l %d2
 	seq %d0
-	ext.w %d0
-	move.w %d0,%d4
-	ext.l %d4
-	move.l %d1,%d0
-	add.l %d1,%d0
-	add.l %d0,%d0
-	add.l %d1,%d0
-	lsl.l #3,%d0
-	sub.l %d1,%d0
-	move.l %d0,%a0
-	add.l %d0,%a0
-	move.l %d3,%d0
-	sub.l %d4,%d0
-	move.b #1,6(%a0,%d0.l)
+	neg.b %d0
+	lea (listDynDefender:w,%pc),%a0
+	lea 6(%a0,%d2.l),%a0
+	moveq #0,%d1
+	and.l #255,%d0
+.L427:
+	clr.b 2(%a0)
+	move.b #1,(%a0)
+	move.l %a0,%a1
+	sub.l %d2,%a1
+	move.b #1,(%a1,%d0.l)
 	addq.l #1,%d1
-	lea (78,%a6),%a6
+	lea (78,%a0),%a0
 	cmp.l #150,%d1
-	jne .L435
-	jsr (%a3)
+	jne .L427
+	lea (clearDynObj:w,%pc),%a4
+	jsr (%a4)
 	subq.l #1,%d2
-	jne .L436
+	jne .L428
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7443,8 +7171,8 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L437:
-	jsr (%a3)
+.L429:
+	jsr (%a4)
 #APP
 | 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7476,21 +7204,21 @@ iterate:
 	move.b (gGameStats+7:w,%pc),%d1
 	or.l %d0,%d1
 	move.l %d1,-(%sp)
-	pea (.LC24:w,%pc)
+	pea (.LC16:w,%pc)
 	pea 135.w
 	pea 110.w
-	lea (DebugPrintPos:w,%pc),%a3
-	jsr (%a3)
+	lea (DebugPrintPos:w,%pc),%a4
+	jsr (%a4)
 	pea 2.w
 	clr.l -(%sp)
-	pea (.LC25:w,%pc)
+	pea (.LC17:w,%pc)
 	pea 100.w
 	pea 110.w
-	jsr (%a3)
+	jsr (%a4)
 	lea (40,%sp),%sp
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L438
+	jne .L430
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7498,10 +7226,10 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L439:
+.L431:
 	moveq #75,%d0
 	clr.w %d1
-.L440:
+.L432:
 #APP
 | 726 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	1:addi #1, %d1
@@ -7518,10 +7246,10 @@ iterate:
 | 0 "" 2
 #NO_APP
 	subq.l #1,%d0
-	jne .L440
+	jne .L432
 	moveq #1,%d0
 	cmp.l (%a2),%d0
-	jne .L441
+	jne .L433
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7529,7 +7257,7 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L442:
+.L434:
 #APP
 | 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7537,7 +7265,7 @@ iterate:
 #NO_APP
 	move.b #1,-288.w
 	moveq #100,%d0
-.L443:
+.L435:
 #APP
 | 233 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7582,7 +7310,7 @@ iterate:
 	move.b #16,-288.w
 	addq.b #1,%d0
 	cmp.b #-89,%d0
-	jne .L443
+	jne .L435
 #APP
 | 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7595,7 +7323,7 @@ iterate:
 | 0 "" 2
 #NO_APP
 	move.b #17,-282.w
-	lea (gGameStats:w,%pc),%a3
+	lea (gGameStats:w,%pc),%a2
 	moveq #0,%d2
 	move.b (gGameStats+4:w,%pc),%d2
 	lsl.w #8,%d2
@@ -7618,54 +7346,206 @@ iterate:
 	clr.w %d0
 	swap %d0
 	lsr.w #8,%d0
-	move.b %d0,4(%a3)
+	move.b %d0,4(%a2)
 	move.l %d2,%d0
 	clr.w %d0
 	swap %d0
-	move.b %d0,5(%a3)
+	move.b %d0,5(%a2)
 	move.l %d2,%d0
 	lsr.l #8,%d0
-	move.b %d0,6(%a3)
-	move.b %d2,7(%a3)
-	move.b #1,20(%a3)
+	move.b %d0,6(%a2)
+	move.b %d2,7(%a2)
+	move.b #1,20(%a2)
 	lea (initObj:w,%pc),%a0
 	jsr (%a0)
 	move.l %d2,-(%sp)
 	moveq #0,%d1
-	move.b (%a3),%d1
-	lsl.w #8,%d1
-	swap %d1
-	clr.w %d1
-	moveq #0,%d0
-	move.b (gGameStats+1:w,%pc),%d0
-	swap %d0
-	clr.w %d0
-	or.l %d0,%d1
-	moveq #0,%d0
-	move.b (gGameStats+2:w,%pc),%d0
-	lsl.l #8,%d0
-	or.l %d1,%d0
-	moveq #0,%d1
-	move.b (gGameStats+3:w,%pc),%d1
-	or.l %d0,%d1
-	move.l %d1,-(%sp)
-	lea (initLevel:w,%pc),%a0
+	move.b (%a2),%d1
+	jra .L446
+.L428:
+#APP
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #16,-320.w
+	moveq #1,%d1
+	move.l %d1,(%a2)
+	jra .L429
+.L430:
+#APP
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #16,-320.w
+	moveq #1,%d1
+	move.l %d1,(%a2)
+	jra .L431
+.L433:
+#APP
+| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #16,-320.w
+	moveq #1,%d1
+	move.l %d1,(%a2)
+	jra .L434
+.L426:
+	lea (benchmark_i:w,%pc),%a3
+	clr.l (%a3)
+	pea (.LC18:w,%pc)
+	pea (benchmark_txt:w,%pc)
+	lea (strcpy:w,%pc),%a0
+	move.l %a0,%d3
 	jsr (%a0)
-	lea (gXPosPlayer:w,%pc),%a0
-	moveq #56,%d0
+	lea (Timer_lap:w,%pc),%a1
+	move.l %a1,%d2
+	jsr (%a1)
+	lea (benchmark_us:w,%pc),%a6
+	move.l %d0,(%a6)
+	lea (benchmark_count:w,%pc),%a4
+	move.l (%a3),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	lea (count:w,%pc),%a0
+	move.l %a0,%d1
+	move.l (%a0),(%a4,%d0.l)
+	clr.l (%a0)
+	lea (doMovements:w,%pc),%a0
+	move.l %d1,56(%sp)
+	jsr (%a0)
+	lea (doCollisions:w,%pc),%a0
+	jsr (%a0)
+	lea (updateRadar:w,%pc),%a0
+	jsr (%a0)
+	moveq #1,%d0
+	move.l %d0,(%a3)
+	pea (.LC19:w,%pc)
+	pea (benchmark_txt+25:w,%pc)
+	move.l %d3,%a0
+	jsr (%a0)
+	move.l %d2,%a1
+	jsr (%a1)
+	move.l %d0,4(%a6)
+	move.l (%a3),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	clr.l (%a4,%d0.l)
+	lea (gTerrainIsDirty:w,%pc),%a0
+	move.l %a0,%d6
+	moveq #1,%d0
 	move.l %d0,(%a0)
-	lea (gYPosPlayer:w,%pc),%a0
-	moveq #120,%d1
-	move.l %d1,(%a0)
-	lea (gDirection:w,%pc),%a0
+#APP
+| 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #1,-288.w
+	lea (gXPosWorldPrev:w,%pc),%a0
+	move.l (%a2),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	move.l %a0,%d7
+	move.l %d0,%a0
+	move.l (%a0,%d7.l),-(%sp)
+	lea (drawTerrain:w,%pc),%a1
+	move.l %a1,%d5
+	jsr (%a1)
+#APP
+| 177 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
+	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
+| 0 "" 2
+#NO_APP
+	move.b #0,-288.w
+	lea (gXPosWorld:w,%pc),%a0
+	move.l %a0,60(%sp)
+	move.l (%a0),-(%sp)
+	move.l %d5,%a1
+	jsr (%a1)
+	move.l (%a2),%d5
+	move.l %d5,%d0
+	add.l %d5,%d0
+	add.l %d0,%d0
+	move.l %d0,%a0
+	move.l 64(%sp),%a1
+	move.l (%a1),(%a0,%d7.l)
+	move.l %d6,%a0
 	clr.l (%a0)
 	moveq #2,%d0
-	move.l %d0,(%a4)
-	addq.l #8,%sp
-.L434:
-	moveq #1,%d1
-	cmp.l (%a2),%d1
-	jne .L444
+	move.l %d0,(%a3)
+	pea (.LC20:w,%pc)
+	pea (benchmark_txt+50:w,%pc)
+	move.l %d3,%a0
+	jsr (%a0)
+	lea (32,%sp),%sp
+	move.l %d2,%a1
+	jsr (%a1)
+	move.l %d0,8(%a6)
+	move.l (%a3),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	move.l 48(%sp),%d1
+	move.l %d1,%a0
+	move.l (%a0),(%a4,%d0.l)
+	clr.l (%a0)
+	lea (clearDynObj:w,%pc),%a0
+	jsr (%a0)
+	moveq #3,%d0
+	move.l %d0,(%a3)
+	pea (.LC21:w,%pc)
+	pea (benchmark_txt+75:w,%pc)
+	move.l %d3,%a0
+	jsr (%a0)
+	move.l %d2,%a1
+	jsr (%a1)
+	move.l %d0,12(%a6)
+	move.l (%a3),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	clr.l (%a4,%d0.l)
+	lea (drawDynObj:w,%pc),%a0
+	jsr (%a0)
+	moveq #4,%d0
+	move.l %d0,(%a3)
+	pea (.LC22:w,%pc)
+	pea (benchmark_txt+100:w,%pc)
+	move.l %d3,%a0
+	jsr (%a0)
+	move.l %d2,%a1
+	jsr (%a1)
+	move.l %d0,16(%a6)
+	move.l (%a3),%d0
+	add.l %d0,%d0
+	add.l %d0,%d0
+	clr.l (%a4,%d0.l)
+	lea (getNoOfEnemies:w,%pc),%a0
+	jsr (%a0)
+	lea (gGameStats:w,%pc),%a0
+	move.l %d0,%d1
+	clr.w %d1
+	swap %d1
+	lsr.w #8,%d1
+	move.b %d1,16(%a0)
+	move.l %d0,%d1
+	clr.w %d1
+	swap %d1
+	move.b %d1,17(%a0)
+	move.l %d0,%d1
+	lsr.l #8,%d1
+	move.b %d1,18(%a0)
+	move.b %d0,19(%a0)
+	lea (16,%sp),%sp
+	lea (gNoOfMonstersForLevelChange:w,%pc),%a0
+	cmp.l (%a0),%d0
+	jgt .L436
+	moveq #1,%d0
+	move.l %d4,%a0
+	move.l %d0,(%a0)
+.L436:
+	subq.l #1,%d5
+	jne .L437
 #APP
 | 642 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7673,13 +7553,13 @@ iterate:
 #NO_APP
 	move.b #64,-320.w
 	clr.l (%a2)
-.L445:
+.L438:
 	lea (gTick:w,%pc),%a0
 	addq.l #1,(%a0)
 	lea (gFrame:w,%pc),%a0
 	addq.l #1,(%a0)
-	jra .L418
-.L436:
+	jra .L410
+.L437:
 #APP
 | 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
 	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
@@ -7688,37 +7568,7 @@ iterate:
 	move.b #16,-320.w
 	moveq #1,%d1
 	move.l %d1,(%a2)
-	jra .L437
-.L438:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d1
-	move.l %d1,(%a2)
-	jra .L439
-.L441:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d1
-	move.l %d1,(%a2)
-	jra .L442
-.L444:
-#APP
-| 652 "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h" 1
-	dc.w 0x0839, 0x0002, 0xFFFF, 0xFEE0, 0x67F6
-| 0 "" 2
-#NO_APP
-	move.b #16,-320.w
-	moveq #1,%d0
-	move.l %d0,(%a2)
-	jra .L445
+	jra .L438
 	.size	iterate, .-iterate
 	.align	2
 	.globl	_start
@@ -7741,16 +7591,16 @@ _start:
 	lea (gGameState:w,%pc),%a2
 	lea (count:w,%pc),%a3
 	lea (iterate:w,%pc),%a4
-.L454:
+.L448:
 	moveq #5,%d0
 	cmp.l (%a2),%d0
-	jne .L455
+	jne .L449
 	movem.l (%sp)+,#7168
 	rts
-.L455:
+.L449:
 	clr.l (%a3)
 	jsr (%a4)
-	jra .L454
+	jra .L448
 	.size	_start, .-_start
 	.globl	dauerfeuerprevent
 	.data
