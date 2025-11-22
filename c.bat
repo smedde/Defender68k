@@ -18,8 +18,16 @@ REM -Ttext=0x0 -Tdata=0x3000 -Tbss=0x3200
 REM Arduino
 REM C:\Users\USER\source\repos\NKCtransfer\NKCtransfer\bin\Debug\NKCtransfer COM3 2000000 18000 file.s19 START
 
-REM Ethernet
-tftp -i 192.168.178.23 PUT file.68k
+REM switch WiFi
+netsh wlan disconnect
+netsh wlan connect name="TP-Link_Extender"
+
+REM send file to NKC
+tftp -i 192.168.0.100 PUT file.68k
+
+REM switch WiFi back
+netsh wlan disconnect
+netsh wlan connect name="iJumeirah"
 
 REM C:\Users\USER>C:\Users\USER\source\repos\NKCtransfer\NKCtransfer\bin\Debug\NKCtransfer COM9 2000000 18000 C:\Users\USER\Desktop\gruss.s19
 REM C:\Users\USER\source\repos\NKCtransfer\NKCtransfer\bin\Debug\NKCtransfer COM9 2000000 Reset

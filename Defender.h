@@ -1,11 +1,12 @@
 
 #pragma once
 
-//source Defender.h
-//#define CPU 1   //1=68008 2=68000 4=68020
+#ifndef _WIN32
+	#define NKC
+#endif
 
-//int* endProg = 1; 
-//int endProgAdr = &endProg;
+//source Defender.h
+#define CPU 2   //1=68008 2=68000 4=68020
 
 #if defined(_WIN32)
 	static inline int count = 0; //for profiling
@@ -13,23 +14,22 @@
 	static int count = 0; //for profiling
 #endif
 
-//typedef unsigned short word; // .w
-
 #if defined(NKC)
 
-	//
-	__asm__("dc.b 0x4e, 0xF9");	// JMP
-	__asm__("dc.l 0x400 + _start");		// to start
+	//__asm__("dc.b 0x4e, 0xF9");	  // JMP to start
+	//__asm__("dc.l 0x400 + _start"); // this will make below bibl header off 1k boarder and invisible for GP
 
+	/*
 	//NKC bibl header
 	__asm__("dc.b 0x55, 0xAA, 0x01, 0x80");
 	__asm__("dc.b 'D', 'E', 'F', 'E', 'N', 'D', 'E', 'R' ");
 	__asm__("dc.l _start");  	//
-	__asm__("dc.l _bss_end");	//from likerscript
+	__asm__("dc.l _end");	//from likerscript
 	__asm__("dc.b 0x01");
 	__asm__("dc.b 0x01");
 	__asm__("dc.b 0x00, 0x00");
 	__asm__("dc.l 0x00");
+	*/
 
 	void static GDP_CLS();
 	void static GDP_SYNC_POS(); 
@@ -46,9 +46,9 @@
 	#include "C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h"
 	
 	//fixes for bugs in libgcc.a wrt relocation, not sure if still needed with gcc 8.2.1 (yes, when compiling relocativ)
-	#include "C:\src\NKC-SMEDLIBS-master\libc\divsi3.h"   
-	#include "C:\src\NKC-SMEDLIBS-master\libc\umodsi3.h"
-	#include "C:\src\NKC-SMEDLIBS-master\libc\mulsi3.h"
+//	#include "C:\src\NKC-SMEDLIBS-master\libc\divsi3.h"   
+//	#include "C:\src\NKC-SMEDLIBS-master\libc\umodsi3.h"
+//	#include "C:\src\NKC-SMEDLIBS-master\libc\mulsi3.h"
 
 	//#include <stdlib.h>
 	//#include <stdio.h>
@@ -65,8 +65,11 @@
 
 //common libs
 #include "C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h"
+#include "C:\src\NKC-SMEDLIBS-master\NKC_SOUND.h"      
 
 #ifdef NKC 
+	
+	#define MACRO_BEEP /**/
 
 	#define MACRO_TIMER_LAP(name) benchmark_i = __COUNTER__; \
 							strcpy(benchmark_txt[benchmark_i], (char*)name); \
@@ -74,10 +77,12 @@
 							benchmark_count[benchmark_i] = count; \
 							count = 0 
 
-    #define MACRO_ATTRIBUTE_PACKED() __attribute__ ((__packed__))	
+    #define MACRO_ATTRIBUTE_PACKED() /* __attribute__ ((__packed__)) */ /*DOES NOT WORK WITH GCC M68 -68000 NON RELOCATIVE*/	
 				
 
 #else
+
+	#define MACRO_BEEP  std::cout << (char) 0x07 << std::endl;; 
 
 	#define MACRO_TIMER_LAP(name) benchmark_i = __COUNTER__; \
 							strcpy_s(benchmark_txt[benchmark_i], (char*)name); \
@@ -96,6 +101,37 @@
 word FPMM = 10;  //fixed-point math multiplier, 10 bits = 1024
 
 
+//DEFENDER logo
+byte logo[20] = { 
+67,3,
+160,71,
+159,103,
+155,107,
+74,63,
+69,53,
+67,3,
+0x00};
+
+//DEFENDER logo
+byte logo1[50] = {
+159, 118,
+159, 153,
+156, 156,
+140, 151,
+140, 122,
+130, 120,
+129, 141,
+107, 133,
+106, 106,
+98, 102,
+94, 105,
+94, 134,
+68, 124,
+69, 70,
+159, 118,
+0x00};
+
+
 typedef enum { INTRO = 0, LEVELCHANGE = 1, PLAY = 2, MOURN = 3, PAUSE = 4, EXIT = 5 } MACRO_ATTRIBUTE_PACKED() GAMESTATE;
 typedef enum { RIGHT = 0, LEFT = 1, UP = 2,    DOWN = 3 } MACRO_ATTRIBUTE_PACKED() DIRECTION;
 
@@ -110,7 +146,7 @@ typedef enum {
 	PEOPLE     = 0x06,
 	FIRE       = 0x07
 	
-} MACRO_ATTRIBUTE_PACKED() OBJECT_TYPE_DEFENDER;
+} OBJECT_TYPE_DEFENDER;
 
 typedef enum {
 
@@ -122,7 +158,7 @@ typedef enum {
 	FALLING            = 0x05,
 	CARRIED			   = 0x06
 
-} MACRO_ATTRIBUTE_PACKED() PATH_TYPE;
+} PATH_TYPE;
 
 typedef struct GameStats
 {
@@ -133,7 +169,7 @@ typedef struct GameStats
 	int noOfEnemies;
 	byte isDirty;      //flag if changes happend
 
-} MACRO_ATTRIBUTE_PACKED() GameStats;
+} GameStats;
 
 #ifdef NKC 
 	typedef struct DynVisObjDefender DynVisObjDefender; //forward declaration as struct contains a ptr to same type
@@ -154,8 +190,10 @@ typedef struct DynVisObjDefender
 	word dYPos;
 
 	byte sizeY;  //size/2 of object in y direction, for accurate collision detection
-	byte speed;
-	byte phase;  //for movement pattern
+	int  speed;
+	byte phase; 
+	byte amplitude;
+	byte cycles;    //for movement pattern
 
 	byte direction;   //for laserbeams
 
@@ -180,7 +218,7 @@ typedef struct DynVisObjDefender
 
 	DynVisObjDefender* childObject; //for abducted people
 
-} MACRO_ATTRIBUTE_PACKED() DynVisObjDefender;
+} DynVisObjDefender;
 
 DynVisObjDefender listDynDefender[MAX_NO_DYN_OBJ];
 
@@ -236,6 +274,7 @@ int gNoOfEnemiesOnAbduction = 0;
 int gMaxEnemiesOnAbduction = 1;
 int gLastAbductionFrame = 0;
 int gNoOfAbductionFramePause = 100;
+int gNoOfAbductionsSaved = 0;
 
 int gNoOfMonstersForLevelChange = 2;
 
@@ -254,13 +293,13 @@ int gFireFrequencyFrame = 20;
 	void prep();
 #endif
 
-const int gXWorldSize = 4000; //2000 in each direction
+int gXWorldSize = 4000; //world size is 2000 in each direction
 
-int gXPosWorld = 10000;  //reference coordinate for visible world  
+int gXPosWorld = 10000;  //reference coordinate for visible world, game starts at world coordinate 10000
 int gXPosWorldPrev[2] = { 10000, 10000};
 
-const int gXPosWorldMin = 10000 - (gXWorldSize / 2);
-const int gXPosWorldMax = 10000 + (gXWorldSize / 2);
+int gXPosWorldMin =  8000; //10000 - (gXWorldSize / 2);
+int gXPosWorldMax = 12000; //10000 + (gXWorldSize / 2);
 
 word gTerrainOffsetY = 50;
 
@@ -272,14 +311,24 @@ int gRadarScreenSizeY = 20;
 
 int gTerrainIsDirty = TRUE;
 
-byte text_score[6]        = { 0x30, 0x30, 0x30, 0x30, 0x30, 0x00 };
-byte text_highScore[6]    = { 0x30, 0x30, 0x30, 0x30, 0x30, 0x00 };
-byte text_score_blanks[6] = { 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x00 };
+byte text_score[8]        = { 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x00, 0x00 };
+byte text_highScore[8]    = { 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x00, 0x00 };
+byte text_score_blanks[8] = { 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x00, 0x00 };
 
 byte numbers[22]  = { 0x30, 0x00, 0x31, 0x00, 0x32, 0x00, 0x33, 0x00, 0x34, 0x00, 0x35, 0x00, 0x36, 0x00, 0x37, 0x00, 0x38, 0x00, 0x39, 0x00, 0x40, 0x00 };
 byte numbers2[22] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x40, 0x00 };
 
 /* SPRITES */ 
+
+	//center
+	byte SPRITE_PEOPLE_1[20] = { v3NN, v1WW, v1SW, v1NE, v2EE, v2NN, v1WW, v2EE, v1SW, v2SS, v1SE, v1SS, v3NN, v1EE, v1SE, 0x00 };
+
+	//left
+	byte SPRITE_PEOPLE_2[20] = { 0x03, v1WW, 0x02, v1NE, v1NW, v1NE, v1SE, v1NN, v1NE, v1NW, v2EE, v1SW, v2SS, v1NE, v1EE, v1NE, v2SW, v2SS, 0x00 };
+
+	//right
+	byte SPRITE_PEOPLE_3[20] = { v3NN, v1WW, v1NW, v1SE, v2EE, v2NN, v1WW, v2EE, v1SW, v2SS, v1NE, v1EE, v1SE, v1NW, v1SW, v1SS, v1SE, 0x00 };
+
 
 	byte SPRITE_SPACESHIP_RIGHT[80] = { v3WW, v3WW, v3WW, v3WW, v2WW, v1NE, v1NW, v1NE, v1SS, v1NE, v2SS, v1EE, v3NN, v1EE, v3SS, v1EE, v3NN, v1EE,
 										v3SS, v1EE, v2NN, v1EE, v2SS, v1EE, v1NN, v1EE, v1SS, v3EE, v3EE, v2EE, 0x03, v1EE, 0x02, v1EE, 0x03, v1EE,
@@ -346,14 +395,103 @@ byte numbers2[22] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39
 									v1NW, v1WW, v1NW, v1WW, v1NW, v1WW, v1NW, v1WW,
 									v1EE, v1NE, v1EE, v1NE, v1EE, v1NE, v1EE, colWHITE, 0x00 };
 
-	byte SPRITE_PEOPLE[10] = { v3NN, v3EE, v3SS, v3SS, v3WW, v3NN, 0x00 };
+	//byte SPRITE_PEOPLE1[10] = { v3NN, v3EE, v3SS, v3SS, v3WW, v3NN, 0x00 };
 
 	//byte SPRITE_ENEMYSHIP_2[20] = { colYELLOW, vUP, v3NE, vDOWN, v3SS, v3SS, v3WW, v3WW, v3WW, v3WW, v3NN, v3NN, v3EE, v3EE, v3EE, v3EE, colWHITE, 0x00 };
 
-//convinience pointer to spaceship and thrusts
+//convinience pointers to spaceship and thrusts
 DynVisObjDefender* gPlayer; 
 DynVisObjDefender* gPlayerThrustRight;
 DynVisObjDefender* gPlayerThrustLeft;
+
+void drawLogo() {
+
+	int idx = 0;
+
+	GDP_MOVETO(logo[idx++], logo[idx++]);
+	while (logo[idx+1] != 0x00) {
+		GDP_DRAWTO(logo[idx++], logo[idx++]);	
+	}
+
+	idx = 0;
+	GDP_MOVETO(logo1[idx++], logo1[idx++]);
+	while (logo1[idx + 1] != 0x00) {
+		GDP_DRAWTO(logo1[idx++], logo1[idx++]);
+	}
+
+
+}
+
+
+
+
+
+void movePlayer(signed char x, signed char y) {
+
+	//border checks
+	if (x < 0) {
+		if ((gXPosWorld - x) <= (gXPosWorldMin + 32)) {
+			x = 0;
+		}
+	} else {
+		if ((gXPosWorld + x) >= (gXPosWorldMax - 512)) {
+			x = 0;
+		}
+	}
+
+	gXPosWorld += x;  //for terrain
+	
+	if (x != 0) {
+		gTerrainIsDirty = TRUE;
+	}	
+
+	gXPosPlayer -= x;
+	gYPosPlayer += y;
+
+	//thrust graphics
+	if (gDirection == RIGHT) {
+		gPlayer->actCmdListNo = 0;
+		
+		gPlayerThrustRight->actCmdListNo = 0;
+		gPlayerThrustRight->isDirty[NKClib_page] = TRUE;
+		gPlayerThrustLeft->actCmdListNo = 1;
+		gPlayerThrustLeft->isDirty[NKClib_page] = TRUE;
+	}
+	else {
+		gPlayer->actCmdListNo = 1;
+		
+		gPlayerThrustRight->actCmdListNo = 1;
+		gPlayerThrustRight->isDirty[NKClib_page] = TRUE;
+		gPlayerThrustLeft->actCmdListNo = 0;
+		gPlayerThrustLeft->isDirty[NKClib_page] = TRUE;
+	}
+
+	//clip spaceship movement to screen
+	if (gXPosPlayer <= 150) gXPosPlayer = 150;
+	if (gXPosPlayer >= 512 - 150) gXPosPlayer = 512 - 150;
+
+	if (gYPosPlayer <= 20) gYPosPlayer = 20;
+	if (gYPosPlayer >= 256 - 40) gYPosPlayer = 256 - 40;
+
+	gPlayerThrustLeft->xPos  = gXPosPlayer + 18;  //1
+	gPlayerThrustRight->xPos = gXPosPlayer - 18;  //2
+	
+	gPlayerThrustRight->yPos = gYPosPlayer;
+	gPlayerThrustLeft->yPos = gYPosPlayer;
+
+	if ((gTick % 10) == 0) {
+		if (gSpaceshipSpeed < gMaxSpaceshipSpeed) {
+
+			//if (gSpaceshipSpeed < 4) {
+			//	gSpaceshipSpeed += 2;
+			//} else {
+				gSpaceshipSpeed += 2;
+			//}
+		}
+	}
+}
+
+
 
 
 void printDebug() {
@@ -460,34 +598,34 @@ int sine_table[256] = {
 #define TABLE_SIZE 256    // sine lookup table size
 #define CYCLES 4         // number of sine oscillations
 
-//void doSinTest() {
-//
-//	int range = X_START - X_END;
-//
-//	for (int x = X_START; x >= X_END; x -= STEP) {
-//
-//		// Map x into sine table index with CYCLES repetitions
-//		int idx = (((X_START - x) * CYCLES * TABLE_SIZE) / range) % TABLE_SIZE;
-//		int sine_val = sine_table[idx];   // -1115..+1115
-//
-//		// Scale to screen coordinates
-//		int y = (HEIGHT / 2) + (AMPLITUDE * sine_val) / 1000;
-//
-//		// Draw point
-//		GDP_MOVETO(x - gXPosWorld, y);  CMD(v1EE);
-//	}
-//}
+void doSinTest() {
 
-int getSinPathY(int x) {
+	int range = X_START - X_END;
+
+	for (int x = X_START; x >= X_END; x -= STEP) {
+
+		// Map x into sine table index with CYCLES repetitions
+		int idx = (((X_START - x) * CYCLES * TABLE_SIZE) / range) % TABLE_SIZE;
+		int sine_val = sine_table[idx];   // -1115..+1115
+
+		// Scale to screen coordinates
+		int y = (HEIGHT / 2) + (AMPLITUDE * sine_val) / 1000;
+
+		// Draw point
+		GDP_MOVETO(x - gXPosWorld, y);  CMD(v1EE);
+	}
+}
+
+int getSinPathY(int x, int phase, int amp, int cycles) {
 
 	int range = X_START - X_END;
 
 	// Map x into sine table index with CYCLES repetitions
-	int idx = (((X_START - x) * CYCLES * TABLE_SIZE) / range) % TABLE_SIZE;
+	int idx = (((X_START - x + phase) * cycles * TABLE_SIZE) / range) % TABLE_SIZE;
 	int sine_val = sine_table[idx];   // -1115..+1115
 
 	// Scale to screen coordinates
-	int y = (HEIGHT / 2) + (AMPLITUDE * sine_val) / 1000;
+	int y = (HEIGHT / 2) + (amp * sine_val) / 1000;
 
 	return y;
 }
@@ -507,71 +645,6 @@ int pointInDynOby(int x, int y, DynVisObjDefender* o) {
 	return result;
 }
 
-void movePlayer(signed char x, signed char y) {
-
-	//border checks
-	if (x < 0) {
-		if ((gXPosWorld - x) <= (gXPosWorldMin + 32)) {
-			x = 0;
-		}
-	} else {
-		if ((gXPosWorld + x) >= (gXPosWorldMax - 512)) {
-			x = 0;
-		}
-	}
-
-	gXPosWorld += x;  //for terrain
-	
-	if (x != 0) {
-		gTerrainIsDirty = TRUE;
-	}	
-
-	gXPosPlayer -= x;
-	gYPosPlayer += y;
-
-	//thrust graphics
-	if (gDirection == RIGHT) {
-		gPlayer->actCmdListNo = 0;
-		
-		gPlayerThrustRight->actCmdListNo = 0;
-		gPlayerThrustRight->isDirty[NKClib_page] = TRUE;
-		gPlayerThrustLeft->actCmdListNo = 1;
-		gPlayerThrustLeft->isDirty[NKClib_page] = TRUE;
-	}
-	else {
-		gPlayer->actCmdListNo = 1;
-		
-		gPlayerThrustRight->actCmdListNo = 1;
-		gPlayerThrustRight->isDirty[NKClib_page] = TRUE;
-		gPlayerThrustLeft->actCmdListNo = 0;
-		gPlayerThrustLeft->isDirty[NKClib_page] = TRUE;
-	}
-
-	//clip spaceship movement to screen
-	if (gXPosPlayer <= 150) gXPosPlayer = 150;
-	if (gXPosPlayer >= 512 - 150) gXPosPlayer = 512 - 150;
-
-	if (gYPosPlayer <= 20) gYPosPlayer = 20;
-	if (gYPosPlayer >= 256 - 40) gYPosPlayer = 256 - 40;
-
-	gPlayerThrustLeft->xPos  = gXPosPlayer + 18;  //1
-	gPlayerThrustRight->xPos = gXPosPlayer - 18;  //2
-	
-	gPlayerThrustRight->yPos = gYPosPlayer;
-	gPlayerThrustLeft->yPos = gYPosPlayer;
-
-	if ((gTick % 10) == 0) {
-		if (gSpaceshipSpeed < gMaxSpaceshipSpeed) {
-
-			//if (gSpaceshipSpeed < 4) {
-			//	gSpaceshipSpeed += 2;
-			//} else {
-				gSpaceshipSpeed += 2;
-			//}
-		}
-	}
-}
-
 int gLastTickFired = -1;
 
 int joystickAccel = 0;
@@ -589,11 +662,11 @@ int dauerfeuerprevent = 5;
 //void doJoystickFire()      { laser(); 	addToSoundQueue(CHANNEL_C, sound_bing, sizeof(sound_bing) / sizeof(sound_bing[0]));  
 //void doJoystickFire()      { laser(); 	addToSoundQueue(CHANNEL_B, captain, sizeof(captain) / sizeof(captain[0]));  }
 
-void doJoystickFire()      { laser(); 	/*addToSoundQueue(CHANNEL_B, sonic, sizeof(sonic) / sizeof(sonic[0]));*/  }
+void doJoystickFire()      { laser(); 	/*addToSoundBuffer(&soundBufferA, sound_upFire_ChannelB, sizeof(sound_upFire_ChannelB));*/ }
 
-void doJoystickUp()        { movePlayer(0,  gSpaceshipSpeed * 1); /*addToSoundQueue(CHANNEL_A, sound_bang1, sizeof(sound_bang1) / sizeof(sound_bang1[0]));*/ }
+void doJoystickUp()        { movePlayer(0,  gSpaceshipSpeed * 1); /*addToSoundBuffer(&soundBufferA, sound_upFire_ChannelA, sizeof(sound_upFire_ChannelA)*/ }
 	
-void doJoystickDown()      { movePlayer(0,  gSpaceshipSpeed * -1); /*addToSoundQueue(CHANNEL_A, sound_bang2, sizeof(sound_bang2) / sizeof(sound_bang2[0]));*/ }
+void doJoystickDown()      { movePlayer(0,  gSpaceshipSpeed * -1); }
 
 void doJoystickRight()     { gDirection = RIGHT; movePlayer( gSpaceshipSpeed * 2, 0); /*addToSoundQueue(CHANNEL_A, sound_bang0, sizeof(sound_bang0) / sizeof(sound_bang0[0]));*/ }
 
@@ -643,11 +716,11 @@ void processKeyboard() {
 	byte keyd = KEY_REG;
 	byte keys = KEY_PORT_REG;  
 
-	pageFlip_2(); DebugPrintPos(10, 200, "   ", 0, NONE); 
+	/*pageFlip_2(); DebugPrintPos(10, 200, "   ", 0, NONE); 
 	pageFlip_2(); DebugPrintPos(10, 200, "   ", 0, NONE); 
 
 	pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX); 
-	pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX); 
+	pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX); */
 
 	//cursortasten NKC
 	/*if (keyd == 0x84) {keyd == 'd'}
@@ -656,9 +729,9 @@ void processKeyboard() {
 	if (keyd == 0x98) {keyd == 'x'}*/
 
 	//hotkeys
-	if (keyd == 'p') {exit(0);}
-	if (keyd == 0x9b) {exit(0);}  //ESC
-	
+	if (keyd == 0x9b) {gGameState = EXIT;}  //ESC
+	if (keyd == 'm') { silence(); clearSoundQueue(); } //mute
+
 	theKey = keyd;
 	//theKey = readKey();
 
@@ -737,49 +810,50 @@ void processKeyboard() {
 	#endif
 }
 
-void initMemory2() {
 
-#if defined (NKC)
-	
-	//clear BSS section
-	int* text_sta_i = &_text_sta;
-	int* bss_start_i = &_bss_sta;
-	int* bss_end_i = &_bss_end;
-
-	int size = bss_end_i - bss_start_i;
-	memset(bss_start_i, 0x00, size);
-
-
-	GDP_CSIZE(0x11);
-
-	int sta, end, siz;
-
-	sta = (int)&_text_sta;
-	end = (int)&_text_end;
-	siz = end - sta;
-	DebugPrintPos(0, 8 * 2, "text sta : $", sta , HEX); 
-	DebugPrintPos(0, 8 * 1, "text end : $", end , HEX); 
-	DebugPrintPos(0, 8 * 0, "text size:", siz, DEC); 
-
-	sta = (int)&_data_sta;
-	end = (int)&_data_end;
-	siz = end - sta;
-	DebugPrintPos(0, 8 * 6, "data sta : $", sta , HEX); 
-	DebugPrintPos(0, 8 * 5, "data end : $", end , HEX);
-	DebugPrintPos(0, 8 * 4, "data size:", siz, DEC);
-
-	sta = (int)&_bss_sta;
-	end = (int)&_bss_end;
-	siz = end - sta;
-	DebugPrintPos(0, 8 * 10, "bss sta : $", sta , HEX);
-	DebugPrintPos(0, 8 * 9,  "bss end : $", end , HEX);
-	DebugPrintPos(0, 8 * 8,  "bss size:", siz, DEC);
-
-	WAIT_MS(50 * 4);
-
-#endif
-
-}
+//void initMemory2() {
+//
+//#if defined (NKC)
+//	
+//	//clear BSS section
+//	int* text_sta_i = &_text_sta;
+//	int* bss_start_i = &_bss_sta;
+//	int* bss_end_i = &_bss_end;
+//
+//	int size = bss_end_i - bss_start_i;
+//	memset(bss_start_i, 0x00, size);
+//
+//
+//	GDP_CSIZE(0x11);
+//
+//	int sta, end, siz;
+//
+//	sta = (int)&_text_sta;
+//	end = (int)&_text_end;
+//	siz = end - sta;
+//	DebugPrintPos(0, 8 * 2, "text sta : $", sta , HEX); 
+//	DebugPrintPos(0, 8 * 1, "text end : $", end , HEX); 
+//	DebugPrintPos(0, 8 * 0, "text size:", siz, DEC); 
+//
+//	sta = (int)&_data_sta;
+//	end = (int)&_data_end;
+//	siz = end - sta;
+//	DebugPrintPos(0, 8 * 6, "data sta : $", sta , HEX); 
+//	DebugPrintPos(0, 8 * 5, "data end : $", end , HEX);
+//	DebugPrintPos(0, 8 * 4, "data size:", siz, DEC);
+//
+//	sta = (int)&_bss_sta;
+//	end = (int)&_bss_end;
+//	siz = end - sta;
+//	DebugPrintPos(0, 8 * 10, "bss sta : $", sta , HEX);
+//	DebugPrintPos(0, 8 * 9,  "bss end : $", end , HEX);
+//	DebugPrintPos(0, 8 * 8,  "bss size:", siz, DEC);
+//
+//	WAIT_MS(50 * 4);
+//
+//#endif
+//
+//}
 
 void drawStaticGraphics() {
 
@@ -871,7 +945,7 @@ void drawStaticGraphics() {
 
 void initObj() {
 
-	int size = sizeof(listDynDefender[0]);  // 88 byte
+	int size = sizeof(listDynDefender[0]);  // 96 byte
 
 	//clean and prep dyn list
 	for (int i = 0; i < MAX_NO_DYN_OBJ; i++) {
@@ -943,7 +1017,7 @@ void consolidateDynObj() {
 	}
 
 	//find last element
-	listPos = MAX_NO_DYN_OBJ;
+	listPos = MAX_NO_DYN_OBJ-1;
 	while (listDynDefender[listPos--].type == UNDEFF) {
 		gNoOfDynObj = listPos + 1;
 	}
@@ -1093,30 +1167,27 @@ void doMovements() {
 				e->isDirty[NKClib_page] = TRUE;
 				break;
 
-			/*case THRUST:
-				e->xPos = gXPosPlayer;
-				e->yPos = gYPosPlayer;
-				e->isDirty[NKClib_page] = TRUE;
-				break;*/
-
-			case LASERBEAM:
-				e->xPos += e->dXPos;
-				e->isDirty[NKClib_page] = TRUE;
-				break;
+		
 
 			case PEOPLE:
 
-				if (e->onPath == CARRIED) {
-					e->xPos = (gXPosPlayer + gXPosWorld) + 5;  //clamped to Spaceship
-					e->yPos = gYPosPlayer - 2;
-				} else {
-					e->yPos += e->dYPos;
-				}
+				if (e->onPath != NO_PATH) { //no movement if not on path
 
+					if (e->onPath == CARRIED) {
+						e->xPos = (gXPosPlayer + gXPosWorld) + 5;  //clamped to spaceship
+						e->yPos = gYPosPlayer - 2;				   // 
+					} else {
+						//all other path 
+						if (gTick % 3) { //only do every 3rd frame, to slow movement
+							e->yPos += e->dYPos;  
+						}
+					}				
+					//e->isDirty[NKClib_page] = TRUE;
+				}
 				e->isDirty[NKClib_page] = TRUE;
 				break;
 
-			case ENEMYSHIP: {
+			case ENEMYSHIP: 
 
 				//fire?
 				if ((gFrame % gFireFrequencyFrame) == 0) {  //fire frequency
@@ -1124,81 +1195,54 @@ void doMovements() {
 					//pick an enemyship 
 					int p = map(getRandom(), 0, 100, 0, gNoOfDynObj);
 
-					if (listDynDefender[p].type == ENEMYSHIP) {
+					DynVisObjDefender* o = &listDynDefender[p];
 
-						//fire!
-						DynVisObjDefender* o = &listDynDefender[p];
+					if ((o->type == ENEMYSHIP) && !(o->onPath)) {  //only if not on path
 
-						int dX = map(getRandom(), 0, 100, -20, 20);
-						int dY = map(getRandom(), 0, 100, -10, 10);
+						int dX = map(getRandom(), 0, 100, -15, 15);
+						int dY = map(getRandom(), 0, 100, -2, 2);
 
-						if (dX == 0) {dX =  1;}
-						if (dY == 0) {dY = -1;}
-
-						DynVisObjDefender* ptr = addDynObj(FIRE, o->xPos, o->yPos, dX, dY, SPRITE_FIRE);
-					}
-				}
-
-				if (e->onPath != NO_PATH) {
-
-					//move along path
-					e->xPos += e->dXPos;
-					e->yPos += e->dYPos;
-					e->isDirty[NKClib_page] = TRUE;
-
-					/*if (e->onPath == DIAGONAL_PATH) {
-						std::cout << "step xPos: " << e->xPos << std::endl;
-						//std::cout << "step yPos: " << e->yPos << std::endl;
-					}*/
-
-				} else {
-
-					//follow sin path
-					e->xPos -= e->speed;
-					e->yPos = getSinPathY(e->xPos + e->phase);
-
-					//if ((gXPosPlayer + gXPosWorld) > e->xPos) {  //which side, right or left ?
-				}
-
-				e->isDirty[NKClib_page] = TRUE;
-				break;
-
-				//move towards player
-				//int speed = getRandom() / 25;
-				//int d;
-
-				//int closestEnemyshipDistSq = 999999 + getRandom();
-
-				//DynVisObjDefender* ce = NULL;
-				//Quadrant q = UNDEF;
-
-				/*for (int p = 0; p < gNoOfDynObj; p++) {
-
-					ce = &listDynDefender[p];
-
-					if (ce->type == ENEMYSHIP) {
-
-						d = ((e->xPos - ce->xPos) * (e->xPos - ce->xPos)) + ((e->yPos - ce->yPos) * (e->yPos - ce->yPos));
-
-						if (d > 0) {
-
-							if (d < closestEnemyshipDistSq) {
-
-								closestEnemyshipDistSq = d;
-								//q = getQuadrant(ce->xPos-gXPosWorld - e->xPos-gXPosWorld, ce->yPos - e->yPos);
-
-								speed = getRandom() / 25;
+						if (dY != 0) {
+							if ((dX != 1) && (dX != -1)) {
+								if ((dX != 0) && (dY != 0)) {
+									DynVisObjDefender* ptr = addDynObj(FIRE, o->xPos, o->yPos, dX, dY, SPRITE_FIRE);
+									//std::cout << dX << " " << dY << std::endl;
+								}
 							}
 						}
 					}
-				}*/
+				}
 
-				/*int step = speed;
-				if ((closestEnemyshipDistSq > 0) && (closestEnemyshipDistSq < 500)) {
-					step = step * -1;
-				}*/
+				if (e->onPath == NO_PATH) {
 
-			}
+					//follow default path = sin path
+					e->xPos -= e->speed;
+					e->yPos = getSinPathY(e->xPos, e->phase, e->amplitude, e->cycles);
+
+				} else {
+
+					if (e->onPath == VERTICAL_UP_PATH) {
+
+						if (gTick % 3) { //only do every 3rd frame, to slow movement
+							e->xPos += e->dXPos;
+							e->yPos += e->dYPos;
+						}
+
+					}	else {
+
+						e->xPos += e->dXPos;
+						e->yPos += e->dYPos;
+					}
+
+				}
+
+				//bounce 
+				if ((e->xPos <  8200) || (e->xPos > 11800)) {
+				  e->speed = e->speed * -1;
+				};
+
+				e->isDirty[NKClib_page] = TRUE;
+				break;
 
 			case DEBRIS:
 				e->xPos += e->dXPos;
@@ -1209,6 +1253,11 @@ void doMovements() {
 			case FIRE:
 				e->xPos += e->dXPos;
 				e->yPos += e->dYPos;
+				e->isDirty[NKClib_page] = TRUE;
+				break;
+
+			case LASERBEAM:
+				e->xPos += e->dXPos;
 				e->isDirty[NKClib_page] = TRUE;
 				break;
 		}
@@ -1229,9 +1278,23 @@ void drawDynObj() {
 					if (e->type != LASERBEAM) {
 
 						//spaceship or enemy or debris or thrust or people or fire
+
+						if (e->type == PEOPLE) {
+
+							if (e->onPath == NO_PATH) {
+
+								int debug = 1;
+							}
+						}
+
 						if ((e->type == ENEMYSHIP) || (e->type == PEOPLE) || (e->type == FIRE)) {  //world coordinates
 							if ((e->xPos > gXPosWorld - 60) && (e->xPos < gXPosWorld + 512 + 60)) {
 								
+								if (e->type == PEOPLE) {
+									int test = 0;
+								}
+
+
 								CMDPRINT3(e->xPos - gXPosWorld, e->yPos, e->cmdList[e->actCmdListNo]);
 								e->xPosPage[NKClib_page] = e->xPos - gXPosWorld;
 								e->yPosPage[NKClib_page] = e->yPos;
@@ -1374,21 +1437,14 @@ void laser() {
 	//addToSoundQueue(CHANNEL_B, sound_bang, 312);
 	//addToSoundQueue(CHANNEL_C, sound_bang, 12);
 
-	/*playBeep(440, 1000);  
-	WAIT_MS(50);
-
-	playBeep(880, 500);  
-	WAIT_MS(50);
-
-	playBeep(220, 250);  
-	WAIT_MS(50);*/
-
 	//debug_printSoundQueue();
 
 	//updateGameScore(10);
 }
 
 void destroySpaceship() {
+
+	return;
 
 	//kill all objects
 	for (int i = 0; i < gNoOfDynObj; i++) {   
@@ -1431,7 +1487,6 @@ void doCollisionsShort() {
 		}
 	}
 }
-
 
 void doCollisions() {
 
@@ -1489,6 +1544,8 @@ void doCollisions() {
 					gNoOfEnemiesOnAbduction--;
 					//updateGameStats(gScoreSavedPeople);  //why not ???
 					gLastAbductionFrame = gFrame;
+					MACRO_BEEP
+//extra points
 				}
 				break;  //check !
 			}
@@ -1509,9 +1566,9 @@ void doCollisions() {
 			}
 
 			//remove if out of screen
-			if (e->xPos < 8000) {  //CHECK
-				e->alive[NKClib_page] = FALSE;
-			}
+			//if (e->xPos < 8000) {  //CHECK
+			//	e->alive[NKClib_page] = FALSE;
+			//}
 			
 			switch (e->onPath) {
 
@@ -1525,7 +1582,9 @@ void doCollisions() {
 						e->dXPos = 0;
 						e->dYPos = -1;
 						e->onPath = VERTICAL_DOWN_PATH;
-					}
+
+						e->xPos = e->targetXPos;  //fix: snap x pos, y is hoover distance
+					}   
 					break;
 
 				case VERTICAL_DOWN_PATH:
@@ -1533,9 +1592,8 @@ void doCollisions() {
 					//target reached?, its enough to ckeck y
 					if ((e->yPos <= e->targetYPos)) {
 
-					
 						//set a new target position and path and speed
-						e->targetYPos = gRadarScreenPosY - e->sizeY;
+						e->targetYPos = gRadarScreenPosY - e->sizeY -1; //check if sizeY is correct for final shape
 						e->dXPos = 0;
 						e->dYPos = gUpSpeed;
 						e->onPath = VERTICAL_UP_PATH;
@@ -1543,7 +1601,7 @@ void doCollisions() {
 						
 						//modify people's dY
 						e->childObject->dYPos = gUpSpeed;
-
+						e->childObject->isCyclic = TRUE;   //start wiggel
 					}
 					break;
 
@@ -1562,11 +1620,14 @@ void doCollisions() {
 						gLastAbductionFrame = gFrame;
 						gGameStats.noOfEnemies--;    //Enemy gone with abduction
 						
-						//std::cout << "diff final xPos: " << (e->targetXPos - e->xPos) << std::endl;
-						//std::cout << "diff final yPos: " << (e->targetYPos - e->yPos) << std::endl;
+						//addToSoundBuffer(&soundBufferA, super_sonic_OFF, sizeof(super_sonic_OFF));
+						//playSound(1);   //to get sonic_off processed 
+				
+						//std::cout << "diff final target xPos: " << (e->xPos) << std::endl;
+						//std::cout << "diff final child  xPos: " << (e->childObject->xPos) << std::endl;
 
 						//whats this ???
-						GDP_MOVETO(400, 245);
+						//GDP_MOVETO(400, 245);
 						//CMD(0x01); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x0a); CMD(0x00);
 
 
@@ -1583,7 +1644,7 @@ void doCollisions() {
 			//int terrainHeight = gTerrainOffsetY + (getTerrainY(shipXPos) / 2);
 
 			//spaceship picks up falling people
-			if (e->childObject == NULL) {  //only if not carry any person yet
+			//if (e->childObject == NULL) {  //only if not carry any person yet   --no, can carry multiple people
 
 				//look forfalling person
 				for (int i = 0; i < gNoOfDynObj; i++) {
@@ -1603,11 +1664,15 @@ void doCollisions() {
 								o->onPath = CARRIED;
 
 								gNoOfEnemiesOnAbduction--;
+								gNoOfAbductionsSaved++;
+
+								MACRO_BEEP;
+//give points
 							}
 						}
 					}
 				}
-			}
+			//}
 		}
 
 		if (e->type == LASERBEAM) {
@@ -1657,6 +1722,9 @@ void doCollisions() {
 
 						if (o->noOfHits >= 1) {
 
+							//play explosion
+							addToSoundBuffer(&soundBufferA, sound_upFire_ChannelB, sizeof(sound_upFire_ChannelB));
+
 							//clean
 							o->alive[NKClib_page] = FALSE;	//kill enemyship
 							o->isDirty[NKClib_page] = TRUE;
@@ -1703,17 +1771,20 @@ void updateRadar() {
 
 	//top lines
 	for (int y = gRadarScreenPosY + gRadarScreenSizeY - 3; y < gRadarScreenPosY + gRadarScreenSizeY + 1; y++) {
-		GDP_MOVETO(gRadarScreenPosX, y);  /*GDP_DRAWTO(gRadarScreenPosX + gRadarScreenSizeX, y);*/ GDP_HLINE(gRadarScreenSizeX);
+		GDP_MOVETO(gRadarScreenPosX, y);
+		GDP_HLINE(gRadarScreenSizeX);
 	}
 
 	//mid section
-	for (int y = gRadarScreenPosY + gRadarScreenSizeY - 12; y <= gRadarScreenPosY + gRadarScreenSizeY - 3; y++) {
-		GDP_MOVETO(gRadarScreenPosX, y);  /*GDP_DRAWTO(gRadarScreenPosX + gRadarScreenSizeX, y);*/ GDP_HLINE(gRadarScreenSizeX);
+	for (int y = gRadarScreenPosY + gRadarScreenSizeY - 13; y <= gRadarScreenPosY + gRadarScreenSizeY - 3; y++) {
+		GDP_MOVETO(gRadarScreenPosX, y);
+		GDP_HLINE(gRadarScreenSizeX);
 	}
 
 	//bottom line
 	for (int y = gRadarScreenPosY; y <= gRadarScreenPosY + 1; y++) {
-		GDP_MOVETO(gRadarScreenPosX, y);  /*GDP_DRAWTO(gRadarScreenPosX + gRadarScreenSizeX, y);*/ GDP_HLINE(gRadarScreenSizeX);
+		GDP_MOVETO(gRadarScreenPosX, y); 
+		GDP_HLINE(gRadarScreenSizeX);
 	}
 	CMD(0x00);
 
@@ -1729,7 +1800,7 @@ void updateRadar() {
 	GDP_MOVETO(x1, gRadarScreenPosY);  /*CMD(v2NN);CMD(v2SS);*/ GDP_DRAWTO(x2, gRadarScreenPosY); /*CMD(v2NN);*/
 	//GDP_SET_VECTOR_TYPE(VECTOR_TYPE_CONTINOUS);
 
-	//draw active dyn objects
+	//draw active dyn objects in radar screen
 	for (int i = 0; i < gNoOfDynObj; i++) {
 
 		DynVisObjDefender* e = &listDynDefender[i];
@@ -1747,14 +1818,13 @@ void updateRadar() {
 
 					DebugPrintPos(0, 210, (char*)"e", x, DEC);
 
-
 				}
 
 				GDP_MOVETO(x, y);
 
 				if (e->onPath) {
 					GDP_SET_COLOR(RED);
-					CMD(v3NE); CMD(v3WW); CMD(v3SE);
+					CMD(v3EE); 
 				} 	else {
 					GDP_SET_COLOR(WHITE); 
 					CMD(v1EE);
@@ -1777,15 +1847,7 @@ void updateRadar() {
 
 void prep() {
 
-#ifdef NKC
-
-	//DebugPrintPos(0, 16, (char*)"_text_sta: 0x", _text_sta, HEX);
-	//DebugPrintPos(0, 8, (char*)"  _bss_end: 0x", _bss_end, HEX);
-	//DebugPrintPos(0, 0, (char*)"        PC: 0x", get_pc(), HEX);
-	//WAIT_MS(5 * 200); //3 sec
-#endif 
-
-	initMemory();
+	//initMemory();
 	//initMemory2();
 
 	initRandomSeedCache();
@@ -1793,7 +1855,11 @@ void prep() {
 	initGraphics();
 	pageFlip_2();	
 
-	//initSound();
+#ifdef NKC
+	initSound();
+	//playBeep(440, 1000);
+
+#endif 
 
 	gGameStats.noOfLives = 3;
 	gGameStats.level = 1;
@@ -1806,11 +1872,14 @@ void prep() {
 	text_score[1] = 0x30;
 	text_score[2] = 0x30;
 	text_score[3] = 0x30;
-	text_score[4] = 0x00;
+	text_score[4] = 0x30;
+	text_score[5] = 0x30;
+	text_score[6] = 0x30;
+	text_score[7] = 0x00;
 
 	//zero init variables;	
 	gTick = 0;
-	gFrame = 1;   //must starst at 1, for sprite change all 5 frames with %
+	gFrame = 1;   //must start at 1, for sprite change all 5 frames with %
 
 	initObj();
 
@@ -1824,24 +1893,11 @@ void prep() {
 	gYPosPlayer = 120;
 	gDirection = RIGHT;
 
-	//addDynObj(PEOPLE, gXPosWorld + gXPosPlayer, gYPosPlayer, 0, 0, SPRITE_PEOPLE);
-	/*gPlayerThrustRight = addDynObj(THRUST, gXPosPlayer - 50, gYPosPlayer - 10, 0, 0, SPRITE_THRUST_RIGHT);
-	gPlayerThrustRight->cmdList[0] = SPRITE_THRUST_RIGHT;
-	gPlayerThrustRight->cmdList[1] = SPRITE_EMPTY;
-	gPlayerThrustRight->actCmdListNo = 0;
-
-	gPlayerThrustLeft = addDynObj(THRUST, gXPosPlayer + 50, gYPosPlayer + 30, 0, 0, SPRITE_THRUST_LEFT);
-	gPlayerThrustLeft->cmdList[0] = SPRITE_THRUST_LEFT;
-	gPlayerThrustLeft->cmdList[1] = SPRITE_EMPTY;
-	gPlayerThrustLeft->actCmdListNo = 1;*/
-
-	//int offsetX = 10000 + ((getRandom() - 50) * 30);
-	//int offsetY = 50 + getRandom() * 2;
 }
 
 void prep2() {
 
-	initMemory();
+	//initMemory();
 	//initSound();   //OFF for WIN32
 	initObj();
 	
@@ -1944,8 +2000,7 @@ void drawTerrain(int refXPos) {
 
 void initLevel(int noOfLives, int level) {
 
-	//gTick = 0;  //avoids abduction early in level, beware of side effects
-
+	gTick = 0;  //avoids abduction early in level, beware of side effects
 
 	//place spaceship (and thrusts)
 	gPlayer = addDynObj(SPACESHIP, gXPosPlayer, gYPosPlayer, 1, 0, SPRITE_SPACESHIP_RIGHT);
@@ -1967,6 +2022,7 @@ void initLevel(int noOfLives, int level) {
 
 	gNoOfEnemiesOnAbduction = 0;
 	gLastAbductionFrame = -999;
+	gNoOfAbductionsSaved = 0;
 
 	//for debugging
 	/*gGameStats.noOfEnemies = 6;
@@ -2012,20 +2068,30 @@ void initLevel(int noOfLives, int level) {
 	
 
 	//add enemies
-	gGameStats.noOfEnemies = 10 + (gGameStats.level * 3);
+	gGameStats.noOfEnemies = 5 + (gGameStats.level * 4);    //9, 13, 17
+
+	if (gGameStats.noOfEnemies > MAX_NO_DYN_OBJ) { gGameStats.noOfEnemies = MAX_NO_DYN_OBJ; }
 
 	for (int i = 0; i < gGameStats.noOfEnemies; i++) {
 		
-		int x = 11000 + (getRandom() * (10 - 2));
+		//int x = 11000 + (getRandom() * (10 - 2));  //start x for enemies
+		
+		int x = 8500 + (getRandom() * 35);  //start x for enemies
 
-		int oneCycle = ((12000 - 8000) / CYCLES) / 100; //10 @ 4 cyles
 
-		int phase = getRandom() * oneCycle;
+		//int x = 10000;
+
+		int oneCycle = ((12000 - 8000) / 4); //x size of one cycle = 1000
+
+		int phase = getRandom() * (oneCycle / 100);
 		
 		ptr = addDynObj(ENEMYSHIP, x, 128 - 30, 0, 0, SPRITE_ENEMYSHIP_FINAL); //8000...12000
 		ptr->sizeY = 7;
-		ptr->phase = phase;  //0..9
-		ptr->speed = 1 + getRandom() / 10;
+		ptr->phase = phase;  //0..1000(size of one cycle)
+		ptr->speed = 3 + getRandom() / 18;      //3...8
+		ptr->amplitude = 10 + getRandom() / 3;  //10...43
+		ptr->cycles = getRandom() / 12;          //0...8
+		 
 		ptr->isMothership = TRUE;
 		ptr->score = 250;
 	}
@@ -2041,24 +2107,34 @@ void initLevel(int noOfLives, int level) {
 	*/
 
 	//add 10 people
-	for (int i = 0; i < 10; i++) {
+	for (int i = 0; i < 40; i++) {
 
 		int x = 8100 + (getRandom() * 38);   //8100..11900
+		
+		//std::cout << i << ": " << x << std::endl;
+
+		//int x = 8100 + (i * 100);
+
 		int y = getTerrainY(x);
 
-		ptr = addDynObj(PEOPLE, x, gTerrainOffsetY + (y >> 1) - 10, 0, 0, SPRITE_PEOPLE);
+		ptr = addDynObj(PEOPLE, x, gTerrainOffsetY + (y >> 1) - 10, 0, 0, SPRITE_PEOPLE_1);
+		ptr->cmdList[1] = SPRITE_PEOPLE_2;
+		ptr->cmdList[2] = SPRITE_PEOPLE_1;
+		ptr->cmdList[3] = SPRITE_PEOPLE_3;
+
+		ptr->isCyclic = FALSE;
+		ptr->cyclicCounter = 0; 
+		ptr->cyclicCounterThreshold = 4;
 		ptr->ID = i + 50;  //for debugging
+
+		//std::cout << "x: " << x << std::endl;
 	}
 
 #if defined(_WIN32) 
-	std::cout << "START: no of Enemies: " << gGameStats.noOfEnemies << std::endl;
+	//std::cout << "START: no of Enemies: " << gGameStats.noOfEnemies << std::endl;
 #endif
 
-
-
-
 	//draw spaceships lives and level at top of screen
-	
 	drawStaticGraphics();
 }
 
@@ -2084,7 +2160,7 @@ void doAbduction() {
 
 				DynVisObjDefender* o = NULL;
 
-				//find closest people
+				//find closest person
 				for (int i = 0; i < gNoOfDynObj; i++) {
 
 					o = &listDynDefender[i];
@@ -2098,6 +2174,7 @@ void doAbduction() {
 						}
 					}
 				}
+				if (minIndex == -1) { return; }  //no people found return;
 
 				o = &listDynDefender[p]; //convinience ptr
 
@@ -2105,45 +2182,41 @@ void doAbduction() {
 				o->targetXPos = o->childObject->xPos;
 				o->targetYPos = gHooverDistance + 30;
 
-				if (minIndex == -1) { return; }  //no people found return;
-				
 				int xDiff = o->xPos - o->targetXPos;
 				int yDiff = o->yPos - o->targetYPos;
 
-				o->dYPos = -3;  //speed
+				o->dYPos = -1;  //speed
 
 				int inc = (yDiff + 1) / o->dYPos; //+1 is integer division rounding   	
 				if (inc == 0) { inc = 1; }
 				int incX = (xDiff + 1) / inc;
 
+				//float incXf = (xDiff ) / (float)inc; std::cout << " step_f " << incXf << std::endl;
+
 				o->dXPos = incX;
 				o->onPath = DIAGONAL_PATH;
 
 				gNoOfEnemiesOnAbduction++;
+
+				//addToSoundBuffer(&soundBufferA, super_sonic, sizeof(super_sonic));
+				//playSound(1); 
+
+				/*std::cout << std::endl;
+				std::cout << " minIndex: " << minIndex << " " << std::endl;
+				std::cout << " Enemy ID: " << o->ID << " " << std::endl;
+				std::cout << " Peopl ID: " << o->childObject->ID << " " << std::endl;
+				std::cout << " Path : " << o->onPath << " " << std::endl;
+				std::cout << " Path child: " << o->childObject->onPath << " " << std::endl;
+				std::cout << std::endl;
+
+				std::cout << " xDiff: " << xDiff << " XPos:" << o->xPos << " targetXPos:" << o->targetXPos << std::endl;
+				std::cout << " X_forcast: " << (yDiff / o->dYPos) << " steps a" << o->dXPos << std::endl;
+
+				std::cout << " miss_i: " << incX * (yDiff / o->dYPos) << std::endl;
+				std::cout << " miss_f: " << (incXf * (float)(yDiff / o->dYPos)) << std::endl;
+				std::cout << std::endl;*/
+
 			}
-
-//std::cout << " minIndex: " << minIndex << " ";
-//std::cout << " Enemy ID: " << o->ID << " ";
-//std::cout << " Peopl ID: " << o->childObject->ID << " ";
-//std::cout << " Path : " << o->onPath << " ";
-//std::cout << " Path child: " << o->childObject->onPath << " ";
-
-
-			//std::cout << " xDiff: " << xDiff << " dXPos:" << o->dXPos << " targetXPos:" << o->targetXPos;
-			//std::cout << " yDiff: " << yDiff << " dYPos:" << o->dYPos;
-			
-			//std::cout << " xPos: " << o->xPos;
-			//std::cout << " yPos: " << o->yPos;
-
-//std::cout << " Y_forcast: " << (yDiff / o->dYPos) << " steps " << o->yPos + (((yDiff / o->dYPos)) * o->dYPos) << std::endl;
-//std::cout << " X_forcast: " << (yDiff / o->dYPos) << " steps " << o->xPos + (((yDiff / o->dYPos)) * o->dXPos) << std::endl;
-
-
-//std::cout << " miss_i: " << ((yDiff / 3) * xDiff) << " / " << xDiff;
-//std::cout << " miss_f: " << ((yDiff / 3.0f) * xDiff) << " / " << xDiff;
-//std::cout << std::endl;
-	
-
 			//debug
 			/*GDP_MOVETO(listDynDefender[p].xPos - gXPosWorld, listDynDefender[p].yPos);
 			GDP_DRAWTO(listDynDefender[p].targetXPos - gXPosWorld, listDynDefender[p].targetYPos);*/
@@ -2157,7 +2230,108 @@ void doAbduction() {
 	}
 }
 
+void doLevelchange() {
+	
+	//
+	silence();
+	clearSoundQueue();
+
+	//remove all objects
+	for (int i = 0; i < MAX_NO_DYN_OBJ; i++) {
+
+		listDynDefender[i].alive[NKClib_page] = FALSE;
+		listDynDefender[i].isDirty[NKClib_page] = TRUE;
+		listDynDefender[i].isDirty[!NKClib_page] = TRUE;
+	}
+	clearDynObj();
+	pageFlip_2();
+	clearDynObj();
+	//pageFlip_2();  
+	
+	//clearSoundQueue();
+	//playSound(1);
+
+GDP_PAGE_REG = 0b00000000;
+	//display message
+	CMD(0x00);
+	GDP_CSIZE(0x42);
+	DebugPrintPos(110, 180, (char*)"ATTACK WAVE", gGameStats.level, DEC);
+	DebugPrintPos(110, 160, (char*)"  COMPLETED", 0, NONE);
+
+	
+gNoOfAbductionsSaved = 10;
+	
+	//display bonus
+	int length = (gNoOfAbductionsSaved - 1) * 25;
+	int x = 256 - (length / 2);
+
+	//print saved people
+	int y = 120;
+	for (int i = 0; i < gNoOfAbductionsSaved; i++) {
+		CMDPRINT3(x, y, SPRITE_PEOPLE_1);
+		WAIT_MS(25);  
+		//play sound
+		x += 25;
+	}
+
+	DebugPrintPos(110, 135, (char*)" BONUS x ", gNoOfAbductionsSaved, DEC);
+	WAIT_MS(5 * 15);
+	
+	CMD(0x01);
+	DebugPrintPos(110, 135, (char*)" BONUS x ", gNoOfAbductionsSaved, DEC);
+	WAIT_MS(5 * 15);
+
+	CMD(0x00);
+	DebugPrintPos(110, 135, (char*)" BONUS x ", gNoOfAbductionsSaved, DEC);
+	WAIT_MS(5 * 15);
+	
+	CMD(0x01);
+	DebugPrintPos(110, 135, (char*)" BONUS x ", gNoOfAbductionsSaved, DEC);
+	WAIT_MS(5 * 15);
+	
+	pageFlip_2();
+
+	//remove message
+	CMD(0x01);
+	for (int a = 0; a < 2; a++) {
+		pageFlip_2();
+		for (int i = 100; i < gRadarScreenPosY; i++) {
+			GDP_MOVETO(0, i);
+			GDP_HLINE(255); 
+			GDP_HLINE(255);
+		}
+	}
+	CMD(0x00);
+	GDP_CSIZE(0x11);
+
+	//shift to next level
+	gGameStats.level++;
+	gGameStats.isDirty = TRUE;
+	initObj();  //clear objects array 
+
+	initLevel(gGameStats.noOfLives, gGameStats.level);
+
+	gXPosPlayer = 56;
+	gYPosPlayer = 120;
+	gDirection = RIGHT;
+}
+
+
 void iterate() {
+
+	//GDP_MOVETO(0, 0);
+	//GDP_DRAWTO(100, 200);
+
+	//drawLogo();
+	//pageFlip_2();
+	//return;
+
+	//WAIT_MS(5 * 20);
+
+
+	if (gTick == 100) {
+		//gGameState = LEVELCHANGE;
+	}
 
 	processKeyboard(); catchSync();
 
@@ -2173,7 +2347,7 @@ void iterate() {
 	//printDebug();
 	//processKeyboard(); /*catchSync();*/
 #endif
-
+	
 	if (gGameState == MOURN) {
 
 		//show mourn frames / perish graphics 
@@ -2235,61 +2409,17 @@ void iterate() {
 
 	if (gGameState == LEVELCHANGE) {
 			
-		//level change, remove all objects
-		for (int i = 0; i < MAX_NO_DYN_OBJ; i++) {
-
-			listDynDefender[i].alive[NKClib_page] = FALSE;
-			listDynDefender[i].isDirty[NKClib_page] = TRUE;
-			listDynDefender[i].isDirty[!NKClib_page] = TRUE;
-		}
-
-		clearDynObj();
-		pageFlip_2();
-		clearDynObj();
-		//pageFlip_2();  //no!
-
-		//display message
-		CMD(0x00);
-		GDP_CSIZE(0x42);
-		//GDP_SET_COLOR(RED);
-		DebugPrintPos(110, 135, (char*)"ATTACK WAVE", gGameStats.level, DEC);
-		DebugPrintPos(110, 100, (char*)" COMPLETED", 0, NONE);
-
-		pageFlip_2();
-
-WAIT_MS(5 * 15);
-
-		//remove message
-		pageFlip_2();
-		CMD(0x01);
-		for (int i = 0; i < 67; i++) {
-			GDP_MOVETO(0, 100 + i);
-			GDP_HLINE(255); GDP_HLINE(255);
-		}
-		CMD(0x00);
-		GDP_CSIZE(0x11);
-
-		//shift to next level
-		gGameStats.level++;
-		gGameStats.isDirty = TRUE;
-		initObj();  //clear objects array 
-
-		initLevel(gGameStats.noOfLives, gGameStats.level);
-
-		gXPosPlayer = 56;
-		gYPosPlayer = 120;
-		gDirection = RIGHT;
-
+		doLevelchange();
 		gGameState = PLAY;
 		return;
-	}	//end MOURN handling
+	}	
 
 	//normal game loop
 	MACRO_TIMER_LAP("doJoystick");
 
-	//doAbduction();   /*catchSync();*/ //MACRO_TIMER_LAP("doAbduction");
-	doMovements();   /*catchSync();*/ //MACRO_TIMER_LAP("doMovements");
-	doCollisions();  /*catchSync();*/ //MACRO_TIMER_LAP("doCollisions");
+	doAbduction();   /*catchSync();*/ MACRO_TIMER_LAP("doAbduction");
+	doMovements();   /*catchSync();*/ MACRO_TIMER_LAP("doMovements");
+	doCollisions();  /*catchSync();*/ MACRO_TIMER_LAP("doCollisions");
 
 	//if ((gFrame % 4) == 0) {
 		updateRadar(); 
@@ -2316,17 +2446,19 @@ WAIT_MS(5 * 15);
 	} 
 	MACRO_TIMER_LAP("drawTerrain");
 
-	/*if (gGameStats.isDirty == TRUE) {
+	if (gGameStats.isDirty == TRUE) {
 		
-		text_score[0] = numbers2[((gGameStats.score / 1000) % 10)];
-		text_score[1] = numbers2[((gGameStats.score / 100) % 10)];F
-		text_score[2] = numbers2[((gGameStats.score / 10) % 10)];
-		text_score[3] = numbers2[((gGameStats.score / 1) % 10)];
-		text_score[4] = 0x00;
+		text_score[0] = numbers2[((gGameStats.score / 100000) % 10)];
+		text_score[1] = numbers2[((gGameStats.score / 10000) % 10)];
+		text_score[2] = numbers2[((gGameStats.score / 1000) % 10)];
+		text_score[3] = numbers2[((gGameStats.score / 100) % 10)];
+		text_score[4] = numbers2[((gGameStats.score / 10) % 10)];
+		text_score[5] = numbers2[((gGameStats.score / 1) % 10)];
+		text_score[6] = 0x00;
 		
-		GDP_CSIZE(0x42);
+		GDP_CSIZE(0x22);
 
-		//text score
+		//update text score on screen
 		for (int i = 0; i < 2; i++) {
 
 			CMD(0x01);
@@ -2340,7 +2472,7 @@ WAIT_MS(5 * 15);
 		GDP_CSIZE(0x11);
 		gGameStats.isDirty = FALSE;
 	}
-	MACRO_TIMER_LAP("GameStats");*/
+	MACRO_TIMER_LAP("GameStats");
 
 	//objects
 	clearDynObj();  /*catchSync();*/  MACRO_TIMER_LAP("clearDynObj");
@@ -2350,18 +2482,21 @@ WAIT_MS(5 * 15);
 	gGameStats.noOfEnemies = getNoOfEnemies();
 
 	//Attack wave over?
-	if (gGameStats.noOfEnemies <= gNoOfMonstersForLevelChange) {   //2 min Enemies left
-     		gGameState = LEVELCHANGE;
+	if (gGameStats.noOfEnemies == 0) {   //no Enemies left
+		gGameState = LEVELCHANGE;
 	}	
 
 	//consolidateDynObj(); 
+	playSound(1);
+	countToVSYNC();
+	
 	
 	pageFlip_2(); /*catchSync();*/
 	gTick++;
 	gFrame++;
 }
 
-void _start() {
+int main(int argc, char* argv[]) {
 
 	//only NKC - start routine for NKC
 
@@ -2389,7 +2524,6 @@ void _start() {
 	DebugPrintPos(100, 100 + (8 * 10), (char*)"u int: ", sizeof(unsigned int), DEC);*/
 	
 	GDP_CSIZE(0x11);
-
 
 	//DebugPrintPos(0, 100, "Timer test running", 0, NONE);
 	//Timer_test_interrupt();
@@ -2424,7 +2558,7 @@ void _start() {
 
 			for (i=0; i <= maxIterations; i++) {
 
-				DebugPrintPos(  0, 0 + (i * 9), (char*)benchmark_txt[i], NULL, NONE);
+				DebugPrintPos(  0, 0 + (i * 9), (char*)benchmark_txt[i], (int)NULL, NONE);
 				DebugPrintPos( 90, 0 + (i * 9), (char*)"", benchmark_us[i], DEC);
 				DebugPrintPos(140, 0 + (i * 9), (char*)"", (benchmark_us[i] * 100) / sum_us, DEC); CMD('%');
 				
@@ -2439,10 +2573,10 @@ void _start() {
 			DebugPrintPos(0, 0 + (i * 9), (char*)"Frame:", gTick, DEC);
 			DebugPrintPos(0, 0 + (i * 9)-9, (char*)"  FPS:", 1000/(sum_us/1000), DEC);
 			
-			DebugPrintPos(90, 0 + (i * 9)-9-9, (char*)"  [uS]", NULL, NONE);
+			DebugPrintPos(90, 0 + (i * 9)-9-9, (char*)"  [uS]", (int)NULL, NONE);
 			DebugPrintPos(80, 0 + (i * 9), (char*)  "Total:", sum_us/1000, DEC); CMD(' '); CMD('m'); CMD('s');
 			
-			DebugPrintPos(340, 0 + (i * 9)-9-9, (char*)" [#count]", NULL, NONE);
+			DebugPrintPos(340, 0 + (i * 9)-9-9, (char*)" [#count]", (int)NULL, NONE);
 
 			DebugPrintPos(200, 0 + (i * 9), (char*)"# objects:", gNoOfDynObj, DEC); 
 			DebugPrintPos(340, 0 + (i * 9), (char*)" Total #count:", sum_c, DEC);
@@ -2461,4 +2595,18 @@ void _start() {
 		}
 
 	}
+
+	//clean up GDP before exit
+	initGraphics();
+	GDP_PAGE_REG = 0b1010000;
+	CMD(0x06);
+	GDP_PAGE_REG = 0b0101000;
+	CMD(0x06);
+	GDP_PAGE_REG = 0b1111000;
+	CMD(0x06);
+	GDP_PAGE_REG = 0b0000000;
+	CMD(0x06);
+
+	silence();
+	//printf("smed, 2025 \n");
 }

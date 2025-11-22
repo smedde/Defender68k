@@ -67,23 +67,22 @@
 /* c:\gnu\sysgcc_f\m68k-elf\include\string.h:134:NC */ extern char *strsignal (int);
 /* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:119:OF */ static void interrupt_OFF (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:125:OF */ static void interrupt_ON (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:148:OF */ extern int get_pc (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:166:OF */ static void initMemory (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:180:NF */ static byte toASCII (byte val); /* (val) byte val; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:205:OF */ static byte readKey (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:223:OF */ static word readIOEports (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:241:NF */ static int NKClib_abs (int x); /* (x) int x; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:246:NF */ static int NKClib_sign (int v); /* (v) int v; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:251:NF */ static int NKClib_divRoundClosest (const const int n, const const int d); /* (n, d) const const int n; const const int d; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:257:NF */ static int NKClib_divAndRoundUpShort (int x, int y); /* (x, y) int x; int y; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:277:OF */ static int rnd (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:293:OF */ static int getRandom (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:314:OF */ extern void initRandomSeedCache (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:323:NF */ extern int getRandomSeedCached (int seed); /* (seed) int seed; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:352:NF */ extern int getRandomS (int seed); /* (seed) int seed; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:407:NF */ static int map (int value, int minA, int maxA, int minB, int maxB); /* (value, minA, maxA, minB, maxB) int value; int minA; int maxA; int minB; int maxB; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:412:NF */ static Quadrant getQuadrant (int xDiff, int yDiff); /* (xDiff, yDiff) int xDiff; int yDiff; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:431:OF */ static void bigFunc (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:151:OF */ extern int get_pc (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:185:NF */ static byte toASCII (byte val); /* (val) byte val; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:210:OF */ static byte readKey (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:228:OF */ static word readIOEports (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:246:NF */ static int NKClib_abs (int x); /* (x) int x; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:251:NF */ static int NKClib_sign (int v); /* (v) int v; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:256:NF */ static int NKClib_divRoundClosest (const const int n, const const int d); /* (n, d) const const int n; const const int d; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:262:NF */ static int NKClib_divAndRoundUpShort (int x, int y); /* (x, y) int x; int y; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:282:OF */ static int rnd (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:298:OF */ static int getRandom (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:319:OF */ extern void initRandomSeedCache (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:328:NF */ extern int getRandomSeedCached (int seed); /* (seed) int seed; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:357:NF */ extern int getRandomS (int seed); /* (seed) int seed; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:412:NF */ static int map (int value, int minA, int maxA, int minB, int maxB); /* (value, minA, maxA, minB, maxB) int value; int minA; int maxA; int minB; int maxB; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:417:NF */ static Quadrant getQuadrant (int xDiff, int yDiff); /* (xDiff, yDiff) int xDiff; int yDiff; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_UTIL.h:436:OF */ static void bigFunc (void); /* () */
 /* c:\gnu\sysgcc_f\m68k-elf\include\stdlib.h:65:NC */ extern int __locale_mb_cur_max (void);
 /* c:\gnu\sysgcc_f\m68k-elf\include\stdlib.h:69:NC */ extern void abort (void);
 /* c:\gnu\sysgcc_f\m68k-elf\include\stdlib.h:70:NC */ extern int abs (int);
@@ -380,7 +379,7 @@
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:462:NF */ static void CMDPRINT3SLOW (word x, word y, const byte *arrayPtr, int ms); /* (x, y, arrayPtr, ms) word x; word y; const byte *arrayPtr; int ms; */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:474:NF */ static void GDP_HLINE (byte dx); /* (dx) byte dx; */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:481:NF */ static void GDP_VLINE (byte dy); /* (dy) byte dy; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:503:OF */ static int GDP_SYNC_IT (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:503:OF */ static void GDP_SYNC_IT (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:534:NF */ static void GDP_SET_VECTOR_TYPE (byte type); /* (type) byte type; */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:539:OF */ static void GDP_BEAM_ON (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:545:OF */ static void GDP_BEAM_OFF (void); /* () */
@@ -391,21 +390,17 @@
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:583:OF */ static void GDP_FONT_NORMAL (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:609:OF */ static void pageFlip_4 (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:634:OF */ static void pageFlip_2 (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:662:OF */ static void initCULT (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:701:OF */ static void initGraphics (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:721:OF */ static void GDP_SYNC_POS (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:758:OF */ static void catchSync (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:789:OF */ static int countToVSYNC (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:800:OF */ static int getMaxCountsToVSYNC (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:806:NF */ static void WAIT (int count); /* (count) int count; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:813:NF */ static void PRINTSTRING (ConsoleArgs *consoleArgs, char *string1, char *string2); /* (consoleArgs, string1, string2) ConsoleArgs *consoleArgs; char *string1; char *string2; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:875:NF */ static void DebugPrint (char *text, int value, DATA_TYPE t); /* (text, value, t) char *text; int value; DATA_TYPE t; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:938:NF */ static void DebugPrintPos (int x, int y, char *text, int value, DATA_TYPE t); /* (x, y, text, value, t) int x; int y; char *text; int value; DATA_TYPE t; */
-/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:965:NF */ static byte gp_get_mouse (int *p_x, int *p_y); /* (p_x, p_y) int *p_x; int *p_y; */
-/* C:\src\NKC-SMEDLIBS-master\libc\divsi3.h:1:OF */ extern void __divsi3 (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\libc\umodsi3.h:1:OF */ extern void __umodsi3 (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\libc\umodsi3.h:21:OF */ extern void __modsi3 (void); /* () */
-/* C:\src\NKC-SMEDLIBS-master\libc\mulsi3.h:1:OF */ extern void __mulsi3 (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:664:OF */ static void initCULT (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:703:OF */ static void initGraphics (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:723:OF */ static void GDP_SYNC_POS (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:760:OF */ static void catchSync (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:791:OF */ static int countToVSYNC (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:802:OF */ static int getMaxCountsToVSYNC (void); /* () */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:808:NF */ static void WAIT (int count); /* (count) int count; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:815:NF */ static void PRINTSTRING (ConsoleArgs *consoleArgs, char *string1, char *string2); /* (consoleArgs, string1, string2) ConsoleArgs *consoleArgs; char *string1; char *string2; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:877:NF */ static void DebugPrint (char *text, int value, DATA_TYPE t); /* (text, value, t) char *text; int value; DATA_TYPE t; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:940:NF */ static void DebugPrintPos (int x, int y, char *text, int value, DATA_TYPE t); /* (x, y, text, value, t) int x; int y; char *text; int value; DATA_TYPE t; */
+/* C:\src\NKC-SMEDLIBS-master\NKC_GDP64.h:967:NF */ static byte gp_get_mouse (int *p_x, int *p_y); /* (p_x, p_y) int *p_x; int *p_y; */
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:70:OF */ extern void Timer_run (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:76:OF */ extern void Timer_stop (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:81:NF */ extern void Timer_enable_interrupt (unsigned char status); /* (status) unsigned char status; */
@@ -415,46 +410,46 @@
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:108:OF */ extern byte Timer_read_ctrl (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:113:OF */ extern int Timer_lap (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_FPGA_TIMER.h:131:OF */ extern void Timer_test_interrupt (void); /* () */
-/* C:\src\Flipper\Defender.h:251:OC */ extern void laser (/* ??? */);
-/* C:\src\Flipper\Defender.h:252:OC */ extern void prep (/* ??? */);
-/* C:\src\Flipper\Defender.h:357:OF */ extern void printDebug (void); /* () */
-/* C:\src\Flipper\Defender.h:392:OF */ extern void debugCheck (void); /* () */
-/* C:\src\Flipper\Defender.h:419:NF */ extern int pointInDynOby (int x, int y, DynVisObjDefender *o); /* (x, y, o) int x; int y; DynVisObjDefender *o; */
-/* C:\src\Flipper\Defender.h:434:NF */ extern void movePlayer (signed char x, signed char y); /* (x, y) signed char x; signed char y; */
-/* C:\src\Flipper\Defender.h:516:OF */ extern void doJoystickFire (void); /* () */
-/* C:\src\Flipper\Defender.h:518:OF */ extern void doJoystickUp (void); /* () */
-/* C:\src\Flipper\Defender.h:520:OF */ extern void doJoystickDown (void); /* () */
-/* C:\src\Flipper\Defender.h:522:OF */ extern void doJoystickRight (void); /* () */
-/* C:\src\Flipper\Defender.h:524:OF */ extern void doJoystickLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:526:OF */ extern void doJoystickUpLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:528:OF */ extern void doJoystickUpRight (void); /* () */
-/* C:\src\Flipper\Defender.h:530:OF */ extern void doJoystickDownLeft (void); /* () */
-/* C:\src\Flipper\Defender.h:532:OF */ extern void doJoystickDownRight (void); /* () */
-/* C:\src\Flipper\Defender.h:534:OF */ extern void doJoystickNothing (void); /* () */
+/* C:\src\Flipper\Defender.h:253:OC */ extern void laser (/* ??? */);
+/* C:\src\Flipper\Defender.h:254:OC */ extern void prep (/* ??? */);
+/* C:\src\Flipper\Defender.h:369:NF */ extern void movePlayer (signed char x, signed char y); /* (x, y) signed char x; signed char y; */
+/* C:\src\Flipper\Defender.h:437:OF */ extern void printDebug (void); /* () */
+/* C:\src\Flipper\Defender.h:472:OF */ extern void debugCheck (void); /* () */
+/* C:\src\Flipper\Defender.h:559:NF */ extern int getSinPathY (int x); /* (x) int x; */
+/* C:\src\Flipper\Defender.h:573:NF */ extern int pointInDynOby (int x, int y, DynVisObjDefender *o); /* (x, y, o) int x; int y; DynVisObjDefender *o; */
+/* C:\src\Flipper\Defender.h:607:OF */ extern void doJoystickFire (void); /* () */
+/* C:\src\Flipper\Defender.h:609:OF */ extern void doJoystickUp (void); /* () */
+/* C:\src\Flipper\Defender.h:611:OF */ extern void doJoystickDown (void); /* () */
+/* C:\src\Flipper\Defender.h:613:OF */ extern void doJoystickRight (void); /* () */
+/* C:\src\Flipper\Defender.h:615:OF */ extern void doJoystickLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:617:OF */ extern void doJoystickUpLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:619:OF */ extern void doJoystickUpRight (void); /* () */
+/* C:\src\Flipper\Defender.h:621:OF */ extern void doJoystickDownLeft (void); /* () */
+/* C:\src\Flipper\Defender.h:623:OF */ extern void doJoystickDownRight (void); /* () */
+/* C:\src\Flipper\Defender.h:625:OF */ extern void doJoystickNothing (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_JOYSTICK.h:36:OF */ extern void processJoystick (void); /* () */
 /* C:\src\NKC-SMEDLIBS-master\NKC_JOYSTICK.h:97:OF */ extern void waitForJoystickOrKeyboardFire (void); /* () */
-/* C:\src\Flipper\Defender.h:557:OF */ extern void processKeyboard (void); /* () */
-/* C:\src\Flipper\Defender.h:664:OF */ extern void initMemory2 (void); /* () */
-/* C:\src\Flipper\Defender.h:708:OF */ extern void drawStaticGraphics (void); /* () */
-/* C:\src\Flipper\Defender.h:796:OF */ extern void initObj (void); /* () */
-/* C:\src\Flipper\Defender.h:834:OF */ extern int getNoOfEnemies (void); /* () */
-/* C:\src\Flipper\Defender.h:846:OF */ extern void consolidateDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:878:NF */ extern DynVisObjDefender *addDynObj (OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos, word _dX, word _dY, byte *_cmd); /* (_type, _xpos, _ypos, _dX, _dY, _cmd) OBJECT_TYPE_DEFENDER _type; word _xpos; word _ypos; word _dX; word _dY; byte *_cmd; */
-/* C:\src\Flipper\Defender.h:929:NF */ extern int getTerrainY (int xPos); /* (xPos) int xPos; */
-/* C:\src\Flipper\Defender.h:956:OF */ extern void doMovements (void); /* () */
-/* C:\src\Flipper\Defender.h:1161:OF */ extern void drawDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:1237:OF */ extern void clearDynObj (void); /* () */
-/* C:\src\Flipper\Defender.h:1300:OF */ extern void laser (void); /* () */
-/* C:\src\Flipper\Defender.h:1334:OF */ extern void destroySpaceship (void); /* () */
-/* C:\src\Flipper\Defender.h:1361:OF */ extern void doCollisionsShort (void); /* () */
-/* C:\src\Flipper\Defender.h:1379:OF */ extern void doCollisions (void); /* () */
-/* C:\src\Flipper\Defender.h:1637:OF */ extern void updateRadar (void); /* () */
-/* C:\src\Flipper\Defender.h:1716:OF */ extern void prep (void); /* () */
-/* C:\src\Flipper\Defender.h:1780:OF */ extern void prep2 (void); /* () */
-/* C:\src\Flipper\Defender.h:1806:OF */ extern void showSplashScreen (void); /* () */
-/* C:\src\Flipper\Defender.h:1818:OF */ extern void iterate2 (void); /* () */
-/* C:\src\Flipper\Defender.h:1825:NF */ extern void drawTerrain (int refXPos); /* (refXPos) int refXPos; */
-/* C:\src\Flipper\Defender.h:1883:NF */ extern void initLevel (int noOfLives, int level); /* (noOfLives, level) int noOfLives; int level; */
-/* C:\src\Flipper\Defender.h:1994:OF */ extern void doAbduction (void); /* () */
-/* C:\src\Flipper\Defender.h:2089:OF */ extern void iterate (void); /* () */
-/* C:\src\Flipper\Defender.h:2293:OF */ extern void _start (void); /* () */
+/* C:\src\Flipper\Defender.h:648:OF */ extern void processKeyboard (void); /* () */
+/* C:\src\Flipper\Defender.h:800:OF */ extern void drawStaticGraphics (void); /* () */
+/* C:\src\Flipper\Defender.h:888:OF */ extern void initObj (void); /* () */
+/* C:\src\Flipper\Defender.h:926:OF */ extern int getNoOfEnemies (void); /* () */
+/* C:\src\Flipper\Defender.h:938:OF */ extern void consolidateDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:970:NF */ extern DynVisObjDefender *addDynObj (OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos, word _dX, word _dY, byte *_cmd); /* (_type, _xpos, _ypos, _dX, _dY, _cmd) OBJECT_TYPE_DEFENDER _type; word _xpos; word _ypos; word _dX; word _dY; byte *_cmd; */
+/* C:\src\Flipper\Defender.h:1021:NF */ extern int getTerrainY (int xPos); /* (xPos) int xPos; */
+/* C:\src\Flipper\Defender.h:1048:OF */ extern void doMovements (void); /* () */
+/* C:\src\Flipper\Defender.h:1239:OF */ extern void drawDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:1315:OF */ extern void clearDynObj (void); /* () */
+/* C:\src\Flipper\Defender.h:1378:OF */ extern void laser (void); /* () */
+/* C:\src\Flipper\Defender.h:1412:OF */ extern void destroySpaceship (void); /* () */
+/* C:\src\Flipper\Defender.h:1439:OF */ extern void doCollisionsShort (void); /* () */
+/* C:\src\Flipper\Defender.h:1456:OF */ extern void doCollisions (void); /* () */
+/* C:\src\Flipper\Defender.h:1719:OF */ extern void updateRadar (void); /* () */
+/* C:\src\Flipper\Defender.h:1798:OF */ extern void prep (void); /* () */
+/* C:\src\Flipper\Defender.h:1862:OF */ extern void prep2 (void); /* () */
+/* C:\src\Flipper\Defender.h:1888:OF */ extern void showSplashScreen (void); /* () */
+/* C:\src\Flipper\Defender.h:1900:OF */ extern void iterate2 (void); /* () */
+/* C:\src\Flipper\Defender.h:1907:NF */ extern void drawTerrain (int refXPos); /* (refXPos) int refXPos; */
+/* C:\src\Flipper\Defender.h:1965:NF */ extern void initLevel (int noOfLives, int level); /* (noOfLives, level) int noOfLives; int level; */
+/* C:\src\Flipper\Defender.h:2085:OF */ extern void doAbduction (void); /* () */
+/* C:\src\Flipper\Defender.h:2180:OF */ extern void iterate (void); /* () */
+/* C:\src\Flipper\Defender.h:2386:NF */ extern int main (int argc, char **argv); /* (argc, argv) int argc; char **argv; */

@@ -1,0 +1,1630 @@
+Archive member included because of file (symbol)
+
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+                              ./obj/file.o (__mulsi3)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+                              ./obj/file.o (__divsi3)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+                              ./obj/file.o (__modsi3)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o) (__udivsi3)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+                              obj/crt0.o (environ)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+                              obj/crt0.o (_cleanup)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o) (_fwalk)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+                              obj/crt0.o (getenv)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o) (_findenv_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o) (_global_impure_ptr)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o) (_malloc_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+                              ./obj/file.o (memcpy)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+                              obj/crt0.o (memset)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o) (__malloc_lock)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o) (_sbrk_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o) (__sread)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+                              ./obj/file.o (strlen)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o) (strncmp)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o) (_write_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o) (_close_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o) (__env_lock)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o) (fclose)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o) (_fflush_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o) (_free_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o) (_lseek_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o) (_read_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+                              obj/crt0.o (_device_ary)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o) (open)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o) (close)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o) (lseek)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o) (read)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o) (write)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o) (__ctype_ptr__)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o) (__errno)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o) (mktime)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o) (__tzcalc_limits)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o) (raise)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o) (_kill_r)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o) (strcmp)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o) (__tz_lock)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o) (_daylight)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o) (div)
+c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+                              c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o) (__gettzinfo)
+
+Allocating common symbols
+Common symbol       size              file
+
+args                0x14              obj/crt0.o
+errno               0x4               obj/crt0.o
+benchmark_us        0x28              ./obj/file.o
+_static_top         0x4               obj/crt0.o
+benchmark_count     0x28              ./obj/file.o
+_path               0x8e0             c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+consoleArgs         0xc               ./obj/file.o
+AYchannel           0x4               obj/crt0.o
+gPlayerThrustLeft   0x4               ./obj/file.o
+_mem_top            0x4               obj/crt0.o
+listDynDefender     0x3714            ./obj/file.o
+gPlayerThrustRight  0x4               ./obj/file.o
+AYregister          0x4               obj/crt0.o
+gArray              0x7d0             ./obj/file.o
+benchmark_txt       0xfa              ./obj/file.o
+soundBufferA        0x1c8             ./obj/file.o
+COLOR               0x4               ./obj/file.o
+benchmark_p         0x28              ./obj/file.o
+gPlayer             0x4               ./obj/file.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ram              0x00000000         0x00080000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD obj/crt0.o
+LOAD ./obj/file.o
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a
+START GROUP
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a
+LOAD c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a
+END GROUP
+                0x00000000                __DYNAMIC = 0x0
+                0x00000000                __ram_start = 0x0
+                0x00000400                __prog_start = (__ram_start + 0x400)
+                0x00000000                PROVIDE (hardware_init_hook, 0x0)
+                0x00000000                PROVIDE (_hardware_init_hook, 0x0)
+                0x00000000                PROVIDE (software_init_hook, 0x0)
+                0x00000000                PROVIDE (_software_init_hook, 0x0)
+
+/DISCARD/
+ */libgcc.a:unwind-dw2.o()
+
+.text           0x00000400     0x3b28
+ *(.startup)
+ .startup       0x00000400      0x290 obj/crt0.o
+                0x00000400                _start
+ *(.startup)
+ *(.rodata .rodata.*)
+ .rodata.jados_cmd
+                0x00000690        0x5 obj/crt0.o
+ .rodata.str1.1
+                0x00000695       0x57 ./obj/file.o
+ .rodata.digits
+                0x000006ec       0x11 ./obj/file.o
+                0x000006ec                digits
+ *fill*         0x000006fd        0x1 
+ .rodata        0x000006fe        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+                0x000006fe                _global_impure_ptr
+ .rodata.str1.1
+                0x00000702        0x2 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .rodata        0x00000704       0x42 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .rodata.str1.1
+                0x00000746        0xa c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .rodata.str1.1
+                0x00000750       0x1a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .rodata.str1.1
+                0x0000076a        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .rodata        0x0000076e      0x101 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+                0x0000076e                _ctype_
+ *fill*         0x0000086f        0x1 
+ .rodata        0x00000870       0x60 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .rodata        0x000008d0       0x68 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .rodata.str1.1
+                0x00000938        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ *(.gcc_except_table)
+ *(.eh_frame)
+ *(.text)
+ .text          0x0000093c        0x0 obj/crt0.o
+ .text          0x0000093c        0x0 ./obj/file.o
+ .text          0x0000093c       0x22 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+                0x0000093c                __mulsi3
+ *fill*         0x0000095e        0x2 
+ .text          0x00000960       0x2e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+                0x00000960                __divsi3
+ *fill*         0x0000098e        0x2 
+ .text          0x00000990       0x2e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+                0x00000990                __modsi3
+ *fill*         0x000009be        0x2 
+ .text          0x000009c0       0x5c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+                0x000009c0                __udivsi3
+ .text          0x00000a1c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .text          0x00000a1c      0x338 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+                0x00000a30                _cleanup_r
+                0x00000a4a                __sfmoreglue
+                0x00000aa6                _cleanup
+                0x00000ac2                __sinit
+                0x00000c1e                __sfp
+                0x00000d00                __sfp_lock_acquire
+                0x00000d08                __sfp_lock_release
+                0x00000d10                __sinit_lock_acquire
+                0x00000d18                __sinit_lock_release
+                0x00000d20                __fp_lock_all
+                0x00000d3a                __fp_unlock_all
+ .text          0x00000d54       0xc4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+                0x00000d54                _fwalk
+                0x00000db4                _fwalk_reent
+ .text          0x00000e18       0x38 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+                0x00000e18                _findenv
+                0x00000e34                getenv
+ .text          0x00000e50       0xc0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+                0x00000e50                _findenv_r
+                0x00000ef8                _getenv_r
+ .text          0x00000f10        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .text          0x00000f10      0x77a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+                0x00000f10                _malloc_r
+ *fill*         0x0000168a        0x2 
+ .text          0x0000168c       0x6e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+                0x0000168c                memcpy
+ *fill*         0x000016fa        0x2 
+ .text          0x000016fc       0x72 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+                0x000016fc                memset
+ *fill*         0x0000176e        0x2 
+ .text          0x00001770       0x10 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+                0x00001770                __malloc_lock
+                0x00001778                __malloc_unlock
+ .text          0x00001780       0x32 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+                0x00001780                _sbrk_r
+ *fill*         0x000017b2        0x2 
+ .text          0x000017b4      0x144 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+                0x000017b4                __sread
+                0x000017f8                __seofread
+                0x00001802                __swrite
+                0x00001894                __sseek
+                0x000018e0                __sclose
+ .text          0x000018f8       0x1a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+                0x000018f8                strlen
+ *fill*         0x00001912        0x2 
+ .text          0x00001914       0xe8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+                0x00001914                strncmp
+ .text          0x000019fc       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+                0x000019fc                _write_r
+ .text          0x00001a38       0x32 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+                0x00001a38                _close_r
+ *fill*         0x00001a6a        0x2 
+ .text          0x00001a6c       0x10 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+                0x00001a6c                __env_lock
+                0x00001a74                __env_unlock
+ .text          0x00001a7c       0xf8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+                0x00001a7c                _fclose_r
+                0x00001b5e                fclose
+ .text          0x00001b74      0x238 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+                0x00001b74                __sflush_r
+                0x00001d24                _fflush_r
+                0x00001d7a                fflush
+ .text          0x00001dac      0x3ea c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+                0x00001dac                _malloc_trim_r
+                0x00001e98                _free_r
+ *fill*         0x00002196        0x2 
+ .text          0x00002198       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+                0x00002198                _lseek_r
+ .text          0x000021d4       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+                0x000021d4                _read_r
+ .text          0x00002210      0x6aa c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+                0x00002210                _ctlcon
+                0x00002214                _initcon
+                0x00002218                _putcon
+                0x00002230                _opencon
+                0x00002234                _closecon
+                0x00002238                _ctlser
+                0x0000247e                _initser
+                0x000024c0                _putser
+                0x000024da                _openser
+                0x000024de                _closeser
+                0x000024f2                _getcon
+                0x0000261c                _getser
+                0x000026aa                _getserint
+                0x000026fe                _init_dev
+                0x0000270a                _test_port
+                0x0000270e                _init_port
+                0x00002722                _open
+                0x00002728                _gettime
+                0x000027be                time
+                0x000027d4                _execve
+                0x000027e0                _fork
+                0x000027ec                getpid
+                0x000027f0                kill
+                0x000027fc                _link
+                0x00002808                sbrk
+                0x0000283a                get_heap_ptr
+                0x0000284a                _times
+                0x00002852                _unlink
+                0x0000285e                _wait
+                0x0000286a                _clock
+ *fill*         0x000028ba        0x2 
+ .text          0x000028bc      0x180 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+                0x000028bc                open
+ .text          0x00002a3c       0x7a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+                0x00002a3c                close
+ *fill*         0x00002ab6        0x2 
+ .text          0x00002ab8        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+                0x00002ab8                lseek
+ .text          0x00002abc      0x29c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+                0x00002abc                read
+ .text          0x00002d58       0xb8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+                0x00002d58                write
+ .text          0x00002e10        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .text          0x00002e10        0xe c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+                0x00002e10                __errno
+ *fill*         0x00002e1e        0x2 
+ .text          0x00002e20      0x686 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+                0x000030d2                mktime
+ *fill*         0x000034a6        0x2 
+ .text          0x000034a8      0x696 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+                0x000034a8                __tzcalc_limits
+                0x000036ac                _mktm_r
+ *fill*         0x00003b3e        0x2 
+ .text          0x00003b40      0x266 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+                0x00003b40                _init_signal_r
+                0x00003b90                _signal_r
+                0x00003c08                _raise_r
+                0x00003cb4                __sigtramp_r
+                0x00003d4e                raise
+                0x00003d64                signal
+                0x00003d7e                _init_signal
+                0x00003d90                __sigtramp
+ *fill*         0x00003da6        0x2 
+ .text          0x00003da8       0x42 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+                0x00003da8                _kill_r
+                0x00003dde                _getpid_r
+ *fill*         0x00003dea        0x2 
+ .text          0x00003dec       0x98 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+                0x00003dec                strcmp
+ .text          0x00003e84       0x10 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+                0x00003e84                __tz_lock
+                0x00003e8c                __tz_unlock
+ .text          0x00003e94        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .text          0x00003e94       0x64 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+                0x00003e94                div
+ .text          0x00003ef8        0xe c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+                0x00003ef8                __gettzinfo
+                0x00003f08                . = ALIGN (0x4)
+ *fill*         0x00003f06        0x2 
+                0x00003f08                __CTOR_LIST__ = .
+                0x00003f08                ___CTOR_LIST__ = .
+                0x00003f08        0x4 LONG 0x0 (((__CTOR_END__ - __CTOR_LIST__) / 0x4) - 0x2)
+ *(.ctors)
+ *(.ctors)
+                0x00003f0c        0x4 LONG 0x0
+                0x00003f10                __CTOR_END__ = .
+                0x00003f10                __DTOR_LIST__ = .
+                0x00003f10                ___DTOR_LIST__ = .
+                0x00003f10        0x4 LONG 0x0 (((__DTOR_END__ - __DTOR_LIST__) / 0x4) - 0x2)
+ *(.dtors)
+ *(.dtors)
+                0x00003f14        0x4 LONG 0x0
+                0x00003f18                __DTOR_END__ = .
+                0x00003f18                . = ALIGN (0x4)
+                0x00003f18                __INIT_SECTION__ = .
+                0x00003f18        0x4 LONG 0x4e560000
+ *(.init)
+ *(.init)
+                0x00003f1c        0x2 SHORT 0x4e5e
+                0x00003f1e        0x2 SHORT 0x4e75
+                0x00003f20                __FINI_SECTION__ = .
+                0x00003f20        0x4 LONG 0x4e560000
+ *(.fini)
+ *(.fini)
+                0x00003f24        0x2 SHORT 0x4e5e
+                0x00003f26        0x2 SHORT 0x4e75
+ *(.lit)
+ *(.lit)
+                0x00003f28                _etext = .
+                0x00003f28                PROVIDE (etext, .)
+
+.text._exit     0x00003f28       0x3a
+ .text._exit    0x00003f28       0x3a obj/crt0.o
+                0x00003f28                _exit
+
+.text.GDP_DRAWTO
+                0x00003f62      0x1ee
+ .text.GDP_DRAWTO
+                0x00003f62      0x1ee ./obj/file.o
+
+.text.initGraphics
+                0x00004150      0x27c
+ .text.initGraphics
+                0x00004150      0x27c ./obj/file.o
+
+.text.PRINTSTRING.isra.0.constprop.6
+                0x000043cc      0x1e8
+ .text.PRINTSTRING.isra.0.constprop.6
+                0x000043cc      0x1e8 ./obj/file.o
+
+.text.initRandomSeedCache
+                0x000045b4       0x48
+ .text.initRandomSeedCache
+                0x000045b4       0x48 ./obj/file.o
+                0x000045b4                initRandomSeedCache
+
+.text.getRandomSeedCached
+                0x000045fc       0x22
+ .text.getRandomSeedCached
+                0x000045fc       0x22 ./obj/file.o
+                0x000045fc                getRandomSeedCached
+
+.text.getRandomS
+                0x0000461e       0x3c
+ .text.getRandomS
+                0x0000461e       0x3c ./obj/file.o
+                0x0000461e                getRandomS
+
+.text.Timer_run
+                0x0000465a       0x16
+ .text.Timer_run
+                0x0000465a       0x16 ./obj/file.o
+                0x0000465a                Timer_run
+
+.text.Timer_stop
+                0x00004670        0xe
+ .text.Timer_stop
+                0x00004670        0xe ./obj/file.o
+                0x00004670                Timer_stop
+
+.text.Timer_enable_interrupt
+                0x0000467e       0x22
+ .text.Timer_enable_interrupt
+                0x0000467e       0x22 ./obj/file.o
+                0x0000467e                Timer_enable_interrupt
+
+.text.Timer_load
+                0x000046a0       0x18
+ .text.Timer_load
+                0x000046a0       0x18 ./obj/file.o
+                0x000046a0                Timer_load
+
+.text.Timer_read
+                0x000046b8       0x1a
+ .text.Timer_read
+                0x000046b8       0x1a ./obj/file.o
+                0x000046b8                Timer_read
+
+.text.Timer_clear_overrun
+                0x000046d2        0xe
+ .text.Timer_clear_overrun
+                0x000046d2        0xe ./obj/file.o
+                0x000046d2                Timer_clear_overrun
+
+.text.Timer_read_ctrl
+                0x000046e0        0x6
+ .text.Timer_read_ctrl
+                0x000046e0        0x6 ./obj/file.o
+                0x000046e0                Timer_read_ctrl
+
+.text.Timer_lap
+                0x000046e6       0x8c
+ .text.Timer_lap
+                0x000046e6       0x8c ./obj/file.o
+                0x000046e6                Timer_lap
+
+.text.Timer_test_interrupt
+                0x00004772       0x50
+ .text.Timer_test_interrupt
+                0x00004772       0x50 ./obj/file.o
+                0x00004772                Timer_test_interrupt
+
+.text.playAYFrame
+                0x000047c2      0x108
+ .text.playAYFrame
+                0x000047c2      0x108 ./obj/file.o
+                0x000047c2                playAYFrame
+
+.text.silence   0x000048ca       0x4a
+ .text.silence  0x000048ca       0x4a ./obj/file.o
+                0x000048ca                silence
+
+.text.clearSoundQueue
+                0x00004914       0x34
+ .text.clearSoundQueue
+                0x00004914       0x34 ./obj/file.o
+                0x00004914                clearSoundQueue
+
+.text.initSound
+                0x00004948       0xa4
+ .text.initSound
+                0x00004948       0xa4 ./obj/file.o
+                0x00004948                initSound
+
+.text.addToSoundBuffer
+                0x000049ec      0x186
+ .text.addToSoundBuffer
+                0x000049ec      0x186 ./obj/file.o
+                0x000049ec                addToSoundBuffer
+
+.text.playSound
+                0x00004b72      0x166
+ .text.playSound
+                0x00004b72      0x166 ./obj/file.o
+                0x00004b72                playSound
+
+.text.playBeep  0x00004cd8       0xa8
+ .text.playBeep
+                0x00004cd8       0xa8 ./obj/file.o
+                0x00004cd8                playBeep
+
+.text.drawLogo  0x00004d80       0xd2
+ .text.drawLogo
+                0x00004d80       0xd2 ./obj/file.o
+                0x00004d80                drawLogo
+
+.text.movePlayer
+                0x00004e52      0x1b8
+ .text.movePlayer
+                0x00004e52      0x1b8 ./obj/file.o
+                0x00004e52                movePlayer
+
+.text.printDebug
+                0x0000500a        0x2
+ .text.printDebug
+                0x0000500a        0x2 ./obj/file.o
+                0x0000500a                printDebug
+
+.text.debugCheck
+                0x0000500c        0x2
+ .text.debugCheck
+                0x0000500c        0x2 ./obj/file.o
+                0x0000500c                debugCheck
+
+.text.doSinTest
+                0x0000500e       0xa4
+ .text.doSinTest
+                0x0000500e       0xa4 ./obj/file.o
+                0x0000500e                doSinTest
+
+.text.getSinPathY
+                0x000050b2       0xa2
+ .text.getSinPathY
+                0x000050b2       0xa2 ./obj/file.o
+                0x000050b2                getSinPathY
+
+.text.pointInDynOby
+                0x00005154       0x46
+ .text.pointInDynOby
+                0x00005154       0x46 ./obj/file.o
+                0x00005154                pointInDynOby
+
+.text.doJoystickFire
+                0x0000519a      0x3c0
+ .text.doJoystickFire
+                0x0000519a      0x3c0 ./obj/file.o
+                0x0000519a                doJoystickFire
+
+.text.doJoystickUp
+                0x0000555a      0x13c
+ .text.doJoystickUp
+                0x0000555a      0x13c ./obj/file.o
+                0x0000555a                doJoystickUp
+
+.text.doJoystickDown
+                0x00005696      0x13e
+ .text.doJoystickDown
+                0x00005696      0x13e ./obj/file.o
+                0x00005696                doJoystickDown
+
+.text.doJoystickRight
+                0x000057d4      0x170
+ .text.doJoystickRight
+                0x000057d4      0x170 ./obj/file.o
+                0x000057d4                doJoystickRight
+
+.text.doJoystickLeft
+                0x00005944      0x176
+ .text.doJoystickLeft
+                0x00005944      0x176 ./obj/file.o
+                0x00005944                doJoystickLeft
+
+.text.doJoystickUpLeft
+                0x00005aba      0x182
+ .text.doJoystickUpLeft
+                0x00005aba      0x182 ./obj/file.o
+                0x00005aba                doJoystickUpLeft
+
+.text.doJoystickUpRight
+                0x00005c3c      0x17c
+ .text.doJoystickUpRight
+                0x00005c3c      0x17c ./obj/file.o
+                0x00005c3c                doJoystickUpRight
+
+.text.doJoystickDownLeft
+                0x00005db8      0x184
+ .text.doJoystickDownLeft
+                0x00005db8      0x184 ./obj/file.o
+                0x00005db8                doJoystickDownLeft
+
+.text.doJoystickDownRight
+                0x00005f3c      0x180
+ .text.doJoystickDownRight
+                0x00005f3c      0x180 ./obj/file.o
+                0x00005f3c                doJoystickDownRight
+
+.text.doJoystickNothing
+                0x000060bc       0x58
+ .text.doJoystickNothing
+                0x000060bc       0x58 ./obj/file.o
+                0x000060bc                doJoystickNothing
+
+.text.waitForJoystickOrKeyboardFire
+                0x00006114       0x38
+ .text.waitForJoystickOrKeyboardFire
+                0x00006114       0x38 ./obj/file.o
+                0x00006114                waitForJoystickOrKeyboardFire
+
+.text.drawStaticGraphics
+                0x0000614c      0xa0c
+ .text.drawStaticGraphics
+                0x0000614c      0xa0c ./obj/file.o
+                0x0000614c                drawStaticGraphics
+
+.text.initObj   0x00006b58       0x88
+ .text.initObj  0x00006b58       0x88 ./obj/file.o
+                0x00006b58                initObj
+
+.text.getNoOfEnemies
+                0x00006be0       0x4c
+ .text.getNoOfEnemies
+                0x00006be0       0x4c ./obj/file.o
+                0x00006be0                getNoOfEnemies
+
+.text.consolidateDynObj
+                0x00006c2c       0xd4
+ .text.consolidateDynObj
+                0x00006c2c       0xd4 ./obj/file.o
+                0x00006c2c                consolidateDynObj
+
+.text.addDynObj
+                0x00006d00      0x1e0
+ .text.addDynObj
+                0x00006d00      0x1e0 ./obj/file.o
+                0x00006d00                addDynObj
+
+.text.getTerrainY
+                0x00006ee0       0x8a
+ .text.getTerrainY
+                0x00006ee0       0x8a ./obj/file.o
+                0x00006ee0                getTerrainY
+
+.text.doMovements
+                0x00006f6a      0x5be
+ .text.doMovements
+                0x00006f6a      0x5be ./obj/file.o
+                0x00006f6a                doMovements
+
+.text.drawDynObj
+                0x00007528      0x5d8
+ .text.drawDynObj
+                0x00007528      0x5d8 ./obj/file.o
+                0x00007528                drawDynObj
+
+.text.clearDynObj
+                0x00007b00      0x5c0
+ .text.clearDynObj
+                0x00007b00      0x5c0 ./obj/file.o
+                0x00007b00                clearDynObj
+
+.text.laser     0x000080c0      0x3c0
+ .text.laser    0x000080c0      0x3c0 ./obj/file.o
+                0x000080c0                laser
+
+.text.processJoystick
+                0x00008480      0x256
+ .text.processJoystick
+                0x00008480      0x256 ./obj/file.o
+                0x00008480                processJoystick
+
+.text.processKeyboard
+                0x000086d6       0xfc
+ .text.processKeyboard
+                0x000086d6       0xfc ./obj/file.o
+                0x000086d6                processKeyboard
+
+.text.destroySpaceship
+                0x000087d2        0x2
+ .text.destroySpaceship
+                0x000087d2        0x2 ./obj/file.o
+                0x000087d2                destroySpaceship
+
+.text.doCollisionsShort
+                0x000087d4       0x6c
+ .text.doCollisionsShort
+                0x000087d4       0x6c ./obj/file.o
+                0x000087d4                doCollisionsShort
+
+.text.doCollisions
+                0x00008840      0xca6
+ .text.doCollisions
+                0x00008840      0xca6 ./obj/file.o
+                0x00008840                doCollisions
+
+.text.updateRadar
+                0x000094e6      0x678
+ .text.updateRadar
+                0x000094e6      0x678 ./obj/file.o
+                0x000094e6                updateRadar
+
+.text.prep      0x00009b5e      0x36e
+ .text.prep     0x00009b5e      0x36e ./obj/file.o
+                0x00009b5e                prep
+
+.text.prep2     0x00009ecc      0x316
+ .text.prep2    0x00009ecc      0x316 ./obj/file.o
+                0x00009ecc                prep2
+
+.text.showSplashScreen
+                0x0000a1e2       0xb8
+ .text.showSplashScreen
+                0x0000a1e2       0xb8 ./obj/file.o
+                0x0000a1e2                showSplashScreen
+
+.text.iterate2  0x0000a29a       0x42
+ .text.iterate2
+                0x0000a29a       0x42 ./obj/file.o
+                0x0000a29a                iterate2
+
+.text.drawTerrain
+                0x0000a2dc      0x156
+ .text.drawTerrain
+                0x0000a2dc      0x156 ./obj/file.o
+                0x0000a2dc                drawTerrain
+
+.text.initLevel
+                0x0000a432      0x9c2
+ .text.initLevel
+                0x0000a432      0x9c2 ./obj/file.o
+                0x0000a432                initLevel
+
+.text.doAbduction
+                0x0000adf4      0x19a
+ .text.doAbduction
+                0x0000adf4      0x19a ./obj/file.o
+                0x0000adf4                doAbduction
+
+.text.doLevelchange
+                0x0000af8e      0x9d8
+ .text.doLevelchange
+                0x0000af8e      0x9d8 ./obj/file.o
+                0x0000af8e                doLevelchange
+
+.text.iterate   0x0000b966     0x1a06
+ .text.iterate  0x0000b966     0x1a06 ./obj/file.o
+                0x0000b966                iterate
+
+.text.startup.main
+                0x0000d36c       0xb4
+ .text.startup.main
+                0x0000d36c       0xb4 ./obj/file.o
+                0x0000d36c                main
+
+.data           0x0000d420     0x1208
+                0x0000d420                copy_start = .
+                0x0000d420                PROVIDE (copy_start, .)
+ *(.got.plt)
+ *(.got)
+ *(.shdata)
+ *(.data .data.*)
+ .data          0x0000d420        0x0 obj/crt0.o
+ .data          0x0000d420        0x0 ./obj/file.o
+ .data.dauerfeuerprevent
+                0x0000d420        0x4 ./obj/file.o
+                0x0000d420                dauerfeuerprevent
+ .data.joystickFireAllowed
+                0x0000d424        0x4 ./obj/file.o
+                0x0000d424                joystickFireAllowed
+ .data.maxJoystickAccel
+                0x0000d428        0x4 ./obj/file.o
+                0x0000d428                maxJoystickAccel
+ .data.minJoystickAccel
+                0x0000d42c        0x4 ./obj/file.o
+                0x0000d42c                minJoystickAccel
+ .data.joystickAccelInc
+                0x0000d430        0x4 ./obj/file.o
+                0x0000d430                joystickAccelInc
+ .data.gLastTickFired
+                0x0000d434        0x4 ./obj/file.o
+                0x0000d434                gLastTickFired
+ .data.sine_table
+                0x0000d438      0x400 ./obj/file.o
+                0x0000d438                sine_table
+ .data.SPRITE_ENEMYSHIP_2
+                0x0000d838       0x3c ./obj/file.o
+                0x0000d838                SPRITE_ENEMYSHIP_2
+ .data.SPRITE_ENEMYSHIP_1
+                0x0000d874       0x3c ./obj/file.o
+                0x0000d874                SPRITE_ENEMYSHIP_1
+ .data.SPRITE_ENEMYSHIP_3
+                0x0000d8b0       0x3c ./obj/file.o
+                0x0000d8b0                SPRITE_ENEMYSHIP_3
+ .data.SPRITE_ENEMYSHIP_FINAL
+                0x0000d8ec       0x3c ./obj/file.o
+                0x0000d8ec                SPRITE_ENEMYSHIP_FINAL
+ .data.SPRITE_ENEMYSHIP_FINAL2
+                0x0000d928       0x3c ./obj/file.o
+                0x0000d928                SPRITE_ENEMYSHIP_FINAL2
+ .data.SPRITE_EMPTY
+                0x0000d964        0x2 ./obj/file.o
+                0x0000d964                SPRITE_EMPTY
+ .data.SPRITE_FIRE
+                0x0000d966        0x2 ./obj/file.o
+                0x0000d966                SPRITE_FIRE
+ .data.SPRITE_DEBRIS_SMALL
+                0x0000d968        0x4 ./obj/file.o
+                0x0000d968                SPRITE_DEBRIS_SMALL
+ .data.SPRITE_THRUST_LEFT
+                0x0000d96c        0x8 ./obj/file.o
+                0x0000d96c                SPRITE_THRUST_LEFT
+ .data.SPRITE_THRUST_RIGHT
+                0x0000d974        0x8 ./obj/file.o
+                0x0000d974                SPRITE_THRUST_RIGHT
+ .data.SPRITE_SPACESHIP_LEFT
+                0x0000d97c       0x50 ./obj/file.o
+                0x0000d97c                SPRITE_SPACESHIP_LEFT
+ .data.SPRITE_SPACESHIP_RIGHT
+                0x0000d9cc       0x50 ./obj/file.o
+                0x0000d9cc                SPRITE_SPACESHIP_RIGHT
+ .data.SPRITE_PEOPLE_3
+                0x0000da1c       0x14 ./obj/file.o
+                0x0000da1c                SPRITE_PEOPLE_3
+ .data.SPRITE_PEOPLE_2
+                0x0000da30       0x14 ./obj/file.o
+                0x0000da30                SPRITE_PEOPLE_2
+ .data.SPRITE_PEOPLE_1
+                0x0000da44       0x14 ./obj/file.o
+                0x0000da44                SPRITE_PEOPLE_1
+ .data.numbers2
+                0x0000da58       0x16 ./obj/file.o
+                0x0000da58                numbers2
+ .data.numbers  0x0000da6e       0x16 ./obj/file.o
+                0x0000da6e                numbers
+ .data.text_score_blanks
+                0x0000da84        0x8 ./obj/file.o
+                0x0000da84                text_score_blanks
+ .data.text_highScore
+                0x0000da8c        0x8 ./obj/file.o
+                0x0000da8c                text_highScore
+ .data.text_score
+                0x0000da94        0x8 ./obj/file.o
+                0x0000da94                text_score
+ .data.gTerrainIsDirty
+                0x0000da9c        0x4 ./obj/file.o
+                0x0000da9c                gTerrainIsDirty
+ .data.gRadarScreenSizeY
+                0x0000daa0        0x4 ./obj/file.o
+                0x0000daa0                gRadarScreenSizeY
+ .data.gRadarScreenSizeX
+                0x0000daa4        0x4 ./obj/file.o
+                0x0000daa4                gRadarScreenSizeX
+ .data.gRadarScreenPosY
+                0x0000daa8        0x4 ./obj/file.o
+                0x0000daa8                gRadarScreenPosY
+ .data.gRadarScreenPosX
+                0x0000daac        0x4 ./obj/file.o
+                0x0000daac                gRadarScreenPosX
+ .data.gTerrainOffsetY
+                0x0000dab0        0x2 ./obj/file.o
+                0x0000dab0                gTerrainOffsetY
+ .data.gXPosWorldMax
+                0x0000dab2        0x4 ./obj/file.o
+                0x0000dab2                gXPosWorldMax
+ .data.gXPosWorldMin
+                0x0000dab6        0x4 ./obj/file.o
+                0x0000dab6                gXPosWorldMin
+ .data.gXPosWorldPrev
+                0x0000daba        0x8 ./obj/file.o
+                0x0000daba                gXPosWorldPrev
+ .data.gXPosWorld
+                0x0000dac2        0x4 ./obj/file.o
+                0x0000dac2                gXPosWorld
+ .data.gXWorldSize
+                0x0000dac6        0x4 ./obj/file.o
+                0x0000dac6                gXWorldSize
+ .data.gFireFrequencyFrame
+                0x0000daca        0x4 ./obj/file.o
+                0x0000daca                gFireFrequencyFrame
+ .data.gNoOfMonstersForLevelChange
+                0x0000dace        0x4 ./obj/file.o
+                0x0000dace                gNoOfMonstersForLevelChange
+ .data.gNoOfAbductionFramePause
+                0x0000dad2        0x4 ./obj/file.o
+                0x0000dad2                gNoOfAbductionFramePause
+ .data.gMaxEnemiesOnAbduction
+                0x0000dad6        0x4 ./obj/file.o
+                0x0000dad6                gMaxEnemiesOnAbduction
+ .data.gHooverDistance
+                0x0000dada        0x4 ./obj/file.o
+                0x0000dada                gHooverDistance
+ .data.gNoOfLivesSpaceshipXPos
+                0x0000dade        0x4 ./obj/file.o
+                0x0000dade                gNoOfLivesSpaceshipXPos
+ .data.gLevel   0x0000dae2        0x4 ./obj/file.o
+                0x0000dae2                gLevel
+ .data.gNoOfMournFrames
+                0x0000dae6        0x4 ./obj/file.o
+                0x0000dae6                gNoOfMournFrames
+ .data.gFrame   0x0000daea        0x4 ./obj/file.o
+                0x0000daea                gFrame
+ .data.gFallSpeed
+                0x0000daee        0x4 ./obj/file.o
+                0x0000daee                gFallSpeed
+ .data.gUpSpeed
+                0x0000daf2        0x4 ./obj/file.o
+                0x0000daf2                gUpSpeed
+ .data.gLaserbeamSpeed
+                0x0000daf6        0x4 ./obj/file.o
+                0x0000daf6                gLaserbeamSpeed
+ .data.gMinSpaceShipSpeed
+                0x0000dafa        0x4 ./obj/file.o
+                0x0000dafa                gMinSpaceShipSpeed
+ .data.gMaxGravity
+                0x0000dafe        0x4 ./obj/file.o
+                0x0000dafe                gMaxGravity
+ .data.gMaxSpaceshipSpeed
+                0x0000db02        0x4 ./obj/file.o
+                0x0000db02                gMaxSpaceshipSpeed
+ .data.gMaxSlideFrames
+                0x0000db06        0x4 ./obj/file.o
+                0x0000db06                gMaxSlideFrames
+ .data.gSpaceshipSpeed
+                0x0000db0a        0x4 ./obj/file.o
+                0x0000db0a                gSpaceshipSpeed
+ .data.gMouseY  0x0000db0e        0x4 ./obj/file.o
+                0x0000db0e                gMouseY
+ .data.gMouseX  0x0000db12        0x4 ./obj/file.o
+                0x0000db12                gMouseX
+ *fill*         0x0000db16        0x2 
+ .data.logo1    0x0000db18       0x32 ./obj/file.o
+                0x0000db18                logo1
+ *fill*         0x0000db4a        0x2 
+ .data.logo     0x0000db4c       0x14 ./obj/file.o
+                0x0000db4c                logo
+ .data.FPMM     0x0000db60        0x2 ./obj/file.o
+                0x0000db60                FPMM
+ .data.super_sonic
+                0x0000db62        0xe ./obj/file.o
+                0x0000db62                super_sonic
+ .data.super_sonic_OFF
+                0x0000db70        0xe ./obj/file.o
+                0x0000db70                super_sonic_OFF
+ .data.sound_upFire_ChannelA
+                0x0000db7e       0xa8 ./obj/file.o
+                0x0000db7e                sound_upFire_ChannelA
+ .data.sound_upFire_ChannelB
+                0x0000dc26       0xa8 ./obj/file.o
+                0x0000dc26                sound_upFire_ChannelB
+ .data.pock_soundD
+                0x0000dcce       0x1c ./obj/file.o
+                0x0000dcce                pock_soundD
+ .data.pock_soundC
+                0x0000dcea       0x1c ./obj/file.o
+                0x0000dcea                pock_soundC
+ .data.pock_soundB
+                0x0000dd06       0x1c ./obj/file.o
+                0x0000dd06                pock_soundB
+ .data.pock_soundA
+                0x0000dd22       0x1c ./obj/file.o
+                0x0000dd22                pock_soundA
+ *fill*         0x0000dd3e        0x2 
+ .data.NKClib_page
+                0x0000dd40        0x1 ./obj/file.o
+ *fill*         0x0000dd41        0x1 
+ .data.static_prev
+                0x0000dd42        0x4 ./obj/file.o
+                0x0000dd42                static_prev
+ .data.prev     0x0000dd46        0x4 ./obj/file.o
+                0x0000dd46                prev
+ *fill*         0x0000dd4a        0x2 
+ .data          0x0000dd4c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .data          0x0000dd4c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .data          0x0000dd4c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .data          0x0000dd4c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .data          0x0000dd4c        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+                0x0000dd4c                environ
+ .data          0x0000dd50        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .data          0x0000dd50        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .data          0x0000dd50        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .data          0x0000dd50        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .data          0x0000dd50      0x426 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+                0x0000dd50                _impure_ptr
+ *fill*         0x0000e176        0x2 
+ .data          0x0000e178      0x410 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+                0x0000e178                __malloc_sbrk_base
+                0x0000e17c                __malloc_trim_threshold
+                0x0000e180                __malloc_av_
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .data          0x0000e588        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .data          0x0000e588       0x4c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+                0x0000e588                _dev1
+                0x0000e5ac                _device_ary
+ .data          0x0000e5d4        0xc c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+                0x0000e5d4                _stderr_envname
+                0x0000e5d8                _stdout_envname
+                0x0000e5dc                _stdin_envname
+ .data          0x0000e5e0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .data          0x0000e5e0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .data          0x0000e5e0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .data          0x0000e5e0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .data          0x0000e5e0        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+                0x0000e5e0                __ctype_ptr__
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .data          0x0000e5e4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .data          0x0000e5e4        0x8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+                0x0000e5e4                _tzname
+ .data          0x0000e5ec        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .data          0x0000e5ec       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+                0x0000e628                _edata = .
+                0x0000e628                copy_end = .
+                0x0000e628                PROVIDE (copy_end, .)
+
+.bss            0x0000e628     0x4d36
+                0x0000e628                . = ALIGN (0x4)
+                0x0000e628                __bss_start = .
+ *(.shbss)
+ *(.bss .bss.*)
+ .bss           0x0000e628        0x0 obj/crt0.o
+ .bss.stacksave
+                0x0000e628        0x4 obj/crt0.o
+ .bss.ram_top   0x0000e62c        0x4 obj/crt0.o
+                0x0000e62c                ram_top
+ .bss           0x0000e630        0x0 ./obj/file.o
+ .bss.withFire  0x0000e630        0x4 ./obj/file.o
+                0x0000e630                withFire
+ .bss.joystickRamp
+                0x0000e634        0x4 ./obj/file.o
+                0x0000e634                joystickRamp
+ .bss.joystickAccel
+                0x0000e638        0x4 ./obj/file.o
+                0x0000e638                joystickAccel
+ .bss.emptyList
+                0x0000e63c        0x2 ./obj/file.o
+                0x0000e63c                emptyList
+ .bss.gGameStats
+                0x0000e63e       0x16 ./obj/file.o
+ .bss.gNoOfAbductionsSaved
+                0x0000e654        0x4 ./obj/file.o
+                0x0000e654                gNoOfAbductionsSaved
+ .bss.gLastAbductionFrame
+                0x0000e658        0x4 ./obj/file.o
+                0x0000e658                gLastAbductionFrame
+ .bss.gNoOfEnemiesOnAbduction
+                0x0000e65c        0x4 ./obj/file.o
+                0x0000e65c                gNoOfEnemiesOnAbduction
+ .bss.gNoOfDynUNDEFObj
+                0x0000e660        0x4 ./obj/file.o
+                0x0000e660                gNoOfDynUNDEFObj
+ .bss.gNoOfDynObj
+                0x0000e664        0x4 ./obj/file.o
+                0x0000e664                gNoOfDynObj
+ .bss.gLastMoveFrame
+                0x0000e668        0x4 ./obj/file.o
+                0x0000e668                gLastMoveFrame
+ .bss.gTick     0x0000e66c        0x4 ./obj/file.o
+                0x0000e66c                gTick
+ .bss.gDirection
+                0x0000e670        0x4 ./obj/file.o
+                0x0000e670                gDirection
+ .bss.gYPosPlayer
+                0x0000e674        0x4 ./obj/file.o
+                0x0000e674                gYPosPlayer
+ .bss.gXPosPlayer
+                0x0000e678        0x4 ./obj/file.o
+                0x0000e678                gXPosPlayer
+ .bss.gGameState
+                0x0000e67c        0x4 ./obj/file.o
+                0x0000e67c                gGameState
+ .bss.benchmark_i
+                0x0000e680        0x4 ./obj/file.o
+                0x0000e680                benchmark_i
+ .bss.sum_c     0x0000e684        0x4 ./obj/file.o
+                0x0000e684                sum_c
+ .bss.sum_us    0x0000e688        0x4 ./obj/file.o
+                0x0000e688                sum_us
+ .bss.pock_sounds
+                0x0000e68c       0x10 ./obj/file.o
+                0x0000e68c                pock_sounds
+ .bss.syncIsUp  0x0000e69c        0x4 ./obj/file.o
+                0x0000e69c                syncIsUp
+ .bss.syncCounter
+                0x0000e6a0        0x4 ./obj/file.o
+                0x0000e6a0                syncCounter
+ .bss.NKClib_frame
+                0x0000e6a4        0x4 ./obj/file.o
+                0x0000e6a4                NKClib_frame
+ .bss.static_result
+                0x0000e6a8        0x4 ./obj/file.o
+                0x0000e6a8                static_result
+ .bss.result    0x0000e6ac        0x4 ./obj/file.o
+                0x0000e6ac                result
+ .bss.flic      0x0000e6b0        0x1 ./obj/file.o
+                0x0000e6b0                flic
+ *fill*         0x0000e6b1        0x1 
+ .bss.ticks     0x0000e6b2        0x4 ./obj/file.o
+                0x0000e6b2                ticks
+ .bss.count     0x0000e6b6        0x4 ./obj/file.o
+ *fill*         0x0000e6ba        0x2 
+ .bss           0x0000e6bc        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .bss           0x0000e6bc        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .bss           0x0000e6bc        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .bss           0x0000e6bc        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .bss           0x0000e6bc        0x4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .bss           0x0000e6c0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .bss           0x0000e6c0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .bss           0x0000e6c0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .bss           0x0000e6c0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .bss           0x0000e6c0        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .bss           0x0000e6c0       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+                0x0000e6c0                __malloc_current_mallinfo
+                0x0000e6e8                __malloc_max_total_mem
+                0x0000e6ec                __malloc_max_sbrked_mem
+                0x0000e6f0                __malloc_top_pad
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .bss           0x0000e6f4        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .bss           0x0000e6f4      0x120 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+                0x0000e6f4                _clock_value
+                0x0000e6f8                _clock_installed
+                0x0000e6fa                _clock_fu
+                0x0000e6fe                _serexcept_char
+                0x0000e700                _serexcept_fu
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .bss           0x0000e814        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .bss           0x0000e814        0x8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+                0x0000e814                _timezone
+                0x0000e818                _daylight
+ .bss           0x0000e81c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .bss           0x0000e81c        0x0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+ *(COMMON)
+ COMMON         0x0000e81c       0x28 obj/crt0.o
+                0x0000e81c                args
+                0x0000e830                errno
+                0x0000e834                _static_top
+                0x0000e838                AYchannel
+                0x0000e83c                _mem_top
+                0x0000e840                AYregister
+ COMMON         0x0000e844     0x423a ./obj/file.o
+                0x0000e844                benchmark_us
+                0x0000e86c                benchmark_count
+                0x0000e894                consoleArgs
+                0x0000e8a0                gPlayerThrustLeft
+                0x0000e8a4                listDynDefender
+                0x00011fb8                gPlayerThrustRight
+                0x00011fbc                gArray
+                0x0001278c                benchmark_txt
+                0x00012886                soundBufferA
+                0x00012a4e                COLOR
+                0x00012a52                benchmark_p
+                0x00012a7a                gPlayer
+ COMMON         0x00012a7e      0x8e0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+                0x00012a7e                _path
+                0x00013360                _end = ALIGN (0x8)
+                0x00013360                __end = _end
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+OUTPUT(_out/file.elf elf32-m68k)
+
+.debug_info     0x00000000    0x17717
+ .debug_info    0x00000000      0x5f3 obj/crt0.o
+ .debug_info    0x000005f3     0x7899 ./obj/file.o
+ .debug_info    0x00007e8c       0xc9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .debug_info    0x00007f55       0xc9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .debug_info    0x0000801e       0xc9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .debug_info    0x000080e7       0xc9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .debug_info    0x000081b0       0x6a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .debug_info    0x0000821a      0xc45 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_info    0x00008e5f      0x97c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_info    0x000097db      0x90d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .debug_info    0x0000a0e8      0x982 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_info    0x0000aa6a      0x894 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .debug_info    0x0000b2fe      0xcc2 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_info    0x0000bfc0       0xef c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .debug_info    0x0000c0af       0xef c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .debug_info    0x0000c19e      0x8b6 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .debug_info    0x0000ca54      0x8ea c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .debug_info    0x0000d33e      0xb22 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_info    0x0000de60       0xcf c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_info    0x0000df2f       0xf5 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_info    0x0000e024      0x90c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .debug_info    0x0000e930      0x8c9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .debug_info    0x0000f1f9      0x8b6 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .debug_info    0x0000faaf      0x97d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_info    0x0001042c      0xa19 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_info    0x00010e45      0xb82 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_info    0x000119c7      0x8fa c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .debug_info    0x000122c1      0x905 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .debug_info    0x00012bc6     0x10d0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_info    0x00013c96      0x3fd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_info    0x00014093      0x30b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_info    0x0001439e       0x78 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .debug_info    0x00014416      0x4f8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_info    0x0001490e      0x3a8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_info    0x00014cb6       0x6f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .debug_info    0x00014d25      0x889 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .debug_info    0x000155ae      0x432 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_info    0x000159e0      0x473 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_info    0x00015e53      0xb04 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_info    0x00016957      0x93b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .debug_info    0x00017292       0xdd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_info    0x0001736f       0xa8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .debug_info    0x00017417       0xbb c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .debug_info    0x000174d2       0xe5 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .debug_info    0x000175b7      0x160 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+
+.debug_abbrev   0x00000000     0x42c3
+ .debug_abbrev  0x00000000      0x1df obj/crt0.o
+ .debug_abbrev  0x000001df      0x672 ./obj/file.o
+ .debug_abbrev  0x00000851       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .debug_abbrev  0x00000865       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .debug_abbrev  0x00000879       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .debug_abbrev  0x0000088d       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x000008a1       0x56 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .debug_abbrev  0x000008f7      0x356 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_abbrev  0x00000c4d      0x1ad c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_abbrev  0x00000dfa      0x1cd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .debug_abbrev  0x00000fc7      0x216 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_abbrev  0x000011dd      0x180 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .debug_abbrev  0x0000135d      0x280 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_abbrev  0x000015dd       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .debug_abbrev  0x000015f1       0x14 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .debug_abbrev  0x00001605      0x19a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .debug_abbrev  0x0000179f      0x1f1 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .debug_abbrev  0x00001990      0x22d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_abbrev  0x00001bbd       0x7f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_abbrev  0x00001c3c       0x81 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_abbrev  0x00001cbd      0x1d2 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .debug_abbrev  0x00001e8f      0x1cd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .debug_abbrev  0x0000205c      0x19c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .debug_abbrev  0x000021f8      0x22f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_abbrev  0x00002427      0x25f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_abbrev  0x00002686      0x257 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_abbrev  0x000028dd      0x1dc c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .debug_abbrev  0x00002ab9      0x1cd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .debug_abbrev  0x00002c86      0x4d8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_abbrev  0x0000315e      0x15e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_abbrev  0x000032bc      0x10e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_abbrev  0x000033ca       0x55 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .debug_abbrev  0x0000341f      0x1c0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_abbrev  0x000035df      0x136 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_abbrev  0x00003715       0x4e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .debug_abbrev  0x00003763      0x18f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .debug_abbrev  0x000038f2      0x19f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_abbrev  0x00003a91      0x151 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_abbrev  0x00003be2      0x279 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_abbrev  0x00003e5b      0x200 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .debug_abbrev  0x0000405b       0x74 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_abbrev  0x000040cf       0x51 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .debug_abbrev  0x00004120       0x52 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .debug_abbrev  0x00004172       0xa9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .debug_abbrev  0x0000421b       0xa8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+
+.debug_loc      0x00000000     0xb99d
+ .debug_loc     0x00000000       0x78 obj/crt0.o
+ .debug_loc     0x00000078     0x8b5a ./obj/file.o
+ .debug_loc     0x00008bd2      0x16a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_loc     0x00008d3c       0xc8 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_loc     0x00008e04       0xab c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_loc     0x00008eaf      0xb56 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_loc     0x00009a05      0x14a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_loc     0x00009b4f       0x33 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_loc     0x00009b82      0x1a0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_loc     0x00009d22       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_loc     0x00009d56      0x149 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_loc     0x00009e9f      0x44c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_loc     0x0000a2eb      0x647 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_loc     0x0000a932       0xf9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_loc     0x0000aa2b       0x42 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_loc     0x0000aa6d      0x182 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_loc     0x0000abef      0x105 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_loc     0x0000acf4      0x4ee c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_loc     0x0000b1e2      0x568 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_loc     0x0000b74a       0x65 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_loc     0x0000b7af      0x118 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_loc     0x0000b8c7       0xd6 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+
+.debug_aranges  0x00000000      0x790
+ .debug_aranges
+                0x00000000       0x28 obj/crt0.o
+ .debug_aranges
+                0x00000028      0x228 ./obj/file.o
+ .debug_aranges
+                0x00000250       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .debug_aranges
+                0x00000270       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .debug_aranges
+                0x00000290       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .debug_aranges
+                0x000002b0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .debug_aranges
+                0x000002d0       0x18 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .debug_aranges
+                0x000002e8       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_aranges
+                0x00000308       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_aranges
+                0x00000328       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .debug_aranges
+                0x00000348       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_aranges
+                0x00000368       0x18 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .debug_aranges
+                0x00000380       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_aranges
+                0x000003a0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .debug_aranges
+                0x000003c0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .debug_aranges
+                0x000003e0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .debug_aranges
+                0x00000400       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .debug_aranges
+                0x00000420       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_aranges
+                0x00000440       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_aranges
+                0x00000460       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_aranges
+                0x00000480       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .debug_aranges
+                0x000004a0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .debug_aranges
+                0x000004c0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .debug_aranges
+                0x000004e0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_aranges
+                0x00000500       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_aranges
+                0x00000520       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_aranges
+                0x00000540       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .debug_aranges
+                0x00000560       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .debug_aranges
+                0x00000580       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_aranges
+                0x000005a0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_aranges
+                0x000005c0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_aranges
+                0x000005e0       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .debug_aranges
+                0x00000600       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_aranges
+                0x00000620       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_aranges
+                0x00000640       0x18 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .debug_aranges
+                0x00000658       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .debug_aranges
+                0x00000678       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_aranges
+                0x00000698       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_aranges
+                0x000006b8       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_aranges
+                0x000006d8       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .debug_aranges
+                0x000006f8       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_aranges
+                0x00000718       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .debug_aranges
+                0x00000738       0x18 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .debug_aranges
+                0x00000750       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .debug_aranges
+                0x00000770       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+
+.debug_ranges   0x00000000     0x1d90
+ .debug_ranges  0x00000000       0x18 obj/crt0.o
+ .debug_ranges  0x00000018     0x1bf0 ./obj/file.o
+ .debug_ranges  0x00001c08       0x38 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_ranges  0x00001c40       0x20 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_ranges  0x00001c60       0x50 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_ranges  0x00001cb0       0x18 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_ranges  0x00001cc8       0x80 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_ranges  0x00001d48       0x48 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+
+.debug_line     0x00000000     0x6298
+ .debug_line    0x00000000      0x17b obj/crt0.o
+ .debug_line    0x0000017b     0x260d ./obj/file.o
+ .debug_line    0x00002788       0x6d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_mulsi3.o)
+ .debug_line    0x000027f5       0x75 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_divsi3.o)
+ .debug_line    0x0000286a       0x71 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_modsi3.o)
+ .debug_line    0x000028db       0x86 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/m68000\libgcc.a(_udivsi3.o)
+ .debug_line    0x00002961       0x5c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .debug_line    0x000029bd      0x24e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_line    0x00002c0b      0x19d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_line    0x00002da8      0x17b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .debug_line    0x00002f23      0x1ab c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_line    0x000030ce      0x12a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .debug_line    0x000031f8      0x32d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_line    0x00003525       0x93 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memcpy.o)
+ .debug_line    0x000035b8       0x97 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-memset.o)
+ .debug_line    0x0000364f      0x13c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .debug_line    0x0000378b      0x17a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .debug_line    0x00003905      0x1aa c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_line    0x00003aaf      0x12f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_line    0x00003bde      0x172 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_line    0x00003d50      0x187 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .debug_line    0x00003ed7      0x187 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .debug_line    0x0000405e      0x178 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .debug_line    0x000041d6      0x1d4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_line    0x000043aa      0x241 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_line    0x000045eb      0x22d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_line    0x00004818      0x192 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .debug_line    0x000049aa      0x186 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .debug_line    0x00004b30      0x425 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_line    0x00004f55      0x183 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_line    0x000050d8       0xc5 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_line    0x0000519d       0x3f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .debug_line    0x000051dc      0x1f7 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_line    0x000053d3      0x12a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_line    0x000054fd       0x55 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .debug_line    0x00005552      0x144 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .debug_line    0x00005696      0x2a9 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_line    0x0000593f      0x289 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_line    0x00005bc8      0x211 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_line    0x00005dd9      0x198 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .debug_line    0x00005f71       0xcc c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_line    0x0000603d       0x6b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .debug_line    0x000060a8       0x54 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .debug_line    0x000060fc       0xbd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .debug_line    0x000061b9       0xdf c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+
+.debug_str      0x00000000     0x2dc2
+ .debug_str     0x00000000      0x3c9 obj/crt0.o
+                                0x460 (size before relaxing)
+ .debug_str     0x000003c9     0x108a ./obj/file.o
+                               0x137a (size before relaxing)
+ .debug_str     0x00001453       0xfd c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+                                0x113 (size before relaxing)
+ .debug_str     0x00001550      0x510 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+                                0x65a (size before relaxing)
+ .debug_str     0x00001a60       0x55 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+                                0x566 (size before relaxing)
+ .debug_str     0x00001ab5       0x4f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+                                0x56b (size before relaxing)
+ .debug_str     0x00001b04       0x73 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+                                0x58f (size before relaxing)
+ .debug_str     0x00001b77       0xc2 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+                                0x561 (size before relaxing)
+ .debug_str     0x00001c39      0x210 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+                                0x75e (size before relaxing)
+ .debug_str     0x00001e49       0x4f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+                                0x56a (size before relaxing)
+ .debug_str     0x00001e98       0x55 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+                                0x557 (size before relaxing)
+ .debug_str     0x00001eed       0x99 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+                                0x5b4 (size before relaxing)
+ .debug_str     0x00001f86       0xce c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+                                0x19f (size before relaxing)
+ .debug_str     0x00002054       0xc1 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+                                0x192 (size before relaxing)
+ .debug_str     0x00002115       0x3a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+                                0x55b (size before relaxing)
+ .debug_str     0x0000214f       0x3a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+                                0x54b (size before relaxing)
+ .debug_str     0x00002189       0x4e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+                                0x563 (size before relaxing)
+ .debug_str     0x000021d7       0x5a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+                                0x59d (size before relaxing)
+ .debug_str     0x00002231       0x5d c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+                                0x5ab (size before relaxing)
+ .debug_str     0x0000228e       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+                                0x6a8 (size before relaxing)
+ .debug_str     0x000022c2       0x40 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+                                0x558 (size before relaxing)
+ .debug_str     0x00002302       0x39 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+                                0x558 (size before relaxing)
+ .debug_str     0x0000233b      0x303 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+                                0x681 (size before relaxing)
+ .debug_str     0x0000263e       0x8c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+                                0x241 (size before relaxing)
+ .debug_str     0x000026ca        0xf c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+                                0x1e5 (size before relaxing)
+ .debug_str     0x000026d9       0x26 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+                                 0x92 (size before relaxing)
+ .debug_str     0x000026ff       0x2f c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+                                0x35e (size before relaxing)
+ .debug_str     0x0000272e        0xf c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+                                0x1fa (size before relaxing)
+ .debug_str     0x0000273d       0xbe c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+                                0x112 (size before relaxing)
+ .debug_str     0x000027fb       0xb5 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+                                0x549 (size before relaxing)
+ .debug_str     0x000028b0      0x1c0 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+                                0x306 (size before relaxing)
+ .debug_str     0x00002a70       0xa2 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+                                0x2ed (size before relaxing)
+ .debug_str     0x00002b12      0x124 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+                                0x5d7 (size before relaxing)
+ .debug_str     0x00002c36       0x3b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+                                0x561 (size before relaxing)
+ .debug_str     0x00002c71       0x42 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+                                0x189 (size before relaxing)
+ .debug_str     0x00002cb3       0x4a c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+                                0x1a5 (size before relaxing)
+ .debug_str     0x00002cfd       0x4b c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+                                0x19a (size before relaxing)
+ .debug_str     0x00002d48       0x3e c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+                                0x190 (size before relaxing)
+ .debug_str     0x00002d86       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+                                0x201 (size before relaxing)
+
+.comment        0x00000000       0x11
+ .comment       0x00000000       0x11 obj/crt0.o
+                                 0x12 (size before relaxing)
+ .comment       0x00000000       0x12 ./obj/file.o
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-environ.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-impure.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-ctype_.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzvars.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .comment       0x00000000       0x12 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)
+
+.debug_frame    0x00000000     0x2350
+ .debug_frame   0x00000000       0xec obj/crt0.o
+ .debug_frame   0x000000ec     0x1594 ./obj/file.o
+ .debug_frame   0x00001680      0x164 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-findfp.o)
+ .debug_frame   0x000017e4       0x5c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fwalk.o)
+ .debug_frame   0x00001840       0x44 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv.o)
+ .debug_frame   0x00001884       0x50 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-getenv_r.o)
+ .debug_frame   0x000018d4       0x40 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mallocr.o)
+ .debug_frame   0x00001914       0x44 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mlock.o)
+ .debug_frame   0x00001958       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-sbrkr.o)
+ .debug_frame   0x00001984       0x9c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-stdio.o)
+ .debug_frame   0x00001a20       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strlen.o)
+ .debug_frame   0x00001a4c       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strncmp.o)
+ .debug_frame   0x00001a80       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-writer.o)
+ .debug_frame   0x00001aac       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-closer.o)
+ .debug_frame   0x00001ad8       0x44 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-envlock.o)
+ .debug_frame   0x00001b1c       0x4c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fclose.o)
+ .debug_frame   0x00001b68       0x68 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-fflush.o)
+ .debug_frame   0x00001bd0       0x54 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-freer.o)
+ .debug_frame   0x00001c24       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-lseekr.o)
+ .debug_frame   0x00001c50       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-readr.o)
+ .debug_frame   0x00001c7c      0x27c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(newlib_stubs.o)
+ .debug_frame   0x00001ef8       0x5c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(open.o)
+ .debug_frame   0x00001f54       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(close.o)
+ .debug_frame   0x00001f88       0x24 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(lseek.o)
+ .debug_frame   0x00001fac       0x74 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(read.o)
+ .debug_frame   0x00002020       0x3c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libnkc.a(write.o)
+ .debug_frame   0x0000205c       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-errno.o)
+ .debug_frame   0x00002088       0x64 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktime.o)
+ .debug_frame   0x000020ec       0x68 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-mktm_r.o)
+ .debug_frame   0x00002154       0xe4 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signal.o)
+ .debug_frame   0x00002238       0x44 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-signalr.o)
+ .debug_frame   0x0000227c       0x30 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-strcmp.o)
+ .debug_frame   0x000022ac       0x44 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-tzlock.o)
+ .debug_frame   0x000022f0       0x34 c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-div.o)
+ .debug_frame   0x00002324       0x2c c:/sysgcc/m68k-elf/bin/../lib/gcc/m68k-elf/4.8.0/../../../../m68k-elf/lib/m68000\libc.a(lib_a-gettzinfo.o)

@@ -133,7 +133,7 @@
     <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\NKC_UTIL.h" />
     <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcNKC_GDP64.h" />
     <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcPGEX_Gamepad.h" />
-    <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcPixelGameEngine.h" />
+    <ClInclude Include="..\NKC-SMEDLIBS-master\olcPixelGameEngine.h" />
     <ClInclude Include="console.h" />
     <ClInclude Include="Defender.h" />
   </ItemGroup>

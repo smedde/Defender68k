@@ -23,7 +23,7 @@
  __asm__("dc.b 0x55, 0xAA, 0x01, 0x80");
  __asm__("dc.b 'D', 'E', 'F', 'E', 'N', 'D', 'E', 'R' ");
  __asm__("dc.l _start");
- __asm__("dc.l _bss_end");
+ __asm__("dc.l _end");
  __asm__("dc.b 0x01");
  __asm__("dc.b 0x01");
  __asm__("dc.b 0x00, 0x00");
@@ -739,25 +739,16 @@ static void interrupt_ON() {
 
 }
 # 148 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wreturn-type"
+
  int __attribute__ ((noinline)) get_pc() {
   asm("lea get_pc,%a0");
   asm("movel %a0,%d0");
  }
-# 166 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
-static void initMemory() {
 
-
-
- int* text_sta = &_text_sta;
- int* bss_start = &_bss_sta;
- int* bss_end = &_bss_end;
-
- int size = bss_end - bss_start;
- memset(bss_start, 0x00, size);
-
-}
-
-
+#pragma GCC diagnostic pop
+# 185 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
 static byte toASCII(byte val) {
 
    byte res = val;
@@ -770,7 +761,7 @@ static byte toASCII(byte val) {
  }
  return res;
 }
-# 205 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+# 210 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
 static byte readKey() {
 
 
@@ -834,7 +825,7 @@ static int NKClib_divAndRoundUpShort(int x, int y)
                     int prev = 42;
   int static_result = 0;
   int static_prev = 42;
-# 277 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+# 282 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
 static int rnd() {
 
  int a = static_prev;
@@ -882,7 +873,7 @@ void initRandomSeedCache() {
 }
 
 int getRandomSeedCached(int seed) {
-# 345 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+# 350 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
  seed = seed % 500;
 
  return gArray[seed];
@@ -891,7 +882,7 @@ int getRandomSeedCached(int seed) {
 }
 
 int getRandomS(int seed) {
-# 380 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+# 385 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
  result = (29 * seed) % 5003;
 
 
@@ -905,7 +896,7 @@ int getRandomS(int seed) {
 
 
 }
-# 407 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
+# 412 "C:\\src\\NKC-SMEDLIBS-master\\NKC_UTIL.h"
 static int map(int value, int minA, int maxA, int minB, int maxB) {
 
  return (value - minA) * (maxB - minB) / (maxA - minA) + minB;
@@ -1486,7 +1477,7 @@ enum { BLACK = 0x00, WHITE = 0x01, YELLOW = 0x02, LIME = 0x03, RED = 0x04,
         OLIVE = 0x0A, GREEN = 0x0B, MAROON = 0x0C, NAVY = 0x0D, PURPLE = 0x0E, TEAL = 0x0F
 } COLOR;
 # 159 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
-int static NKClib_page = 1;
+byte static NKClib_page = 1;
 
 int NKClib_frame = 0;
 
@@ -1685,7 +1676,7 @@ inline static void __attribute__ ((always_inline)) GDP_VLINE(byte dy) {
   CMD(0b00010100);
 }
 # 503 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
-inline static int __attribute__ ((always_inline)) GDP_SYNC_IT() {
+inline static void __attribute__ ((always_inline)) GDP_SYNC_IT() {
 
 
 
@@ -1778,6 +1769,8 @@ inline static void __attribute__ ((always_inline)) pageFlip_4() {
 
 
 inline static void __attribute__ ((always_inline)) pageFlip_2() {
+
+return;
 
 
 
@@ -1902,7 +1895,7 @@ inline static void __attribute__ ((always_inline)) GDP_SYNC_POS() {
 }
 
 inline static void __attribute__ ((always_inline)) catchSync() {
-# 767 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
+# 769 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
   byte status = getSyncSample();
 
   if (syncIsUp == 1) {
@@ -2061,7 +2054,7 @@ static void DebugPrint(char *text, int value, DATA_TYPE t) {
         str[i] = c;
     }
   }
-# 933 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
+# 935 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
     PRINTSTRING(&consoleArgs, text, str);
 
 
@@ -2080,7 +2073,7 @@ static void DebugPrintPos(int x, int y, char *text, int value, DATA_TYPE t) {
 
     DebugPrint(text, value, t);
 }
-# 965 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
+# 967 "C:\\src\\NKC-SMEDLIBS-master\\NKC_GDP64.h"
 static inline __attribute__((always_inline)) byte gp_get_mouse(int* p_x, int* p_y){
   register byte keys __asm__("%d0") =0;
   asm volatile(
@@ -2100,148 +2093,6 @@ static inline __attribute__((always_inline)) byte gp_get_mouse(int* p_x, int* p_
   return (keys^(0x80u | 0x40u)) & (0x80u | 0x40u);
 }
 # 47 "C:\\src\\Flipper\\Defender.h" 2
-
-
-# 1 "C:\\src\\NKC-SMEDLIBS-master\\libc\\divsi3.h" 1
-void __divsi3() {
-
-
-  __asm__("movel %d2,%sp@-");
-  __asm__("moveq #1,%d2");
-  __asm__("movel %sp@(12),%d1");
-  __asm__("bpls L1");
-  __asm__("negl %d1");
-  __asm__("negb %d2");
-
-
-  __asm__("L1:movel %sp@(8),%d0");
-  __asm__("bpls L2");
-  __asm__("negl %d0");
-  __asm__("negb %d2");
-
-
-  __asm__("L2:movel %d1,%sp@-");
-  __asm__("movel %d0,%sp@-");
-
-
-  __asm__("jsr __udivsi3");
-
-  __asm__("addql #8,%sp");
-  __asm__("tstb %d2");
-  __asm__("bpls L3");
-  __asm__("negl %d0");
-
-
-  __asm__("L3:movel %sp@+,%d2");
-  __asm__("rts");
-
-
-
-  __asm__("__udivsi3:movel %d2,%sp@-");
-  __asm__("movel %sp@(12),%d1");
-  __asm__("movel %sp@(8),%d0");
-  __asm__("cmpil #65536,%d1");
-  __asm__("bccs L3u");
-  __asm__("movel %d0,%d2");
-  __asm__("clrw %d2");
-  __asm__("swap %d2");
-  __asm__("divuw %d1,%d2");
-  __asm__("movew %d2,%d0");
-  __asm__("swap %d0");
-  __asm__("movew %sp@(10),%d2");
-  __asm__("divuw %d1,%d2");
-  __asm__("movew %d2,%d0");
-  __asm__("bras L6u");
-
-
-  __asm__("L3u:movel %d1,%d2");
-
-
-  __asm__("L4u:lsrl #1,%d1");
-  __asm__("lsrl #1,%d0");
-  __asm__("cmpil #65536,%d1");
-  __asm__("bccs L4u");
-  __asm__("divuw %d1,%d0");
-  __asm__("andil #65535,%d0");
-  __asm__("movel %d2,%d1");
-  __asm__("muluw %d0,%d1");
-  __asm__("swap %d2");
-  __asm__("muluw %d0,%d2");
-  __asm__("swap %d2");
-  __asm__("tstw %d2");
-  __asm__("bnes L5u");
-  __asm__("addl %d2,%d1");
-  __asm__("bcss L5u");
-  __asm__("cmpl %sp@(8),%d1");
-  __asm__("blss L6u");
-
-
-  __asm__("L5u:subql #1,%d0");
-
-
-  __asm__("L6u:movel %sp@+,%d2");
-
-
-}
-# 50 "C:\\src\\Flipper\\Defender.h" 2
-# 1 "C:\\src\\NKC-SMEDLIBS-master\\libc\\umodsi3.h" 1
-void __umodsi3() {
-
-
-  __asm__("movel %sp@(8),%d1");
-  __asm__("movel %sp@(4),%d0");
-  __asm__("movel %d1,%sp@-");
-  __asm__("movel %d0,%sp@-");
-  __asm__("jsr __udivsi3");
-  __asm__("addql #8,%sp");
-  __asm__("movel %sp@(8),%d1");
-  __asm__("movel %d1,%sp@-");
-  __asm__("movel %d0,%sp@-");
-  __asm__("jsr __mulsi3");
-  __asm__("addql #8,%sp");
-  __asm__("movel %sp@(4),%d1");
-  __asm__("subl %d0,%d1");
-  __asm__("movel %d1,%d0");
-
-}
-
-void __modsi3() {
-
-
-  __asm__("movel %sp@(8),%d1");
-  __asm__("movel %sp@(4),%d0");
-  __asm__("movel %d1,%sp@-");
-  __asm__("movel %d0,%sp@-");
-  __asm__("jsr __divsi3");
-  __asm__("addql #8,%sp");
-  __asm__("movel %sp@(8),%d1");
-  __asm__("movel %d1,%sp@-");
-  __asm__("movel %d0,%sp@-");
-  __asm__("jsr __mulsi3");
-  __asm__("addql #8,%sp");
-  __asm__("movel %sp@(4),%d1");
-  __asm__("subl %d0,%d1");
-  __asm__("movel %d1,%d0");
-
-}
-# 51 "C:\\src\\Flipper\\Defender.h" 2
-# 1 "C:\\src\\NKC-SMEDLIBS-master\\libc\\mulsi3.h" 1
-void __mulsi3() {
-
-
- __asm__("movew %sp@(4),%d0");
- __asm__("muluw %sp@(10),%d0");
- __asm__("movew %sp@(6),%d1");
- __asm__("muluw %sp@(8),%d1");
- __asm__("addw %d1,%d0");
- __asm__("swap %d0");
- __asm__("clrw %d0");
- __asm__("movew %sp@(6),%d1");
- __asm__("muluw %sp@(10),%d1");
- __asm__("addl %d1,%d0");
-
-}
-# 52 "C:\\src\\Flipper\\Defender.h" 2
 # 67 "C:\\src\\Flipper\\Defender.h"
 # 1 "C:\\src\\NKC-SMEDLIBS-master\\NKC_FPGA_TIMER.h" 1
 
@@ -2387,6 +2238,8 @@ typedef struct DynVisObjDefender
  word dYPos;
 
  byte sizeY;
+ int speed;
+ byte phase;
 
  byte direction;
 
@@ -2485,13 +2338,13 @@ int gFireFrequencyFrame = 20;
  void prep();
 
 
-const int gXWorldSize = 4000;
+int gXWorldSize = 4000;
 
 int gXPosWorld = 10000;
 int gXPosWorldPrev[2] = { 10000, 10000};
 
-const int gXPosWorldMin = 10000 - (gXWorldSize / 2);
-const int gXPosWorldMax = 10000 + (gXWorldSize / 2);
+int gXPosWorldMin = 8000;
+int gXPosWorldMax = 12000;
 
 word gTerrainOffsetY = 50;
 
@@ -2544,7 +2397,7 @@ byte numbers2[22] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39
           0b10101111, 0b10101110, 0b10101000, 0b10101101, 0b10101000, 0b10101101, 0b10101000, 0x03, 0b11111110, 0b11111110, 0b11111110, 0b11111110, 0b11010110, 0x02, 0b10101110, 0b10101000,
           0b10101001, 0b10101000, 0b10101001, 0b10101000, 0b10101001, 0b11111110, 0b10101110, 0b10101011, 0b11111000, 0b11010000, 0b10101001, 0b11010010, 0b11111110, 0b10101110, 0b11010100, 0b11111110,
           0b10101001, 0b10101000, 0x00 };
-# 332 "C:\\src\\Flipper\\Defender.h"
+# 334 "C:\\src\\Flipper\\Defender.h"
  byte SPRITE_ENEMYSHIP_3[60] = { 0b10000001, 0x02, 0b11111010, 0b11111010, 0b11111000, 0b11111000, 0b11111000, 0b11111000, 0b11111100, 0b11111100, 0b11111110, 0b11111110, 0b11111110, 0b11111110,
                0b11111100, 0b11111100, 0b11111000, 0b11111000, 0b11111000, 0b11111000, 0b11111010, 0b11111010, 0b11111110, 0b11111110, 0b11111110, 0b11111110,
                0b11111010, 0b11111010, 0b11111110, 0b11111110, 0b11111110, 0b11111110, 0b11111100, 0b11111100, 0b11111000, 0b11111000, 0b11111000, 0b11111000,
@@ -2565,35 +2418,20 @@ byte numbers2[22] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39
 
 
 
+
+ __attribute__((section(".data")))
+
 DynVisObjDefender* gPlayer;
+
+
+ __attribute__((section(".data")))
+
 DynVisObjDefender* gPlayerThrustRight;
+
+
+ __attribute__((section(".data")))
+
 DynVisObjDefender* gPlayerThrustLeft;
-
-
-void printDebug() {
-# 390 "C:\\src\\Flipper\\Defender.h"
-}
-
-void debugCheck() {
-# 415 "C:\\src\\Flipper\\Defender.h"
- return;
-}
-
-
-int pointInDynOby(int x, int y, DynVisObjDefender* o) {
-
- int result = 0;
-
- int xsize = 8 * 2;
- int ysize = 10;
-
- if ((x >= (o->xPos - xsize)) && (x <= (o->xPos + xsize))) {
-  if ((y >= (o->yPos - ysize)) && (y <= (o->yPos + ysize))) {
-   result = 1;
-  }
- }
- return result;
-}
 
 void movePlayer(signed char x, signed char y) {
 
@@ -2619,7 +2457,7 @@ void movePlayer(signed char x, signed char y) {
 
 
  if (gDirection == RIGHT) {
-  gPlayer->actCmdListNo = 0;
+gPlayer->actCmdListNo = 0;
 
   gPlayerThrustRight->actCmdListNo = 0;
   gPlayerThrustRight->isDirty[NKClib_page] = 1;
@@ -2627,7 +2465,7 @@ void movePlayer(signed char x, signed char y) {
   gPlayerThrustLeft->isDirty[NKClib_page] = 1;
  }
  else {
-  gPlayer->actCmdListNo = 1;
+gPlayer->actCmdListNo = 1;
 
   gPlayerThrustRight->actCmdListNo = 1;
   gPlayerThrustRight->isDirty[NKClib_page] = 1;
@@ -2659,6 +2497,84 @@ void movePlayer(signed char x, signed char y) {
   }
  }
 }
+
+
+
+
+void printDebug() {
+# 470 "C:\\src\\Flipper\\Defender.h"
+}
+
+void debugCheck() {
+# 495 "C:\\src\\Flipper\\Defender.h"
+ return;
+}
+
+int sine_table[256] = {
+ 0, 25, 50, 74, 99, 124, 148, 173,
+  197, 222, 246, 270, 294, 318, 342, 366,
+  389, 413, 436, 459, 482, 505, 527, 549,
+  571, 593, 615, 636, 657, 678, 698, 718,
+  738, 757, 776, 795, 813, 831, 848, 865,
+  882, 898, 913, 929, 943, 957, 971, 984,
+  996, 1008, 1019, 1029, 1039, 1049, 1058, 1066,
+ 1074, 1081, 1087, 1093, 1098, 1103, 1106, 1110,
+ 1112, 1114, 1115, 1115, 1115, 1114, 1112, 1110,
+ 1106, 1103, 1098, 1093, 1087, 1081, 1074, 1066,
+ 1058, 1049, 1039, 1029, 1019, 1008, 996, 984,
+  971, 957, 943, 929, 913, 898, 882, 865,
+  848, 831, 813, 795, 776, 757, 738, 718,
+  698, 678, 657, 636, 615, 593, 571, 549,
+  527, 505, 482, 459, 436, 413, 389, 366,
+  342, 318, 294, 270, 246, 222, 197, 173,
+  148, 124, 99, 74, 50, 25, 0, -25,
+  -50, -74, -99, -124, -148, -173, -197, -222,
+ -246, -270, -294, -318, -342, -366, -389, -413,
+ -436, -459, -482, -505, -527, -549, -571, -593,
+ -615, -636, -657, -678, -698, -718, -738, -757,
+ -776, -795, -813, -831, -848, -865, -882, -898,
+ -913, -929, -943, -957, -971, -984, -996,-1008,
+-1019,-1029,-1039,-1049,-1058,-1066,-1074,-1081,
+-1087,-1093,-1098,-1103,-1106,-1110,-1112,-1114,
+-1115,-1115,-1115,-1114,-1112,-1110,-1106,-1103,
+-1098,-1093,-1087,-1081,-1074,-1066,-1058,-1049,
+-1039,-1029,-1019,-1008, -996, -984, -971, -957,
+ -943, -929, -913, -898, -882, -865, -848, -831,
+ -813, -795, -776, -757, -738, -718, -698, -678,
+ -657, -636, -615, -593, -571, -549, -527, -505,
+ -482, -459, -436, -413, -389, -366, -342, -318
+};
+# 559 "C:\\src\\Flipper\\Defender.h"
+int getSinPathY(int x) {
+
+ int range = 12000 - 8000;
+
+
+ int idx = (((12000 - x) * 4 * 256) / range) % 256;
+ int sine_val = sine_table[idx];
+
+
+ int y = (256 / 2) + (80 * sine_val) / 1000;
+
+ return y;
+}
+
+int pointInDynOby(int x, int y, DynVisObjDefender* o) {
+
+ int result = 0;
+
+ int xsize = 8 * 2;
+ int ysize = 10;
+
+ if ((x >= (o->xPos - xsize)) && (x <= (o->xPos + xsize))) {
+  if ((y >= (o->yPos - ysize)) && (y <= (o->yPos + ysize))) {
+   result = 1;
+  }
+ }
+ return result;
+}
+
+
 
 int gLastTickFired = -1;
 
@@ -2792,7 +2708,7 @@ void waitForJoystickOrKeyboardFire() {
  } while ((~joystick & ~0xEF) != ~0xEF);
 # 132 "C:\\src\\NKC-SMEDLIBS-master\\NKC_JOYSTICK.h"
 }
-# 556 "C:\\src\\Flipper\\Defender.h" 2
+# 647 "C:\\src\\Flipper\\Defender.h" 2
 
 void processKeyboard() {
 
@@ -2812,7 +2728,7 @@ void processKeyboard() {
 
  pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX);
  pageFlip_2(); DebugPrintPos(10, 200, "", keyd, HEX);
-# 583 "C:\\src\\Flipper\\Defender.h"
+# 674 "C:\\src\\Flipper\\Defender.h"
  if (keyd == 'p') {exit(0);}
  if (keyd == 0x9b) {exit(0);}
 
@@ -2822,7 +2738,7 @@ void processKeyboard() {
  if (theKey == 0) {
   theKey = readKey();
   theKey = theKey - 128;
-# 616 "C:\\src\\Flipper\\Defender.h"
+# 707 "C:\\src\\Flipper\\Defender.h"
   if ((theKey == 'd') || (theKey == 0x84)) { doJoystickRight(); done = 1; }
   if (theKey == 's') { doJoystickLeft(); done = 1; }
   if (theKey == 's') { doJoystickLeft(); done = 1; }
@@ -2847,53 +2763,9 @@ void processKeyboard() {
    doJoystickNothing();
   }
  }
-# 662 "C:\\src\\Flipper\\Defender.h"
+# 753 "C:\\src\\Flipper\\Defender.h"
 }
-
-void initMemory2() {
-
-
-
-
- int* text_sta_i = &_text_sta;
- int* bss_start_i = &_bss_sta;
- int* bss_end_i = &_bss_end;
-
- int size = bss_end_i - bss_start_i;
- memset(bss_start_i, 0x00, size);
-
-
- GDP_CSIZE(0x11);
-
- int sta, end, siz;
-
- sta = (int)&_text_sta;
- end = (int)&_text_end;
- siz = end - sta;
- DebugPrintPos(0, 8 * 2, "text sta : $", sta , HEX);
- DebugPrintPos(0, 8 * 1, "text end : $", end , HEX);
- DebugPrintPos(0, 8 * 0, "text size:", siz, DEC);
-
- sta = (int)&_data_sta;
- end = (int)&_data_end;
- siz = end - sta;
- DebugPrintPos(0, 8 * 6, "data sta : $", sta , HEX);
- DebugPrintPos(0, 8 * 5, "data end : $", end , HEX);
- DebugPrintPos(0, 8 * 4, "data size:", siz, DEC);
-
- sta = (int)&_bss_sta;
- end = (int)&_bss_end;
- siz = end - sta;
- DebugPrintPos(0, 8 * 10, "bss sta : $", sta , HEX);
- DebugPrintPos(0, 8 * 9, "bss end : $", end , HEX);
- DebugPrintPos(0, 8 * 8, "bss size:", siz, DEC);
-
- WAIT_MS(50 * 4);
-
-
-
-}
-
+# 800 "C:\\src\\Flipper\\Defender.h"
 void drawStaticGraphics() {
 
 
@@ -2920,7 +2792,7 @@ void drawStaticGraphics() {
   GDP_MOVETO(gRadarScreenPosX + gRadarScreenSizeX + 2, gRadarScreenPosY); GDP_DRAWTO(gRadarScreenPosX + gRadarScreenSizeX + 2, gRadarScreenPosY + gRadarScreenSizeY);
 
   GDP_SET_COLOR(WHITE);
-# 742 "C:\\src\\Flipper\\Defender.h"
+# 834 "C:\\src\\Flipper\\Defender.h"
   int step = 512 / 8;
 
   int x_scr = map(gXPosWorldMin, gXPosWorldMin, gXPosWorldMax, gRadarScreenPosX, gRadarScreenPosX + gRadarScreenSizeX);
@@ -3049,7 +2921,7 @@ void consolidateDynObj() {
  }
 
 
- listPos = 150;
+ listPos = 150 -1;
  while (listDynDefender[listPos--].type == UNDEFF) {
   gNoOfDynObj = listPos + 1;
  }
@@ -3073,7 +2945,7 @@ DynVisObjDefender* addDynObj(OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos,
  }
 
 
- if (gNoOfDynObj == 150) { DebugPrintPos(200, 100, (char*)"ERROR: MAX", 0, NONE);};
+ if (gNoOfDynObj >= 150) { DebugPrintPos(200, 100, (char*)"ERROR: MAX", 0, NONE);};
 
 
  memset(&listDynDefender[pos], 0x00, sizeof(listDynDefender[0]));
@@ -3096,7 +2968,7 @@ DynVisObjDefender* addDynObj(OBJECT_TYPE_DEFENDER _type, word _xpos, word _ypos,
  listDynDefender[pos].cmdListPage[0] = listDynDefender[pos].cmdListPage[1] = SPRITE_EMPTY;
  listDynDefender[pos].isDirty[0] = listDynDefender[pos].isDirty[1] = 1;
  listDynDefender[pos].alive[0] = listDynDefender[pos].alive[1] = 1;
-# 926 "C:\\src\\Flipper\\Defender.h"
+# 1018 "C:\\src\\Flipper\\Defender.h"
  return &listDynDefender[pos];
 }
 
@@ -3233,7 +3105,7 @@ void doMovements() {
       if (dX == 0) {dX = 1;}
       if (dY == 0) {dY = -1;}
 
-      DynVisObjDefender* ptr = addDynObj(FIRE, o->xPos, o->yPos, dX, dY, SPRITE_FIRE);
+
      }
     }
 
@@ -3252,34 +3124,20 @@ void doMovements() {
     } else {
 
 
-     int step = 2;
+     e->xPos -= e->speed;
+     e->yPos = getSinPathY(e->xPos + e->phase);
 
-     if ((gXPosPlayer + gXPosWorld) > e->xPos) {
-      if (getRandom() > 95) {
-       e->xPos += step;
-      }
-     }
-     else {
-      if (getRandom() > 95) {
-       e->xPos -= step;
-      }
-     }
 
-     if (gYPosPlayer > e->yPos) {
-      if (getRandom() > 95) {
-       e->yPos += step;
-      }
-     }
-     else {
-      if (getRandom() > 95) {
-       e->yPos -= step;
-      }
-     }
     }
+
+
+    if ((e->xPos < 8200) || (e->xPos > 11800)) {
+      e->speed = e->speed * -1;
+    };
 
     e->isDirty[NKClib_page] = 1;
     break;
-# 1144 "C:\\src\\Flipper\\Defender.h"
+# 1222 "C:\\src\\Flipper\\Defender.h"
    }
 
    case DEBRIS:
@@ -3340,9 +3198,9 @@ void drawDynObj() {
       }
 
       if (e->cmdList[e->actCmdListNo] == 
-# 1203 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1281 "C:\\src\\Flipper\\Defender.h" 3 4
                                         ((void *)0)
-# 1203 "C:\\src\\Flipper\\Defender.h"
+# 1281 "C:\\src\\Flipper\\Defender.h"
                                             ) {
        int debug = 0;
       }
@@ -3445,20 +3303,20 @@ void laser() {
 
  if (gDirection == RIGHT) {
   DynVisObjDefender* ptr = addDynObj(LASERBEAM, gXPosPlayer, gYPosPlayer, gLaserbeamSpeed, 0, 
-# 1304 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1382 "C:\\src\\Flipper\\Defender.h" 3 4
                                                                                               ((void *)0)
-# 1304 "C:\\src\\Flipper\\Defender.h"
+# 1382 "C:\\src\\Flipper\\Defender.h"
                                                                                                   );
   ptr->direction = RIGHT;
  } else {
   DynVisObjDefender* ptr = addDynObj(LASERBEAM, gXPosPlayer, gYPosPlayer, -gLaserbeamSpeed, 0, 
-# 1307 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1385 "C:\\src\\Flipper\\Defender.h" 3 4
                                                                                               ((void *)0)
-# 1307 "C:\\src\\Flipper\\Defender.h"
+# 1385 "C:\\src\\Flipper\\Defender.h"
                                                                                                   );
   ptr->direction = LEFT;
  }
-# 1332 "C:\\src\\Flipper\\Defender.h"
+# 1410 "C:\\src\\Flipper\\Defender.h"
 }
 
 void destroySpaceship() {
@@ -3504,7 +3362,6 @@ void doCollisionsShort() {
   }
  }
 }
-
 
 void doCollisions() {
 
@@ -3577,8 +3434,13 @@ void doCollisions() {
 
    if (pointInDynOby(listDynDefender[0].xPos + gXPosWorld, listDynDefender[0].yPos, e)) {
 
-
+    destroySpaceship();
     return;
+   }
+
+
+   if (e->xPos < 8000) {
+    e->alive[NKClib_page] = 0;
    }
 
    switch (e->onPath) {
@@ -3652,9 +3514,9 @@ void doCollisions() {
 
 
    if (e->childObject == 
-# 1524 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1606 "C:\\src\\Flipper\\Defender.h" 3 4
                         ((void *)0)
-# 1524 "C:\\src\\Flipper\\Defender.h"
+# 1606 "C:\\src\\Flipper\\Defender.h"
                             ) {
 
 
@@ -3735,9 +3597,9 @@ void doCollisions() {
        o->onPath = PATH_COMPLETED;
 
        if (o->childObject != 
-# 1603 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1685 "C:\\src\\Flipper\\Defender.h" 3 4
                             ((void *)0)
-# 1603 "C:\\src\\Flipper\\Defender.h"
+# 1685 "C:\\src\\Flipper\\Defender.h"
                                 ) {
 
 
@@ -3852,10 +3714,7 @@ void updateRadar() {
 }
 
 void prep() {
-# 1726 "C:\\src\\Flipper\\Defender.h"
- initMemory();
-
-
+# 1811 "C:\\src\\Flipper\\Defender.h"
  initRandomSeedCache();
 
  initGraphics();
@@ -3891,19 +3750,19 @@ void prep() {
  gXPosPlayer = 56;
  gYPosPlayer = 120;
  gDirection = RIGHT;
-# 1778 "C:\\src\\Flipper\\Defender.h"
+# 1860 "C:\\src\\Flipper\\Defender.h"
 }
 
 void prep2() {
 
- initMemory();
+
 
  initObj();
 
  initGraphics();
 
  GDP_CSIZE(0x11);
-# 1804 "C:\\src\\Flipper\\Defender.h"
+# 1886 "C:\\src\\Flipper\\Defender.h"
 }
 
 void showSplashScreen() {
@@ -3933,7 +3792,7 @@ void drawTerrain(int refXPos) {
 
 
  int distToVertex = refXPos & (64 - 1);
-# 1849 "C:\\src\\Flipper\\Defender.h"
+# 1931 "C:\\src\\Flipper\\Defender.h"
  int intersec_y = getTerrainY(refXPos);
 
 
@@ -3945,7 +3804,7 @@ void drawTerrain(int refXPos) {
    word number = getRandomSeedCached(refXPos + x);
    GDP_DRAWTO (x, gTerrainOffsetY + (number>>1));
  }
-# 1880 "C:\\src\\Flipper\\Defender.h"
+# 1962 "C:\\src\\Flipper\\Defender.h"
  GDP_SET_COLOR(WHITE);
 }
 
@@ -3971,34 +3830,32 @@ void initLevel(int noOfLives, int level) {
  gPlayerThrustLeft->ID = 1;
 
  DynVisObjDefender* ptr = 
-# 1904 "C:\\src\\Flipper\\Defender.h" 3 4
+# 1986 "C:\\src\\Flipper\\Defender.h" 3 4
                          ((void *)0)
-# 1904 "C:\\src\\Flipper\\Defender.h"
+# 1986 "C:\\src\\Flipper\\Defender.h"
                              ;
 
  gNoOfEnemiesOnAbduction = 0;
  gLastAbductionFrame = -999;
-# 1953 "C:\\src\\Flipper\\Defender.h"
- gGameStats.noOfEnemies = 5 + (gGameStats.level * 2);
+# 2035 "C:\\src\\Flipper\\Defender.h"
+ gGameStats.noOfEnemies = 10 + (gGameStats.level * 3);
 
  for (int i = 0; i < gGameStats.noOfEnemies; i++) {
-  ptr = addDynObj(ENEMYSHIP, 8000 + (getRandom() * 38), 128 - 30, 0, 0, SPRITE_ENEMYSHIP_FINAL);
+
+  int x = 11000 + (getRandom() * (10 - 2));
+
+  int oneCycle = ((12000 - 8000) / 4) / 100;
+
+  int phase = getRandom() * oneCycle;
+
+  ptr = addDynObj(ENEMYSHIP, x, 128 - 30, 0, 0, SPRITE_ENEMYSHIP_FINAL);
   ptr->sizeY = 7;
+  ptr->phase = phase;
+  ptr->speed = 1 + getRandom() / 10;
   ptr->isMothership = 1;
   ptr->score = 250;
  }
-
-
- gGameStats.noOfEnemies++;
- ptr = addDynObj(ENEMYSHIP, 9924, 120, 0, 0, SPRITE_ENEMYSHIP_FINAL);
- ptr->sizeY = 7;
- ptr->isMothership = 1;
- ptr->score = 250;
-
- gGameStats.noOfEnemies = gGameStats.noOfEnemies * 2;
-
-
-
+# 2064 "C:\\src\\Flipper\\Defender.h"
  for (int i = 0; i < 10; i++) {
 
   int x = 8100 + (getRandom() * 38);
@@ -4007,7 +3864,7 @@ void initLevel(int noOfLives, int level) {
   ptr = addDynObj(PEOPLE, x, gTerrainOffsetY + (y >> 1) - 10, 0, 0, SPRITE_PEOPLE);
   ptr->ID = i + 50;
  }
-# 1991 "C:\\src\\Flipper\\Defender.h"
+# 2082 "C:\\src\\Flipper\\Defender.h"
  drawStaticGraphics();
 }
 
@@ -4032,9 +3889,9 @@ void doAbduction() {
 
 
     DynVisObjDefender* o = 
-# 2014 "C:\\src\\Flipper\\Defender.h" 3 4
+# 2105 "C:\\src\\Flipper\\Defender.h" 3 4
                           ((void *)0)
-# 2014 "C:\\src\\Flipper\\Defender.h"
+# 2105 "C:\\src\\Flipper\\Defender.h"
                               ;
 
 
@@ -4074,7 +3931,7 @@ void doAbduction() {
 
     gNoOfEnemiesOnAbduction++;
    }
-# 2085 "C:\\src\\Flipper\\Defender.h"
+# 2176 "C:\\src\\Flipper\\Defender.h"
   }
  }
 }
@@ -4088,7 +3945,7 @@ void iterate() {
 
 
  processJoystick();
-# 2106 "C:\\src\\Flipper\\Defender.h"
+# 2197 "C:\\src\\Flipper\\Defender.h"
  if (gGameState == MOURN) {
 
 
@@ -4230,9 +4087,9 @@ WAIT_MS(5 * 15);
 
  }
  benchmark_i = 2; strcpy(benchmark_txt[benchmark_i], (char*)"drawTerrain"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
-# 2275 "C:\\src\\Flipper\\Defender.h"
- clearDynObj(); benchmark_i = 3; strcpy(benchmark_txt[benchmark_i], (char*)"clearDynObj"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
- drawDynObj(); benchmark_i = 4; strcpy(benchmark_txt[benchmark_i], (char*)"drawDynObj"); benchmark_us[benchmark_i] = Timer_lap(); benchmark_count[benchmark_i] = count; count = 0;
+# 2366 "C:\\src\\Flipper\\Defender.h"
+ clearDynObj();
+
 
 
  gGameStats.noOfEnemies = getNoOfEnemies();
@@ -4244,13 +4101,15 @@ WAIT_MS(5 * 15);
 
 
 
- pageFlip_2();
+
  gTick++;
  gFrame++;
 }
 
-void _start() {
-# 2320 "C:\\src\\Flipper\\Defender.h"
+
+
+int main(int argc, char* argv[]) {
+# 2413 "C:\\src\\Flipper\\Defender.h"
  GDP_CSIZE(0x11);
 
 
@@ -4276,7 +4135,7 @@ void _start() {
 
 
    int i = 0;
-   int maxIterations = 5 - 1;
+   int maxIterations = 3 - 1;
 
    sum_us = 0;
    for (i=0; i <= maxIterations; i++) {
@@ -4287,11 +4146,11 @@ void _start() {
 
    for (i=0; i <= maxIterations; i++) {
 
-    DebugPrintPos( 0, 0 + (i * 9), (char*)benchmark_txt[i], 
-# 2356 "C:\\src\\Flipper\\Defender.h" 3 4
-                                                            ((void *)0)
-# 2356 "C:\\src\\Flipper\\Defender.h"
-                                                                , NONE);
+    DebugPrintPos( 0, 0 + (i * 9), (char*)benchmark_txt[i], (int)
+# 2449 "C:\\src\\Flipper\\Defender.h" 3 4
+                                                                 ((void *)0)
+# 2449 "C:\\src\\Flipper\\Defender.h"
+                                                                     , NONE);
     DebugPrintPos( 90, 0 + (i * 9), (char*)"", benchmark_us[i], DEC);
     DebugPrintPos(140, 0 + (i * 9), (char*)"", (benchmark_us[i] * 100) / sum_us, DEC); CMD('%');
 
@@ -4306,25 +4165,25 @@ void _start() {
    DebugPrintPos(0, 0 + (i * 9), (char*)"Frame:", gTick, DEC);
    DebugPrintPos(0, 0 + (i * 9)-9, (char*)"  FPS:", 1000/(sum_us/1000), DEC);
 
-   DebugPrintPos(90, 0 + (i * 9)-9-9, (char*)"  [uS]", 
-# 2371 "C:\\src\\Flipper\\Defender.h" 3 4
-                                                      ((void *)0)
-# 2371 "C:\\src\\Flipper\\Defender.h"
-                                                          , NONE);
+   DebugPrintPos(90, 0 + (i * 9)-9-9, (char*)"  [uS]", (int)
+# 2464 "C:\\src\\Flipper\\Defender.h" 3 4
+                                                           ((void *)0)
+# 2464 "C:\\src\\Flipper\\Defender.h"
+                                                               , NONE);
    DebugPrintPos(80, 0 + (i * 9), (char*) "Total:", sum_us/1000, DEC); CMD(' '); CMD('m'); CMD('s');
 
-   DebugPrintPos(340, 0 + (i * 9)-9-9, (char*)" [#count]", 
-# 2374 "C:\\src\\Flipper\\Defender.h" 3 4
-                                                          ((void *)0)
-# 2374 "C:\\src\\Flipper\\Defender.h"
-                                                              , NONE);
+   DebugPrintPos(340, 0 + (i * 9)-9-9, (char*)" [#count]", (int)
+# 2467 "C:\\src\\Flipper\\Defender.h" 3 4
+                                                               ((void *)0)
+# 2467 "C:\\src\\Flipper\\Defender.h"
+                                                                   , NONE);
 
    DebugPrintPos(200, 0 + (i * 9), (char*)"# objects:", gNoOfDynObj, DEC);
    DebugPrintPos(340, 0 + (i * 9), (char*)" Total #count:", sum_c, DEC);
-# 2389 "C:\\src\\Flipper\\Defender.h"
+# 2482 "C:\\src\\Flipper\\Defender.h"
    gGameState = EXIT;
   }
 
  }
 }
-# 3 "file.c" 2
+# 4 "file.c" 2

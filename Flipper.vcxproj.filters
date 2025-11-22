@@ -36,7 +36,7 @@
     <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcPGEX_Gamepad.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcPixelGameEngine.h">
+    <ClInclude Include="..\NKC-SMEDLIBS-master\olcPixelGameEngine.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\..\..\src\NKC-SMEDLIBS-master\olcNKC_GDP64.h">

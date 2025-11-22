@@ -20,7 +20,9 @@ class Defender : public olc::PixelGameEngine
 #include "Defender.h"
 
 public:
-	Defender() {sAppName = "olcDefender";}
+	Defender() {
+		sAppName = "olcDefender";
+	}
 
 public:
 
@@ -103,7 +105,7 @@ public:
 			}
 		}
 		// called once per frame
-		Sleep(25);  //PC to sleep 49ms of a 50ms cycle
+		Sleep(15);  
 		
 		if (gGameState == EXIT) { 
 			Sleep(2000);

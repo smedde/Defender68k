@@ -18,12 +18,6 @@ SECTIONS {
 		_text_end = ALIGN(0x2) ;
         } > ram
 
-	.interrupt : {
-		_int_handler_sta = . ;
-        *(.int)
-		_int_end = ALIGN(0x2) ;
-	} > ram
-
 	.data : {
 		_data_sta = . ;
 		*(.data)
@@ -43,6 +37,14 @@ SECTIONS {
 		_bss_end = ALIGN(0x2);
 	} > ram
 	_end = .;
+
+
+
+	.interrupt : {
+		_int_handler_sta = . ;
+        *(.int)
+		_int_end = ALIGN(0x2) ;
+	} > ram
 	
 }
 
